@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>הטייקון</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="הטייקון">
+<meta name="claude:search" content="משחק טייקון בעברית: מתחילים בלי כלום, עובדים במשמרות, קונים עסקים, נדל&quot;ן, מניות, רכבים, יאכטות, יהלומים ואומנות עד שהופכים למיליארדרים. משחק אידל וקליקר בסגנון ניהול אימפריה עסקית, עם קו רקיע של עיר שגדל עם ההון. Idle tycoon clicker game in Hebrew.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f1e8,#0c1512);--card:light-dark(#fff,#15221d);--ink:light-dark(#13201b,#e9efe9);--mut:light-dark(#5d6b64,#93a39b);
+--line:light-dark(#e3e0d3,#22332c);--g:#0e5a42;--g2:#0a3f2f;--gold:#f5b301;--gold2:#c98a00;--red:#d1344b;--up:#13985f;
+--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Heebo,Rubik,system-ui,sans-serif;overflow-x:clip;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.n{direction:ltr;unicode-bidi:isolate;display:inline-block}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Heebo,serif;font-weight:700;margin:0;line-height:1.05}
+#app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+/* top bar */
+#top{position:sticky;top:0;z-index:20;background:var(--g2);color:#fff;padding:calc(10px + var(--safe-t)) 16px 10px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:end}
+#cash{font-family:"Frank Ruhl Libre";font-size:34px;line-height:1;color:var(--gold)}
+#ips{font-size:14px;color:#cfe5da}
+#title{grid-row:1/3;grid-column:2;text-align:left;font-size:13px;color:#cfe5da}
+#title b{display:block;font-family:"Frank Ruhl Libre";font-weight:700;font-size:18px;color:#fff}
+#ticker{background:var(--gold);color:#1d1500;font-size:14px;font-weight:500;padding:6px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{flex:1;padding:0 0 calc(86px + var(--safe-b))}
+.sec{padding:16px}
+.sec h2{font-size:24px;margin-bottom:4px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+/* hero */
+#hero{position:relative;background:linear-gradient(var(--g2),var(--g) 70%);color:#fff;overflow:hidden;padding:8px 16px 24px;text-align:center}
+#sky{position:absolute;inset:auto 0 0 0;width:100%;height:62%;pointer-events:none}
+#sky .b{transition:transform .8s cubic-bezier(.2,1.4,.4,1),opacity .5s;transform-origin:bottom;transform:scaleY(0);opacity:0}
+#sky .b.on{transform:scaleY(1);opacity:1}
+#coinwrap{position:relative;width:200px;height:200px;margin:14px auto 4px}
+#shBtn{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe58a,#f5b301 45%,#b77a00);box-shadow:0 8px 0 #8a5b00,0 18px 30px #0007,inset 0 0 0 10px #ffd34d,inset 0 0 0 14px #c98a00;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#3a2600;animation:shp 1.6s ease-in-out infinite}
+#shBtn .e{font-size:54px;line-height:1}#shBtn b{font:700 28px "Frank Ruhl Libre"}#shBtn small{font-size:12px;font-weight:700;opacity:.8}
+#shBtn.cd{background:radial-gradient(circle at 35% 30%,#d9d9d9,#9aa5a0 50%,#6b7570);box-shadow:0 8px 0 #4b524f,0 18px 30px #0007,inset 0 0 0 10px #c4ccc8,inset 0 0 0 14px #7d8783;animation:none;color:#22302b}
+#shBtn.cd .e{opacity:.6}
+@keyframes shp{50%{transform:scale(1.04)}}
+#modal .box.shm{padding:16px}
+.shg .shtop{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:10px}.shg .shtop b{font-size:22px;color:var(--g)}
+.shc{position:relative;overflow:hidden;background:#eef6f1;border-radius:18px;padding:14px 10px 12px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;min-height:132px}
+.shc.in{animation:shin .25s ease-out}@keyframes shin{from{transform:translateX(-30px);opacity:.2}}
+.shc .face{font-size:64px;line-height:1}.shc .bub{justify-self:start;background:#fff;border-radius:20px;padding:8px 18px;font-size:52px;line-height:1.1;box-shadow:0 3px 8px #0002;position:relative}
+.shc .bub:after{content:'';position:absolute;right:-10px;top:50%;margin-top:-8px;border:8px solid transparent;border-left-color:#fff}
+.shc .pat{grid-column:1/3;height:8px;border-radius:4px;background:#0001;overflow:hidden}.shc .pat i{display:block;height:100%;border-radius:4px}
+.shc .cb{grid-column:1/3;font-weight:700;min-height:20px;font-size:14px}
+.sho{display:grid;gap:8px;margin-top:12px}.sho button{font-size:40px;padding:10px 0;border-radius:16px;background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 #0001}
+.sho button:active{transform:translateY(3px);box-shadow:none;background:#fff6d6}.sho button.no{animation:no .35s;background:#fde2e0}
+@keyframes no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shh{font-size:12px;margin:10px 0 0!important}
+.shr{display:flex;gap:8px;justify-content:center;margin-bottom:14px}.shr div{background:#eef6f1;border-radius:12px;padding:8px 14px;display:grid}.shr b{font:700 24px "Frank Ruhl Libre";color:var(--g)}.shr span{font-size:12px;color:var(--mut)}
+#coin{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe58a,#f5b301 45%,#b77a00);box-shadow:0 8px 0 #8a5b00,0 18px 30px #0007,inset 0 0 0 10px #ffd34d,inset 0 0 0 14px #c98a00;font:700 96px/200px "Frank Ruhl Libre";color:#8a5b00;text-shadow:0 2px 0 #ffe9a0;user-select:none;transition:transform .06s}
+#coin.p{transform:translateY(5px) scale(.96);box-shadow:0 3px 0 #8a5b00,0 10px 20px #0007,inset 0 0 0 10px #ffd34d,inset 0 0 0 14px #c98a00}
+.fl{position:absolute;pointer-events:none;font:700 24px "Frank Ruhl Libre";color:#fff;text-shadow:0 2px 4px #0009;animation:fl .9s ease-out forwards;white-space:nowrap}
+@keyframes fl{to{transform:translateY(-90px);opacity:0}}
+#tapv{position:relative;margin-top:22px;font-size:15px;color:#d9eee4}
+#bonus{position:absolute;z-index:5;top:30%;width:78px;height:44px;border-radius:6px;background:#3fae6f;border:3px solid #d9f5c8;color:#fff;font:700 18px "Frank Ruhl Libre";box-shadow:0 6px 16px #0008;animation:bob 1.2s ease-in-out infinite alternate;display:none}
+@keyframes bob{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(-10px) rotate(8deg)}}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin-bottom:10px}
+.ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;grid-row:1/3}
+.ic svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:18px}
+.meta{font-size:13px;color:var(--mut);grid-column:2}
+.card .acts{grid-row:1/3;grid-column:3;display:flex;flex-direction:column;gap:6px}
+.card.locked{opacity:.55}
+.card .bar{grid-column:1/4;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.card .bar i{display:block;height:100%;background:var(--gold);border-radius:3px}
+.btn{min-height:44px;min-width:92px;padding:6px 12px;border-radius:12px;background:var(--g);color:#fff;font-weight:700;font-size:14px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.btn small{font-weight:400;font-size:12px;opacity:.9}
+.btn.s{background:transparent;color:var(--ink);border:2px solid var(--line);min-height:38px}
+.btn:disabled{background:light-dark(#c9cfc9,#2a3631);color:light-dark(#69736d,#7c8a83);cursor:default}
+.btn.s:disabled{background:transparent;opacity:.45}
+.ctray{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:12px}.ctray>span{font-weight:700;font-size:14px}
+.ctray>div{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px;justify-items:center}
+.chip{width:54px;height:54px;border-radius:50%;background:var(--c);color:#fff;font:700 15px "Frank Ruhl Libre";border:5px dashed #ffffffcc;box-shadow:0 0 0 3px var(--c),0 4px 6px #0004;transition:transform .15s}
+.chip.on{transform:translateY(-5px) scale(1.08);box-shadow:0 0 0 3px var(--c),0 0 0 6px var(--gold),0 8px 12px #0005}
+.chip:disabled{opacity:.35}.chip.sm{font-size:12px}
+.fcand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.fc .fe{font-size:46px;line-height:1.1}.fc b{font-size:17px}.fc small{color:var(--mut);font-size:12px}.fc .fperk{font-size:11px;font-weight:700;color:#0e7a4f;min-height:30px}.fc .btn{font-size:13px;padding:0 10px;min-height:36px;margin-top:4px}
+.fcouple{display:flex;justify-content:center;align-items:center;gap:6px;margin:4px 0 10px}.fcouple .fe{font-size:56px}.fcouple .fh{font-size:30px;animation:shp 1.4s infinite}
+.fl2 i{background:linear-gradient(90deg,#ff8fa3,#e0245e)!important}
+.fdates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px}.fdates button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.fdates .e{font-size:26px}.fdates b{font-size:12px}.fdates small{font-size:10px;color:var(--mut)}.fdates button:disabled{opacity:.45}
+.fgift{display:grid;gap:6px;max-height:46vh;overflow-y:auto}.fgift button,.fwed button{display:flex;flex-direction:column;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);text-align:start}.fgift small,.fwed small{color:var(--mut);font-size:12px}
+.fwed{display:grid;gap:8px}.fwed .n{font:700 18px "Frank Ruhl Libre";color:var(--gold2)}.fwed button:disabled,.fgift button:disabled{opacity:.45}
+.lnk{display:block;margin:14px auto 0;background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px}
+.ftree{display:flex;flex-direction:column;gap:6px}.ftree span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.ftree small{color:var(--mut);margin-inline-start:6px}
+textarea.bk{width:100%;height:70px;font:12px monospace;direction:ltr;border-radius:10px;border:2px solid var(--line);padding:8px;background:var(--bg);color:var(--ink);resize:none;word-break:break-all}
+#tut{position:fixed;z-index:40;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));background:#123d2f;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 24px #0007;border:2px solid var(--gold);max-width:520px;margin:auto}
+#tut p{margin:0 0 8px;font-size:15px;line-height:1.4}#tut div{display:flex;gap:8px;align-items:center;justify-content:space-between}#tut #tutSkip{background:none;border:0;color:#cfe;text-decoration:underline;font-size:12px}
+#tut .btn{min-height:34px;padding:0 16px;font-size:14px}#tut small{position:absolute;top:8px;left:12px;font-size:11px;opacity:.7}
+.tuton{animation:tutp 1.1s ease-in-out infinite!important;position:relative;z-index:6}@keyframes tutp{50%{box-shadow:0 0 0 6px #f5b301cc,0 0 24px #f5b301}}
+.rich{display:flex;flex-direction:column;gap:6px}.rich>div{display:grid;grid-template-columns:28px 36px 1fr auto;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rich .rk{font:700 18px "Frank Ruhl Libre";color:var(--mut)}.rich .e{font-size:26px}.rich .rn{font-weight:700}.rich .me{border:2px solid var(--gold);background:light-dark(#fff8dc,#2c2a14)}.rich .me .rk{color:var(--gold2)}
+.ipo .meta .ok{color:#0e7a4f;font-weight:700}.ipo .up{color:#0e7a4f}.ipo .dn{color:#c0392b}.ipo .btns{display:flex;gap:8px}.ipo .btns .btn{flex:1}
+.hub button:last-child:nth-child(odd){grid-column:1/3}
+.card.hol{border:2px solid var(--gold);background:light-dark(#fffbea,#2c2a14)}
+.seg{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.seg button{min-height:40px;padding:0 16px;border-radius:20px;border:2px solid var(--line);font-weight:500;font-size:14px}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg[data-seg=stg]{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.seg[data-seg=stg] button{flex:none;padding:0 14px}
+.grp{font-family:"Frank Ruhl Libre";font-size:18px;margin:18px 0 8px;color:var(--mut)}
+.up{color:var(--up)}.dn{color:var(--red)}
+.spark{grid-column:1/4;width:100%;height:42px}
+.spark polyline{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
+/* business photo cards */
+.bz{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px;padding:0;box-shadow:0 2px 10px #0000000f}
+.bz.can{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.ph{position:relative;aspect-ratio:16/8;background:radial-gradient(circle at 70% 20%,#ffffff30,transparent 60%),linear-gradient(160deg,var(--c),#0a1a14);display:grid;place-items:center;overflow:hidden}
+.ph>svg{width:72px;height:72px;stroke:#ffffff55;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lv{position:absolute;top:10px;inset-inline-end:10px;background:var(--gold);color:#1d1500;border-radius:20px;padding:3px 12px;font-weight:700;font-size:13px;box-shadow:0 2px 8px #0005}
+.lk{display:none;position:absolute;inset:0;place-items:center;background:#0b1410a8}
+.lk svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2}
+.bz.locked .lk{display:grid}.bz.locked img{filter:grayscale(1)}
+.bi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 14px;align-items:center}
+.bi h3{font-size:19px}.bi .meta{grid-column:1}
+.inc{grid-row:1/3;grid-column:2;font:700 18px "Frank Ruhl Libre";color:light-dark(#0e5a42,#f5b301)}
+#modal .box.sh{padding:0;overflow:hidden;text-align:start;max-height:92vh;overflow-y:auto}
+.sh .ph{aspect-ratio:16/9}.sh .in{padding:16px 18px 20px}.sh .in p{margin:2px 0 14px}
+.ul{list-style:none;padding:0;margin:0 0 16px;counter-reset:u}
+.ul li{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:10px;font-size:15px;counter-increment:u}
+.ul li span:first-child::before{content:counter(u) ". ";color:var(--mut)}
+.ul li.done{color:var(--up)}.ul li.done span:first-child::before{content:"✓ ";color:var(--up)}
+.ul li.nx{background:light-dark(#fff4cc,#2c2a14);font-weight:700}
+.cr{margin-top:20px;font-size:13px;color:var(--mut)}.cr summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.cr ul{padding-inline-start:18px;margin:0}.cr a{color:inherit}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.it,.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-align:start;padding:0;width:100%}
+.it .ph,.tile .ph{aspect-ratio:4/3}.it .ph>svg,.tile .ph>svg{width:52px;height:52px}
+.it.re{margin-bottom:14px}.it.re .ph{aspect-ratio:16/8}.it.re .ph>svg{width:72px;height:72px}
+.ii{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ii h3{font-size:16px}.it.re .ii h3{font-size:19px}
+.ii>.btn{margin-top:auto;width:100%}
+.it.locked .lk{display:grid}.it.locked img{filter:grayscale(1)}
+.row2{display:flex;gap:8px;margin-top:6px}.row2 .btn{flex:1}
+.cnt{font-size:13px;color:light-dark(#0e5a42,#f5b301);margin-top:auto}
+.back{min-height:44px;font-weight:700;color:var(--mut);padding:0}
+.ch{font-size:24px;margin:0 0 12px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.stat b{display:block;font-family:"Frank Ruhl Libre";font-weight:700;font-size:20px}
+.stat span{font-size:12px;color:var(--mut)}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.row .tr{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.row .tr i{display:block;height:100%;border-radius:6px}
+.row .v{text-align:left}
+.boost{background:var(--gold);color:#1d1500;border-radius:12px;padding:8px 12px;margin-bottom:10px;font-weight:500;font-size:14px}
+/* real estate & stocks */
+.hero{background:linear-gradient(135deg,#1c7a5b,var(--g2));color:#d9eee4;border-radius:18px;padding:14px 16px;margin-bottom:12px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.hero .big{font:700 32px/1.1 "Frank Ruhl Libre";color:var(--gold)}.hero .dv{margin-top:6px;padding-top:8px;border-top:1px solid #ffffff22}.hero .dv b{color:#fff}
+.chips .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chips .seg button{flex:none;min-height:36px;padding:0 14px;background:var(--card)}.chips .seg button.on{background:var(--ink)}
+.prop{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px;padding:0;box-shadow:0 2px 10px #0000000f}
+.prop .ph{aspect-ratio:16/9}.prop.can{border-color:var(--gold)}.prop.own{border-color:var(--up);box-shadow:0 0 0 2px var(--up)}
+.prop.own .ph::after{content:"שלך";position:absolute;top:10px;inset-inline-end:10px;background:var(--up);color:#fff;border-radius:20px;padding:3px 12px;font-weight:700;font-size:13px}
+.pi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 14px 12px;align-items:center}
+.pi .pr{font:700 24px "Frank Ruhl Libre"}.pi .rr{font-size:14px;color:light-dark(#0e5a42,#f5b301);font-weight:500}.pi h3{font-size:17px;grid-column:1/3}
+.loc{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--mut);grid-column:1/3}.loc svg{width:16px;height:16px;stroke:var(--g);fill:none;stroke-width:2;flex:none}
+.ups{display:flex;gap:6px;grid-column:1/3;margin-top:6px}.ups i{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center}
+.ups svg,.ru i svg{width:18px;height:18px;stroke:var(--mut);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ups i.on{background:var(--g);border-color:var(--g)}.ups i.on svg{stroke:#fff}
+.rup{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ru{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border:1.5px solid var(--line);border-radius:12px;font-size:11.5px;line-height:1.2;text-align:center;min-height:44px}
+.ru i{width:34px;height:34px;border-radius:10px;background:var(--line);display:grid;place-items:center}.ru small{font-size:11px;color:var(--mut)}
+.ru.on{border-color:var(--up)}.ru.on i{background:var(--up)}.ru.on i svg{stroke:#fff}.ru:disabled:not(.on){opacity:.5;cursor:default}
+.av{position:relative;width:46px;height:46px;flex:none;border-radius:50%;overflow:hidden;background:var(--c);display:grid;place-items:center;box-shadow:0 0 0 1px var(--line)}
+.av b{font:700 11px "Frank Ruhl Libre";color:#fff;letter-spacing:.5px}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:2px 16px}
+.hc{flex:none;width:128px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;font-size:14px}
+.hc span{font-size:13px;font-weight:500}
+.slist{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.srow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);min-height:64px}.srow:last-child{border-bottom:0}
+.sn{flex:1;display:flex;flex-direction:column}.sn b{font-weight:500}.sn small,.sv small{font-size:12.5px;color:var(--mut)}
+.sv{display:flex;flex-direction:column;align-items:flex-end}.sv b{font-weight:700}
+.sth{display:flex;align-items:center;gap:12px;margin-bottom:8px}.sth .av{width:60px;height:60px}.sth h2{font-size:26px}
+.stp{font:700 28px "Frank Ruhl Libre";margin-bottom:4px}.stp span{font:500 15px Heebo}
+.spark.big{height:110px;margin:4px 0 12px;display:block}
+/* nav */
+nav{position:fixed;bottom:0;inset-inline:0;z-index:30;display:flex;justify-content:center;padding:0 8px calc(8px + var(--safe-b));pointer-events:none}
+nav div{pointer-events:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;max-width:560px;background:var(--g2);border-radius:22px;padding:6px;box-shadow:0 8px 24px #0006}
+nav button{min-height:56px;border-radius:16px;color:#b9d6c8;font-size:11.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:var(--g);color:var(--gold)}
+/* modal & toast */
+#modal{position:fixed;inset:0;z-index:50;background:#000a;display:none;place-items:center;padding:20px}
+#modal .box{background:var(--card);border-radius:22px;padding:24px;max-width:380px;width:100%;text-align:center}
+#modal h2{font-size:30px;margin-bottom:8px;color:var(--g)}
+:root[data-theme=dark] #modal h2{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #modal h2{color:var(--gold)}}
+#modal p{margin:0 0 18px;color:var(--mut)}
+#modal .big{font:700 36px "Frank Ruhl Libre";color:var(--gold2);margin:4px 0 16px}
+#modal .btns{display:flex;gap:8px;justify-content:center}
+#toast{position:fixed;z-index:40;top:calc(96px + var(--safe-t));inset-inline:16px;margin:auto;max-width:520px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;font-weight:500;font-size:15px;transform:translateY(-20px);opacity:0;transition:.3s;pointer-events:none}
+#toast.on{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#achpop{position:fixed;z-index:45;top:calc(14px + var(--safe-t));inset-inline:16px;margin:auto;max-width:440px;background:linear-gradient(135deg,#f5b301,#ffd34d);color:#1d1500;border-radius:16px;padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px #0006;transform:translateY(-140%);transition:.35s;pointer-events:none}
+#achpop.on{transform:none}
+#achpop svg{width:34px;height:34px;flex:none;fill:none;stroke:#1d1500;stroke-width:2}
+#achpop b{display:block;font-size:15px}#achpop span{font-size:13px}
+.box.wide{max-width:520px;max-height:84vh;overflow:auto;text-align:start;padding:20px 16px}
+.box.wide h2{text-align:center}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:12px 0}
+.ab{border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:3px;font-size:13px;background:var(--bg)}
+.ab i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--gold)}
+.ab i svg{width:20px;height:20px;fill:none;stroke:#1d1500;stroke-width:2}
+.ab b{font-size:14px}.ab em{font-style:normal;color:var(--up);font-weight:700}
+.ab.off{opacity:.45}.ab.off i{background:var(--line)}
+.ab.off i svg{stroke:var(--ink)}
+.agrp{font-size:15px;margin:14px 2px 0}
+.days{grid-column:1/4;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
+.days span{border-radius:8px;background:var(--line);text-align:center;font-size:11px;padding:4px 0;font-weight:700}
+.days span.ok{background:var(--g);color:#fff}.days span.now{background:var(--gold);color:#1d1500}
+.dprize{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0}
+.dprize div{border:1px solid var(--line);border-radius:10px;padding:6px 2px;font-size:11px;text-align:center}
+.dprize div.ok{background:var(--g);color:#fff;border-color:var(--g)}.dprize div.now{background:var(--gold);color:#1d1500;border-color:var(--gold);font-weight:700}
+.pcard{background:linear-gradient(160deg,var(--g),#0a3f2f);color:#fff;border-radius:22px;padding:18px;display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px 14px;align-items:center;margin-bottom:12px}
+.pav{grid-row:1/4;width:78px;height:78px;border-radius:50%;background:#ffffff1a;border:3px solid var(--gold);font-size:42px;display:grid;place-items:center;position:relative}
+.pav small{position:absolute;bottom:-4px;inset-inline-start:-4px;background:var(--gold);color:#1d1500;border-radius:10px;font-size:11px;font-weight:700;padding:1px 6px}
+.pcard h2{color:#fff;margin:0;font-size:24px;display:flex;gap:8px;align-items:center}
+.pcard h2 button{font-size:13px;color:var(--gold);text-decoration:underline;font-weight:500}
+.ptitle{color:var(--gold);font-weight:700;font-size:16px}.pcard .sub{color:#cfe3d9;margin:0}
+.pnw{grid-column:1/3;margin-top:10px;border-top:1px solid #ffffff26;padding-top:10px}
+.pnw span{font-size:13px;color:#cfe3d9;display:block}.pnw .big{margin:0;color:var(--gold);display:block;font-size:34px}
+.pbar{height:10px;background:#ffffff26;border-radius:5px;overflow:hidden;margin-top:6px}.pbar i{display:block;height:100%;background:var(--gold);border-radius:5px}
+.pnext{font-size:12px;color:#cfe3d9;margin-top:4px}
+.ttl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}
+.ttl span{border-radius:20px;padding:5px 10px;font-size:13px;font-weight:700;background:var(--line);color:var(--mut)}
+.ttl span.ok{background:var(--g);color:#fff}.ttl span.now{background:var(--gold);color:#1d1500;box-shadow:0 0 0 3px #f5b30155}
+.stats.s4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.avs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.avs button{font-size:30px;height:56px;border-radius:14px;border:2px solid var(--line)}.avs button.on{border-color:var(--gold);background:#f5b30122}
+.nm{width:100%;font:inherit;font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+.mgr{display:flex;gap:12px;align-items:center;border:2px dashed var(--line);border-radius:14px;padding:10px 12px;margin-bottom:14px}
+.mgr.on{border-style:solid;border-color:var(--gold);background:light-dark(#fff8dc,#2c2a14)}
+.mgr .fa{font-size:32px;width:48px;height:48px;border-radius:50%;background:var(--line);display:grid;place-items:center;flex:none}
+.mgr.on .fa{background:var(--gold)}
+.mgr div{flex:1;font-size:13px}.mgr b{display:block;font-size:15px}
+.mgr .btn{flex:none;width:auto;min-width:110px}
+.mtag{font-size:12px;color:var(--gold2,#a37a00);font-weight:700}
+.heir{background:linear-gradient(160deg,#3b2a6b,#1e1640);color:#fff;border-radius:20px;padding:16px;margin:14px 0}
+.heir h3{color:#ffd34d;font-size:20px;margin-bottom:4px}.heir p{color:#d9d2f0;font-size:14px;margin:4px 0}
+.heir .big{color:#ffd34d;margin:6px 0;font-size:30px}
+.heir .btn{background:#ffd34d;color:#1d1500;margin-top:8px}
+.heir .btn:disabled{opacity:.5}
+.heir .pbar{background:#ffffff26}
+.hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.hub button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;position:relative;min-height:92px}
+.hub button .e{font-size:28px;line-height:1}.hub button b{font-size:16px}.hub button span{font-size:12px;color:var(--mut)}
+.hub button.hot{border:2px solid var(--gold);background:light-dark(#fff8dc,#2c2a14)}
+.hub button.hot::after{content:"";position:absolute;top:10px;inset-inline-end:10px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.ms{grid-column:1/4;display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-size:13px}
+.mrow .tr{grid-column:1/2;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.mrow .tr i{display:block;height:100%;background:var(--up)}
+.mrow button{grid-row:1/3;grid-column:2;min-height:34px;min-width:70px;border-radius:10px;background:var(--g);color:#fff;font-weight:700;font-size:13px;padding:0 10px}
+.mrow button:disabled{background:var(--line);color:var(--mut)}
+.mrow.ok{opacity:.55}
+.wheel{position:relative;width:250px;height:250px;margin:14px auto}
+.wheel .wd{position:absolute;inset:0;border-radius:50%;border:6px solid var(--gold);transition:transform 4.2s cubic-bezier(.15,.85,.2,1);box-shadow:0 6px 20px #0004}
+.wheel .wd span{position:absolute;left:50%;top:50%;width:0;height:0;font-size:12px;font-weight:700;color:#fff}
+.wheel .wd span i{position:absolute;left:0;transform:translate(-50%,-50%);white-space:nowrap;font-style:normal;text-shadow:0 1px 2px #0008}
+.wheel::after{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%);border:12px solid transparent;border-top:22px solid var(--red);filter:drop-shadow(0 2px 2px #0006)}
+.wheel .hubc{position:absolute;inset:40%;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:22px}
+.cz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.cz h3{font-size:19px;margin-bottom:6px}
+.rbtn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.rbtn button{min-height:48px;border-radius:12px;font-weight:700;color:#fff;font-size:14px;line-height:1.1}
+.rbtn small{display:block;font-weight:500;font-size:11px;opacity:.85}
+.rres{display:flex;align-items:center;gap:12px;min-height:64px}
+.rnum{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:700 24px "Frank Ruhl Libre";color:#fff;background:#555;flex:none}
+.reels{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.reels span{width:68px;height:76px;border-radius:14px;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font-size:40px}
+.bk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.bk .btn{min-width:0;font-size:13px}
+.dev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.dev h3{font-size:16px}.dev .meta{font-size:13px;color:var(--mut)}
+.dev .bar{grid-column:1/4;height:8px;background:var(--line);border-radius:4px;overflow:hidden}.dev .bar i{display:block;height:100%;background:var(--gold)}
+.dev .btn{min-width:96px}
+.auc .big{margin:4px 0}.auc .who{font-weight:700;font-size:16px}.auc .who.me{color:var(--up)}.auc .who.bot{color:var(--red)}
+.auc .tm{font:700 28px "Frank Ruhl Libre"}
+.rep{text-align:start}.rep .row2b{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rep .row2b b{font-family:"Frank Ruhl Libre";font-weight:700}
+.ctab{display:flex;gap:6px;margin-bottom:12px}
+.rw{position:relative;width:270px;height:270px;margin:6px auto 4px}
+.rw svg{width:100%;height:100%;overflow:visible}
+#rwW{transition:transform 5.6s cubic-bezier(.12,.75,.18,1)}
+#rwB{transition:transform 5.2s cubic-bezier(.2,.8,.3,1)}
+#rwBr{transition:transform 1.4s ease-in 3.4s}
+.rhist{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;min-height:26px}
+.rhist span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.rmsg{text-align:center;font-weight:700;min-height:22px;margin:6px 0}
+.rboard{direction:ltr;display:grid;grid-template-columns:54px repeat(3,minmax(0,1fr));gap:3px;background:#0b5a3e;padding:6px;border-radius:14px;border:3px solid #6b4026;user-select:none}
+.rboard button{position:relative;min-height:34px;border-radius:6px;color:#fff;font-weight:700;font-size:15px;border:1px solid #ffffff40;background:#0e6b4a}
+.rboard .rr{background:#c0392b}.rboard .rb{background:#1d1d1d}.rboard .r0{background:#13985f;grid-column:2/5}
+.rboard .dz{grid-column:1;grid-row:span 4;font-size:12px;writing-mode:vertical-rl;transform:rotate(180deg)}
+.rboard .col{font-size:12px}
+.rboard .nc{position:relative;display:grid}.rboard .nc>button:first-child{min-height:40px}
+.rboard .sp{position:absolute;z-index:3;width:20px;height:20px;min-height:0;padding:0;border-radius:50%;background:#ffffff1c;border:1.5px dashed #ffffff70}
+.rboard .sp:active{background:#f5b30188}
+.rboard .sr{right:-11.5px;top:50%;margin-top:-10px}.rboard .sb{bottom:-11.5px;left:50%;margin-left:-10px}
+.rboard .sq{right:-11.5px;bottom:-11.5px;border-style:solid;border-radius:4px}.rboard .st{top:-11.5px;left:50%;margin-left:-10px}
+.rboard .sp i{min-width:22px;height:22px}
+.rboard .out{font-size:12px;min-height:38px}
+.rboard .ob{grid-column:1/5;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.rboard .win{outline:3px solid var(--gold);outline-offset:-1px;box-shadow:0 0 12px var(--gold)}
+.rboard i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);min-width:24px;height:24px;padding:0 4px;border-radius:12px;background:radial-gradient(#ffe27a,#d99a00);border:2px dashed #fff;color:#1d1500;font-size:10px;font-style:normal;display:grid;place-items:center;box-shadow:0 2px 4px #0008;pointer-events:none}
+.rctl{display:flex;gap:8px;align-items:center;margin-top:10px}.rctl span{flex:1;font-size:14px}.rctl .btn{flex:none;width:auto;min-width:92px}
+
+/* ===== luxury theme ===== */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#09090b;--card:#141317;--ink:#f3ead6;--mut:#9d947f;--line:#2a2721;--g:#1d1a14;--g2:#0a0a0c;--gold:#d9b45a;--gold2:#e2c271;--up:#41d08f;--red:#e2566c;
+ --gg:linear-gradient(135deg,#fbecb2 0%,#e6c467 32%,#b98a2e 68%,#ecd38c 100%);--hair:1px solid #d9b45a2b;--cardbg:linear-gradient(160deg,#19181c 0%,#111013 100%)}
+body{background:radial-gradient(900px 520px at 50% -160px,#2b2313 0%,transparent 62%),var(--bg);background-attachment:fixed;letter-spacing:.15px}
+h1,h2,h3{letter-spacing:.2px}
+.sec>h2{font-size:30px;font-weight:900;color:var(--gold2);text-shadow:0 2px 18px #d9b45a33}
+#modal h2,.hero .big:not(.n),#modal .big:not(.n){color:var(--gold2)!important}
+#cash,.big.n,.stp,.auc .tm{background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+#cash{font-weight:900;font-size:36px}
+#top{background:linear-gradient(180deg,#121115f2,#0a0a0ce8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:var(--hair)}
+#ips,#title{color:#a89e87}#title b{color:var(--gold);font-weight:900}
+#ticker{background:linear-gradient(90deg,#15130f,#1d1912,#15130f);color:#e8d39a;border-bottom:var(--hair);font-weight:400;letter-spacing:.3px}
+#hero{background:radial-gradient(380px 240px at 50% 42%,#4a3816 0%,transparent 70%),linear-gradient(180deg,#0c0b0d,#171410);border-bottom:var(--hair)}
+#tapv{color:#bfb397}
+#shBtn{background:radial-gradient(circle at 34% 26%,#fff6cf 0%,#eccb6c 30%,#c39235 62%,#7d5814 100%);color:#2a1c04;box-shadow:0 0 0 2px #f4dd96,0 0 0 9px #d9b45a1f,0 0 60px #d9b45a55,inset 0 -10px 22px #6e4a0c,inset 0 8px 16px #fff5cc99}
+#shBtn b{font-weight:900;text-shadow:0 1px 0 #fff3c066}
+#shBtn.cd{background:radial-gradient(circle at 34% 26%,#f2f2f2,#a9a9ad 45%,#5d5d63);box-shadow:0 0 0 2px #d6d6da,0 0 0 9px #ffffff10,inset 0 -10px 22px #3c3c42,inset 0 8px 16px #ffffff88;color:#1d1d22}
+#bonus{background:linear-gradient(135deg,#2f8f5b,#1c6b41);border-color:#d9b45a}
+.card,.hub button,.stat,.cz,.dev,.slist,.hc,.it,.tile,.bz,.prop,.fc,.fdates button,.rich>div,.ctray,.ftree span,.ab,.reels span,.mgr{background:var(--cardbg);border:var(--hair);box-shadow:0 10px 28px #0000005c,inset 0 1px 0 #ffffff09}
+.card{border-radius:18px}.bz,.prop{border-radius:20px}
+.ic{background:linear-gradient(145deg,#2d2617,#14110b)!important;border:1px solid #d9b45a5c;box-shadow:inset 0 1px 0 #ffffff14,0 4px 12px #0006}
+.ic svg{stroke:var(--gold)}
+.btn{background:var(--gg);color:#1d1506;box-shadow:0 6px 18px #d9b45a2e,inset 0 1px 0 #ffffffaa;text-shadow:0 1px 0 #ffffff55;letter-spacing:.2px}
+.btn small{opacity:.8}
+.btn.s{background:#ffffff05;color:var(--ink);border:1px solid #d9b45a66;box-shadow:none;text-shadow:none}
+.btn:disabled,.btn.s:disabled{background:#211f24;color:#6f685b;box-shadow:none;text-shadow:none;border-color:#2c2924;opacity:1}
+.seg button{border:1px solid #d9b45a33;background:#131216;color:var(--mut)}
+.seg button.on,.chips .seg button.on{background:var(--gg);color:#1d1506;border-color:transparent;font-weight:700}
+.chips .seg button{background:#131216}
+nav div{background:linear-gradient(180deg,#18171bf0,#0c0b0ef0);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:var(--hair);box-shadow:0 14px 36px #000b}
+nav button{color:#857d6c}nav button.on{background:linear-gradient(180deg,#2b2517,#17130c);color:var(--gold);box-shadow:inset 0 0 0 1px #d9b45a55}
+#modal{background:#000000c4;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#modal .box{background:linear-gradient(170deg,#1d1b20,#0f0e11);border:1px solid #d9b45a4d;box-shadow:0 30px 80px #000d,inset 0 1px 0 #ffffff0d}
+#modal h2{font-weight:900}#modal p{color:#b5ab95}
+#toast{background:linear-gradient(135deg,#221e15,#15130e);color:#f3e6c4;border:1px solid #d9b45a66;box-shadow:0 12px 30px #000b}
+#achpop{background:linear-gradient(135deg,#2b2314,#15110a);color:#f3e6c4;border:1px solid #d9b45a99;box-shadow:0 12px 34px #000c,0 0 30px #d9b45a33}#achpop svg{stroke:var(--gold)}
+.hero{background:radial-gradient(320px 150px at 88% 0%,#d9b45a2b,transparent 70%),linear-gradient(160deg,#1e1a13,#0f0e10);border:1px solid #d9b45a45;color:#b9ad93;box-shadow:0 12px 30px #0007}
+.hero .dv{border-top-color:#d9b45a26}.hero .dv b{color:var(--ink)}
+.pcard{background:radial-gradient(320px 170px at 90% 0%,#d9b45a2e,transparent 70%),linear-gradient(160deg,#1e1a13,#0e0d10);border:1px solid #d9b45a55;box-shadow:0 14px 34px #0008}
+.pcard .sub,.pnw span,.pnext{color:#b0a68e}.pnw{border-top-color:#d9b45a2e}.pav{background:#ffffff08}
+.heir{background:radial-gradient(260px 140px at 90% 0%,#b28cff26,transparent 70%),linear-gradient(160deg,#1c1628,#0d0b13);border:1px solid #b79cff3d}
+.heir .btn{background:var(--gg)}
+.boost{background:var(--gg);color:#1d1506;font-weight:700}
+.lv,.days span.now,.ttl span.now,.dprize div.now{background:var(--gg);color:#1d1506}
+.bz.can,.prop.can{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 26px #d9b45a30}
+.prop.own{border-color:var(--up);box-shadow:0 0 0 1px var(--up)}
+.hub button.hot,.card.hol,.rich .me,.mgr.on{border-color:var(--gold);background:radial-gradient(200px 120px at 90% 0%,#d9b45a2a,transparent 70%),linear-gradient(160deg,#241f14,#121014);box-shadow:0 0 24px #d9b45a26}
+.days span,.ttl span{background:#1e1c1a}.days span.ok,.ttl span.ok,.dprize div.ok{background:#2d2719;color:var(--gold);border-color:#3a3220}
+.mrow button{background:var(--gg);color:#1d1506}.mrow button:disabled{background:#211f24;color:#6f685b}
+.card .bar,.mrow .tr,.row .tr,.pbar,.dev .bar{background:#25221d}
+.card .bar i,.pbar i,.dev .bar i{background:var(--gg)}
+.inc,.cnt,.pi .rr,.fwed .n{color:var(--gold)}
+.loc svg{stroke:var(--gold)}.ups i.on{background:var(--gold);border-color:var(--gold)}.ups i.on svg{stroke:#1d1506}
+.ab i{background:var(--gg)}.mgr.on .fa{background:var(--gg)}
+.grp{color:#cdb57c;letter-spacing:.3px}
+.shc{background:linear-gradient(160deg,#211d16,#131115);border:var(--hair)}.shc .bub{background:#f6eedb}.shc .bub:after{border-left-color:#f6eedb}
+.sho button{background:#19171b;border:1px solid #d9b45a3a;box-shadow:0 4px 0 #0007}.sho button:active{background:#2b2517}.sho button.no{background:#3a1a20}
+.shr div{background:#1e1a13;border:var(--hair)}.shr b,.shg .shtop b{color:var(--gold)}
+#tut{background:linear-gradient(160deg,#221d12,#0f0d0a);border-color:var(--gold)}
+.fc .fperk,.ipo .meta .ok,.ipo .up{color:var(--up)}
+.avs button.on{background:#d9b45a22}
+.av{box-shadow:0 0 0 1px #d9b45a55}
+.ph{background:radial-gradient(circle at 70% 20%,#ffffff1c,transparent 60%),linear-gradient(160deg,var(--c),#0b0a0c)}
+.rhero .big{font-size:40px}
+.rich .t0{border-color:#e6c467;box-shadow:0 0 18px #d9b45a3a}.rich .t0 .rk{color:#e6c467}.rich .t1 .rk{color:#cfd3da}.rich .t2 .rk{color:#d08f5a}
+.rgap{text-align:center;color:var(--mut);margin:2px 0;letter-spacing:4px}
+.rich>div{grid-template-columns:34px 34px 1fr auto}.rich .rn{font-weight:500}.rich .n{font-weight:700;color:var(--gold)}
+
+/* ===== roulette luxury ===== */
+.cz.czr{background:radial-gradient(420px 260px at 50% 0%,#2a4a3a55,transparent 70%),var(--cardbg)}
+.rw{width:290px;height:290px;filter:drop-shadow(0 18px 30px #000c) drop-shadow(0 0 22px #d9b45a22)}
+.rhist span{background-image:linear-gradient(#ffffff26,transparent);box-shadow:0 0 0 1.5px #d9b45a88,0 3px 6px #0008;font-family:"Frank Ruhl Libre",serif}
+.rhist span:first-child{width:32px;height:32px;font-size:14px;box-shadow:0 0 0 2px var(--gold),0 0 14px #d9b45a66}
+.rmsg{color:var(--gold2);font-size:16px}
+.rboard{background:radial-gradient(120% 80% at 50% 20%,#11744d 0%,#0a4f34 55%,#063523 100%);border:2px solid #d9b45a;box-shadow:0 0 0 4px #1a120a,0 0 0 5px #d9b45a66,0 18px 40px #000b,inset 0 0 40px #0008;gap:4px;padding:8px;border-radius:16px}
+.rboard button{border:1px solid #f2d98a55;font-family:"Frank Ruhl Libre",serif;font-size:17px;text-shadow:0 1px 2px #000a;box-shadow:inset 0 1px 0 #ffffff22,0 2px 4px #0005}
+.rboard .rr{background:linear-gradient(180deg,#d01f3a,#8a0e20)}.rboard .rb{background:linear-gradient(180deg,#2a2a2e,#0b0b0c)}
+.rboard .r0{background:linear-gradient(180deg,#19a866,#08603a)}
+.rboard .dz,.rboard .col,.rboard .out{background:#ffffff08;color:#f3dc95;border-color:#d9b45a66;font-family:Heebo,sans-serif;font-weight:700}
+.rboard .out.rr{background:linear-gradient(180deg,#d01f3a,#8a0e20);color:#fff}.rboard .out.rb{background:linear-gradient(180deg,#2a2a2e,#0b0b0c);color:#fff}
+.rboard .sp{background:#f3dc9518;border-color:#f3dc95aa;box-shadow:none}
+.rboard .win{outline:2px solid #ffe9a6;box-shadow:0 0 0 2px #d9b45a,0 0 18px #ffd86b}
+.rboard i{background:radial-gradient(circle at 40% 35%,#fff3c4,#e2bd5c 45%,#9c701c);border:2px dashed #fff8e0;color:#241904;font-family:Heebo,sans-serif;box-shadow:0 3px 6px #000b,0 0 0 1.5px #6b4a10}
+.rctl{padding-top:6px}
+
+/* ===== football ===== */
+.fcard{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:12px 14px;margin:4px 0 14px;border-radius:18px;background:radial-gradient(240px 120px at 10% 0%,#2e86de33,transparent 70%),radial-gradient(240px 120px at 95% 100%,#16a06433,transparent 70%),var(--cardbg);border:1px solid #d9b45a66;box-shadow:0 10px 26px #0007}
+.fcard .e{font-size:34px;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#0f5a37,#083220);border:1px solid #d9b45a66}
+.fcard span:nth-child(2){flex:1;display:flex;flex-direction:column}.fcard b{font-size:17px}.fcard small{color:var(--mut);font-size:12.5px}.fcard>b{color:var(--gold);font-size:20px}
+.fcbuy{text-align:center;padding:20px 16px;border-radius:22px;background:radial-gradient(300px 200px at 50% 0%,#16a06433,transparent 70%),var(--cardbg);border:1px solid #d9b45a55}
+.fcbuy .e{font-size:64px}.fcbuy h3{font-size:24px;color:var(--gold2);margin:6px 0}.fcbuy p{color:#b5ab95;font-size:14px}.fcbuy .btn{margin:12px auto 0;min-width:180px}
+.lgl{display:flex;flex-direction:column;gap:4px;margin:10px auto;max-width:260px}.lgl span{background:#ffffff08;border:var(--hair);border-radius:10px;padding:6px;font-size:13px}
+.fchero{position:relative;display:grid;grid-template-columns:64px 1fr;gap:4px 12px;align-items:center;padding:16px;border-radius:22px;margin-bottom:12px;background:radial-gradient(300px 160px at 85% 0%,#16a0643a,transparent 70%),linear-gradient(160deg,#10281d,#0c0c0f);border:1px solid #d9b45a55;box-shadow:0 14px 34px #0008}
+.fchero .crest{font-size:40px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#2a2416,#0e0c08);border:2px solid var(--gold);box-shadow:0 0 18px #d9b45a44}
+.fchero h2{font-size:24px;color:var(--ink)}.fchero p{margin:2px 0 0;color:#a9c4b6;font-size:13px}.fchero .lnk{position:absolute;top:8px;left:12px;margin:0;font-size:12px}
+.fcst{grid-column:1/3;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.fcst div{background:#ffffff08;border:var(--hair);border-radius:12px;padding:6px 4px;text-align:center;display:flex;flex-direction:column}
+.fcst b{font:700 18px "Frank Ruhl Libre";color:var(--gold2)}.fcst span{font-size:11px;color:var(--mut)}
+.trs{grid-column:1/3;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.trs span{font-size:12px;background:var(--gg);color:#1d1506;border-radius:20px;padding:3px 10px;font-weight:700}
+.nxm{text-align:center;padding:14px;border-radius:20px;margin-bottom:12px;background:radial-gradient(100% 120% at 50% 0%,#11744d55,transparent 70%),var(--cardbg);border:var(--hair)}
+.nxm>p:first-child{margin:0 0 6px;color:var(--mut);font-size:13px}.nxm .vs{display:flex;align-items:center;justify-content:center;gap:10px}.nxm .vs b{flex:1;font-size:16px}.nxm .vs span{color:var(--gold);font-weight:700}
+.nxm .sub{margin:6px 0 10px}.nxm .btn{margin:auto;min-width:170px}
+.ftb{border-radius:16px;overflow:hidden;border:var(--hair);background:var(--cardbg);margin-bottom:8px}
+.ftb>div{display:grid;grid-template-columns:26px 1fr 34px 44px 36px;gap:6px;align-items:center;padding:9px 10px;border-bottom:1px solid #ffffff0a;font-size:14px;border-inline-start:3px solid transparent}
+.ftb .fh{font-size:11px;color:var(--mut);background:#ffffff06}.ftb>div>span:nth-child(n+3),.ftb>div>b{text-align:center}
+.ftb .up{border-inline-start-color:var(--up)}.ftb .dn{border-inline-start-color:var(--red)}.ftb .me{background:linear-gradient(90deg,#d9b45a22,#d9b45a08);font-weight:700}.ftb .me span:nth-child(2){color:var(--gold2)}
+.ftb b{color:var(--gold2);font-family:"Frank Ruhl Libre"}
+.fhist{display:flex;flex-direction:column;gap:4px}.fhist span{font-size:13px;color:var(--mut);background:#ffffff06;border-radius:10px;padding:6px 10px}
+.fres{display:flex;flex-direction:column;gap:6px}.fres div{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:6px;padding:9px 10px;border-radius:12px;background:var(--cardbg);border:var(--hair);font-size:13px}
+.fres div span:last-child{text-align:left}.fres b{text-align:center;font:700 17px "Frank Ruhl Libre";color:var(--ink)}.fres .me{border-color:var(--gold)}.fres .me b{color:var(--gold2)}
+.fsq{display:flex;flex-direction:column;gap:6px}.fsq>div{display:grid;grid-template-columns:34px 1fr 40px auto;gap:8px;align-items:center;padding:8px 10px;border-radius:14px;background:var(--cardbg);border:var(--hair)}
+.fsq .xi{border-color:#d9b45a88}.fsq .pe{font-size:20px;text-align:center}.fsq .pn{display:flex;flex-direction:column}.fsq .pn b{font-size:14px}.fsq .pn small{font-size:11.5px;color:var(--mut)}
+.fsq .rt{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 17px "Frank Ruhl Libre";color:#1d1506;background:var(--gg)}.fsq .btn{min-width:84px;min-height:40px;font-size:12px}
+.crests{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.crests button{font-size:26px;width:46px;height:46px;border-radius:12px;border:1px solid #d9b45a33}.crests button.on{border-color:var(--gold);background:#d9b45a22}
+.live .lv1{color:var(--mut);margin:0 0 8px!important;text-align:center}.lsc{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}
+.lsc>div{display:flex;flex-direction:column;align-items:center;gap:2px}.lsc .e{font-size:34px}.lsc b{font-size:14px}.lsc small{font-size:11px;color:var(--mut)}
+.lsc .ls b{font:900 40px "Frank Ruhl Libre";color:var(--gold2)}.lsc .ls span{color:var(--up);font-weight:700}
+.lsc .ls b.gl{animation:gl .6s}@keyframes gl{30%{transform:scale(1.35);color:#fff}}
+.lbar{height:6px;border-radius:3px;background:#ffffff12;overflow:hidden;margin:12px 0 8px}.lbar i{display:block;height:100%;background:linear-gradient(90deg,#16a064,#d9b45a)}
+.lev{min-height:90px;max-height:200px;overflow:auto;display:flex;flex-direction:column;gap:4px}.lev p{margin:0!important;font-size:13px;padding:6px 10px;border-radius:10px;background:#ffffff08;color:var(--ink)!important}.lev .my{background:#d9b45a22;color:var(--gold2)!important;font-weight:700}.lev .fin{background:var(--gg);color:#1d1506!important;font-weight:700;text-align:center}
+.brand{position:relative;font:900 30px/1 "Frank Ruhl Libre",serif;letter-spacing:1px;margin-top:6px;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px #d9b45a44)}
+.brand small{display:block;font:500 11px Heebo,sans-serif;letter-spacing:3px;color:#a89e87;-webkit-text-fill-color:#a89e87;margin-top:4px}
+#coinwrap{margin-top:8px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div id="cash" class="n">₪0</div>
+    <div id="title"><b id="rank">חסר כל</b>הון נקי <span id="nw" class="n">₪0</span></div>
+    <div id="ips"><span class="n" id="ipsv">₪0</span> לשנייה</div>
+  </header>
+  <div id="ticker">ברוך הבא ל״הטייקון״! לחץ על "למשמרת!" כדי להרוויח את השקל הראשון שלך.</div>
+  <main id="main"></main>
+</div>
+<div id="tut" style="display:none"></div>
+<nav><div id="nav"></div></nav>
+<div id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
+<div id="toast" role="status"></div>
+<div id="achpop" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* ---------- data ---------- */
+const G={
+ cart:'<path d="M3 6h13l-1.5 8H5z"/><circle cx="7" cy="19" r="2"/><circle cx="14" cy="19" r="2"/><path d="M16 6l2-3h3"/>',
+ shop:'<path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-6h4v6"/>',
+ food:'<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/>',
+ cup:'<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M8 3v2M12 3v2"/>',
+ wash:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M7 6h2"/>',
+ chef:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 13v8"/><path d="M17 3c-2 2-2 6 0 8v10"/>',
+ gym:'<path d="M2 12h20"/><rect x="4" y="7" width="3" height="10" rx="1"/><rect x="17" y="7" width="3" height="10" rx="1"/>',
+ rocket:'<path d="M12 2c4 3 5 8 4 13H8C7 10 8 5 12 2z"/><circle cx="12" cy="9" r="2"/><path d="M8 15l-3 4h4M16 15l3 4h-4M11 19h2v3h-2z"/>',
+ basket:'<path d="M3 9h18l-2 11H5z"/><path d="M8 9l3-6M16 9l-3-6M9 13v4M15 13v4"/>',
+ plane:'<path d="M2 13l20-8-6 15-4-6z"/><path d="M12 14l10-9"/>',
+ bank:'<path d="M3 9l9-5 9 5z"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',
+ house:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+ bld:'<rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',
+ tower:'<path d="M9 21V6l3-4 3 4v15"/><path d="M5 21V11h4M19 21V9h-4M3 21h18"/>',
+ mall:'<path d="M3 21V9h18v12"/><path d="M3 9l3-5h12l3 5M8 21v-6h8v6M3 13h18"/>',
+ box:'<path d="M3 8l9-5 9 5v10l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v10"/>',
+ car:'<path d="M3 15l2-6h14l2 6v4H3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 11h14"/>',
+ boat:'<path d="M3 15h18l-3 5H6z"/><path d="M12 3v12M12 4l6 9h-6"/>',
+ heli:'<path d="M4 4h16M12 4v4"/><path d="M6 12a5 4 0 0 1 10 0v2H6z"/><path d="M16 12h6M8 18h8"/>',
+ gem:'<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 18 3-18"/>',
+ watch:'<circle cx="12" cy="12" r="6"/><path d="M9 3h6l1 3M9 21h6l1-3M8 3l-1 3M8 21l-1-3M12 9v3l2 1"/>',
+ art:'<rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="2"/><path d="M3 18l6-5 4 3 3-2 5 4"/>',
+ chart:'<path d="M3 3v18h18"/><path d="M6 15l4-5 4 3 6-8"/>',
+ coin:'<circle cx="12" cy="12" r="9"/><path d="M9 8v8M9 8h4a2 2 0 0 1 2 2v6"/>',
+ crown:'<path d="M3 18l2-11 5 5 2-7 2 7 5-5 2 11z"/>',
+ moto:'<circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M5 17l4-7h5l5 7M9 10L8 7H6M14 10l2-3h3"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ home:'<path d="M3 11l9-7 9 7v10H3z"/><circle cx="12" cy="14" r="3"/>',
+ pin:'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+ sofa:'<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M5 17v2M19 17v2"/>',
+ snow:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/><path d="M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/>',
+ tool:'<path d="M14.5 5.5a4 4 0 0 0 5 5L11 19a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 5.5L17 3l4 4-2.5 2.5"/>',
+ trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>',
+ gift:'<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v8h14v-8M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9zM12 9c2-4 6-4 6-1.5S14 9 12 9z"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3"/><circle cx="16" cy="16" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="16" cy="8" r="1.3"/><circle cx="8" cy="16" r="1.3"/>',
+ crane:'<path d="M4 21V5h10M4 5l6 6M14 5l6 2v3M18 10v4M16 14h4v3h-4z"/><path d="M2 21h8"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ park:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/>'
+};
+const svg=(g,c='')=>`<svg viewBox="0 0 24 24" ${c}>${G[g]}</svg>`;
+
+const CAREER=[
+ ['מחפש עבודה',1,0],['שליח אופניים',2,40],['מלצר',5,250],['ברמן',12,1200],['מוכר בחנות',30,6000],
+ ['מתכנת ג׳וניור',80,30000],['ראש צוות',220,180000],['סמנכ״ל',650,1.2e6],['מנכ״ל',2000,9e6],['יו״ר דירקטוריון',7000,8e7]
+];
+const BIZ=[
+ /* stage 1 — street */
+ {id:'juice',s:0,n:'עגלת מיצים',d:'מיצים סחוטים טריים בפינת השוק',g:'cart',c:50,i:.5,col:'#c9661a'},
+ {id:'falafel',s:0,n:'דוכן פלאפל',d:'פיתה, חומוס וסלטים מהבוקר',g:'food',c:600,i:5,col:'#a8621c'},
+ {id:'kiosk',s:0,n:'קיוסק שכונתי',d:'פתוח 24/7 לכל השכונה',g:'shop',c:4000,i:28,col:'#2f6fa8'},
+ {id:'cafe',s:0,n:'בית קפה',d:'אספרסו, מאפים וישיבה בחוץ',g:'cup',c:25000,i:150,col:'#6b4026'},
+ /* stage 2 — city */
+ {id:'bakery',s:1,n:'מאפייה ארטיזנית',d:'לחם מחמצת וחלות לשישי',g:'food',c:150000,i:800,col:'#9a6a2c'},
+ {id:'laundry',s:1,n:'רשת מכבסות',d:'מכבסות בשירות עצמי בכל העיר',g:'wash',c:700000,i:3200,col:'#1f8f8a'},
+ {id:'salon',s:1,n:'סלון יופי',d:'שיער, ציפורניים וטיפולי פנים',g:'shop',c:2.5e6,i:10000,col:'#a2457c'},
+ {id:'chef',s:1,n:'מסעדת שף',d:'מטבח פתוח ותפריט עונתי',g:'chef',c:9e6,i:33000,col:'#8f2a3e'},
+ /* stage 3 — companies */
+ {id:'gym',s:2,n:'רשת חדרי כושר',d:'מנויים בעשרה סניפים',g:'gym',c:3.5e7,i:110000,col:'#4b3fb0'},
+ {id:'agency',s:2,n:'משרד פרסום',d:'קמפיינים ללקוחות הגדולים במשק',g:'chart',c:1.2e8,i:350000,col:'#334a7a'},
+ {id:'studio',s:2,n:'אולפן הפקות',d:'פרסומות, פודקאסטים וסדרות',g:'art',c:4.5e8,i:1.2e6,col:'#3a2f2f'},
+ {id:'market',s:2,n:'רשת סופרמרקטים',d:'סניפים מהגליל ועד אילת',g:'basket',c:1.6e9,i:4e6,col:'#b8461a'},
+ /* stage 4 — corporations */
+ {id:'tech',s:3,n:'חברת הייטק',d:'מוצר ענן שנמכר בכל העולם',g:'rocket',c:6e9,i:1.3e7,col:'#11806a'},
+ {id:'build',s:3,n:'חברת בנייה',d:'שכונות ומגדלי מגורים',g:'tower',c:2.2e10,i:4.5e7,col:'#7a5a1e'},
+ {id:'hotel',s:3,n:'רשת מלונות',d:'מלונות בוטיק ואתרי נופש',g:'bld',c:8e10,i:1.5e8,col:'#1d6e8f'},
+ {id:'ship',s:3,n:'חברת ספנות',d:'צי אוניות מכולות בין יבשות',g:'boat',c:3e11,i:5e8,col:'#24476b'},
+ /* stage 5 — empire */
+ {id:'air',s:4,n:'חברת תעופה',d:'טיסות ישירות ליעדים בכל העולם',g:'plane',c:1.1e12,i:1.7e9,col:'#2459c9'},
+ {id:'chips',s:4,n:'מפעל שבבים',d:'מעבדים לטלפונים ולמחשבים',g:'box',c:4e12,i:6e9,col:'#3d4f5c'},
+ {id:'bank',s:4,n:'בנק פרטי',d:'ניהול הון למשפחות העשירות',g:'bank',c:1.5e13,i:2e10,col:'#6e5710'},
+ {id:'space',s:4,n:'חברת לוויינים',d:'אינטרנט מהחלל לכל כדור הארץ',g:'rocket',c:6e13,i:7e10,col:'#1b2440'}
+];
+/* photo credits (Wikimedia Commons) — filled by the image import */
+const CREDITS=[];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const STAGES=['רחוב','עיר','חברות','תאגידים','אימפריה'];
+const UPN=['ציוד חדש','צוות נוסף','קמפיין שיווק','סניף שני','מותג ארצי'];
+const UPM=[1,2,3.5,6,10,18];
+const UPC=[.6,1.5,4,10,25];
+const RE=[
+ {id:'parking',n:'חניה בחניון מקורה',l:'חולון',g:'park',p:12000,col:'#56606b'},
+ {id:'warehouse',n:'מחסן באזור התעשייה',l:'אשדוד',g:'box',p:30000,r:22,col:'#6f7b55'},
+ {id:'shop',n:'חנות קטנה ברחוב ראשי',l:'עפולה',g:'shop',p:90000,col:'#b8461a'},
+ {id:'room',n:'יחידת דיור',l:'בת ים',g:'house',p:200000,col:'#8a6d3c'},
+ {id:'studio',n:'דירת סטודיו',l:'באר שבע',g:'house',p:420000,r:210,col:'#c97b3c'},
+ {id:'rowhouse',n:'בית טורי',l:'דטרויט, ארה״ב',g:'house',p:650000,col:'#5b6e8a'},
+ {id:'apt3',n:'דירת 3 חדרים',l:'נתניה',g:'bld',p:1.1e6,col:'#3f7f86'},
+ {id:'garden',n:'בית עם גינה',l:'אטלנטה, ארה״ב',g:'house',p:1.4e6,col:'#4f7d3a'},
+ {id:'apt4',n:'דירת 4 חדרים',l:'חיפה',g:'house',p:1.9e6,r:860,col:'#3b7fb8'},
+ {id:'duplex',n:'דופלקס עם מרפסת',l:'ירושלים',g:'bld',p:3.2e6,col:'#9a6a2c'},
+ {id:'cottage',n:'קוטג׳ במושב',l:'עמק חפר',g:'house',p:4.5e6,col:'#6b8f4e'},
+ {id:'beach',n:'בית חוף',l:'קנקון, מקסיקו',g:'house',p:6e6,col:'#1f8f8a'},
+ {id:'retail',n:'מבנה מסחרי',l:'פתח תקווה',g:'shop',p:9e6,col:'#7a4a8a'},
+ {id:'penthouse',n:'פנטהאוז מול הים',l:'תל אביב',g:'bld',p:1.4e7,r:5600,col:'#1d6e8f'},
+ {id:'aptbld',n:'בניין דירות',l:'ליון, צרפת',g:'bld',p:2.5e7,col:'#455a8a'},
+ {id:'boutique',n:'מלון בוטיק',l:'אילת',g:'bld',p:4.5e7,col:'#c2461c'},
+ {id:'offices',n:'בניין משרדים',l:'הרצליה פיתוח',g:'bld',p:9e7,r:33000,col:'#455a8a'},
+ {id:'vineyard',n:'חוות כרמים',l:'טוסקנה, איטליה',g:'house',p:1.6e8,col:'#6e2f3f'},
+ {id:'logistics',n:'פארק לוגיסטי',l:'קריית גת',g:'box',p:3e8,col:'#56606b'},
+ {id:'mall',n:'קניון אזורי',l:'ראשון לציון',g:'mall',p:7e8,r:230000,col:'#a2457c'},
+ {id:'citytower',n:'מגדל משרדים',l:'לונדון, בריטניה',g:'tower',p:1.5e9,col:'#334a7a'},
+ {id:'resort',n:'אתר נופש על אי',l:'המלדיביים',g:'boat',p:3e9,col:'#1f8f8a'},
+ {id:'tower',n:'מגדל יוקרה',l:'רמת גן',g:'tower',p:6e9,r:1.8e6,col:'#2a3d6b'},
+ {id:'skyscraper',n:'גורד שחקים',l:'דובאי',g:'tower',p:1.5e10,col:'#8a6d12'},
+ {id:'quarter',n:'שכונה שלמה',l:'חריש',g:'home',p:4e10,col:'#3f6e4e'},
+ {id:'port',n:'מסוף נמל פרטי',l:'סינגפור',g:'boat',p:1e11,col:'#24476b'},
+ {id:'smartcity',n:'עיר חכמה',l:'הנגב',g:'tower',p:3e11,col:'#11806a'}
+];
+RE.forEach(x=>{if(!x.r)x.r=+(x.p*7.3e-4*Math.pow(x.p/3e4,-.073)).toPrecision(3)});
+const RID=Object.fromEntries(RE.map(r=>[r.id,r]));
+const OLD_RE=['warehouse','studio','apt4','penthouse','offices','mall','tower'];
+const REUP=[['ריהוט מלא','sofa'],['מטבח חדש','chef'],['מיזוג אוויר','snow'],['שיפוץ כללי','tool'],['חניה פרטית','park']];
+const ST=[
+ {n:'ענן כחול',t:'ANAN',p:42,v:.022,m:.0006,dv:3e-5,col:'#2459c9'},
+ {n:'שקד אנרגיה',t:'SHKD',p:118,v:.012,m:.0003,dv:1.8e-4,col:'#c98a00'},
+ {n:'בנק הדרום',t:'DRMB',p:76,v:.008,m:.0002,dv:2.5e-4,col:'#6e5710'},
+ {n:'פיקסל ביו',t:'PXBO',p:9.5,v:.035,m:.0004,dv:0,col:'#a2457c'},
+ {n:'אגרו נגב',t:'AGRN',p:24,v:.015,m:.0003,dv:1e-4,col:'#4f7d3a'},
+ {n:'נמלי הצפון',t:'NMLZ',p:210,v:.01,m:.00025,dv:2e-4,col:'#24476b'},
+ {n:'מטבע X',t:'XCN',p:3.2,v:.06,m:.0005,dv:0,k:1,col:'#13201b'},
+ {n:'שחקים תעופה',t:'SHKM',p:64,v:.018,m:.0004,dv:8e-5,col:'#2459c9'},
+ {n:'סיליקון גליל',t:'SLGL',p:340,v:.02,m:.0006,dv:2e-5,col:'#3d4f5c'},
+ {n:'אורביט לוויינים',t:'ORBT',p:155,v:.03,m:.0007,dv:0,col:'#1b2440'},
+ {n:'מלונות החוף',t:'CHOF',p:58,v:.012,m:.0003,dv:1.5e-4,col:'#1d6e8f'},
+ {n:'סל־מרקט',t:'SALM',p:31,v:.007,m:.0002,dv:2.2e-4,col:'#b8461a'},
+ {n:'בונים ומגדלים',t:'BNIM',p:88,v:.014,m:.0003,dv:1.2e-4,col:'#7a5a1e'},
+ {n:'כושר פלוס',t:'KSHR',p:19,v:.02,m:.0004,dv:5e-5,col:'#4b3fb0'},
+ {n:'קפה הפינה',t:'KAFE',p:12,v:.016,m:.0003,dv:9e-5,col:'#6b4026'},
+ {n:'מאפיות השדה',t:'MAFI',p:27,v:.009,m:.0002,dv:1.6e-4,col:'#9a6a2c'},
+ {n:'מדיה גל',t:'MDYA',p:46,v:.019,m:.0004,dv:6e-5,col:'#334a7a'},
+ {n:'אולפני כוכב',t:'KOHV',p:73,v:.024,m:.0005,dv:3e-5,col:'#3a2f2f'},
+ {n:'טעמים גרופ',t:'TAMM',p:39,v:.013,m:.0003,dv:1e-4,col:'#8f2a3e'},
+ {n:'מטבע אור',t:'ORC',p:.42,v:.08,m:.0006,dv:0,k:1,col:'#c2461c'},
+ {n:'זהב דיגיטלי',t:'GLDC',p:1850,v:.03,m:.0003,dv:0,k:1,col:'#8a6d12'},
+ /* Nasdaq — real companies, game prices in shekels */
+ {n:'אפל',t:'AAPL',p:850,v:.012,m:.0003,dv:3e-5,k:2,col:'#3d4f5c'},
+ {n:'אנבידיה',t:'NVDA',p:665,v:.025,m:.0006,dv:1e-5,k:2,col:'#4f7d3a'},
+ {n:'מיקרוסופט',t:'MSFT',p:1850,v:.011,m:.0003,dv:4e-5,k:2,col:'#2459c9'},
+ {n:'אמזון',t:'AMZN',p:830,v:.015,m:.0004,dv:0,k:2,col:'#c98a00'},
+ {n:'אלפבית (גוגל)',t:'GOOGL',p:925,v:.014,m:.0004,dv:2e-5,k:2,col:'#1f8f8a'},
+ {n:'מטא',t:'META',p:2775,v:.018,m:.0004,dv:2e-5,k:2,col:'#334a7a'},
+ {n:'טסלה',t:'TSLA',p:1480,v:.035,m:.0005,dv:0,k:2,col:'#b5304a'},
+ {n:'ברודקום',t:'AVGO',p:1260,v:.02,m:.0005,dv:9e-5,k:2,col:'#8f2a3e'},
+ {n:'נטפליקס',t:'NFLX',p:420,v:.018,m:.0004,dv:0,k:2,col:'#6e2f3f'},
+ {n:'אדובי',t:'ADBE',p:1295,v:.016,m:.0003,dv:0,k:2,col:'#a8321c'},
+ {n:'AMD',t:'AMD',p:815,v:.028,m:.0005,dv:0,k:2,col:'#13201b'},
+ {n:'אינטל',t:'INTC',p:130,v:.022,m:.0002,dv:2e-5,k:2,col:'#2f6fa8'},
+ {n:'קוואלקום',t:'QCOM',p:610,v:.016,m:.0003,dv:1.2e-4,k:2,col:'#3b5fb8'},
+ {n:'פייפאל',t:'PYPL',p:240,v:.02,m:.0003,dv:0,k:2,col:'#24476b'},
+ {n:'סטארבאקס',t:'SBUX',p:333,v:.012,m:.0002,dv:1.4e-4,k:2,col:'#0e5a42'},
+ {n:'קוסטקו',t:'COST',p:3515,v:.009,m:.0003,dv:3e-5,k:2,col:'#7a4a8a'},
+ {n:'פפסיקו',t:'PEP',p:537,v:.007,m:.0002,dv:1.8e-4,k:2,col:'#1d6e8f'},
+ {n:'איירביאנדבי',t:'ABNB',p:462,v:.021,m:.0003,dv:0,k:2,col:'#c2461c'}
+];
+const SIX=Object.fromEntries(ST.map((s,i)=>[s.t,i]));
+const CATS=[
+ {id:'cars',cover:'car_hyper',n:'רכבים',t:'מרכב ראשון ועד היפר־קאר',g:'car',col:'#b5304a',d:-.0008,v:.002},
+ {id:'moto',cover:'moto_super',n:'אופנועים',t:'שני גלגלים, כל הכוח',g:'moto',col:'#c2461c',d:-.0007,v:.002},
+ {id:'sea',cover:'sea_yacht',n:'ים',t:'סירות, יאכטות ומה שביניהן',g:'boat',col:'#1d6e8f',d:-.0006,v:.002},
+ {id:'air',cover:'air_long',n:'אוויר',t:'מטוסים ומסוקים פרטיים',g:'plane',col:'#2459c9',d:-.0004,v:.002},
+ {id:'watch',cover:'w_planet',n:'שעונים',t:'זמן שאי אפשר לקנות — כמעט',g:'watch',col:'#8a6d12',d:.0003,v:.003},
+ {id:'jewel',cover:'j_necklace',n:'תכשיטים ויהלומים',t:'אבנים שרק עולות בערכן',g:'gem',col:'#4a7fc9',d:.0005,v:.004},
+ {id:'fashion',cover:'f_bag',n:'אופנה',t:'מעילים, נעליים ותיקים',g:'shop',col:'#a2457c',d:-.0003,v:.002},
+ {id:'art',cover:'a_stars',n:'אומנות',t:'ציורים ופסלים לאספנים',g:'art',col:'#5b4bd1',d:.0008,v:.01},
+ {id:'antique',cover:'an_egg',n:'עתיקות',t:'שרידים מהעבר עם ערך גבוה',g:'box',col:'#7a5a1e',d:.0006,v:.006},
+ {id:'homes',cover:'h_riviera',n:'בתי יוקרה',t:'מבקתה ביער ועד אי פרטי',g:'house',col:'#11806a',d:.0005,v:.003},
+ {id:'life',cover:'l_crystal',n:'אירוח וטעם',t:'קריסטל, שמפניה ופינוקים יקרים',g:'cup',col:'#8c4a2f',d:.0002,v:.002},
+ {id:'space',cover:'sp_moonbase',n:'חלל',t:'כשכדור הארץ כבר לא מספיק',g:'rocket',col:'#1b2440',d:.0004,v:.006}
+];
+const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
+/* [category, id, name, base price, prestige points, optional drift] */
+const LX=[
+ ['cars','car_used','רכב יד שנייה',18000,1],['cars','car_hatch','האצ׳בק משפחתי',120000,2],['cars','car_family','סדאן משפחתית',150000,2],['cars','car_ev','רכב חשמלי חדש',190000,3],['cars','car_zcar','קופה ספורט יפנית',300000,4],['cars','car_muscle','מכונית מאסל אמריקאית',350000,4],
+ ['cars','car_conv','קבריולט מאסל שחור',400000,4],['cars','car_sedan','סדאן ספורט גרמנית',550000,5],['cars','car_suv','ג׳יפ יוקרה',680000,6],['cars','car_911','קופה ספורט קלאסית',800000,7],['cars','car_vette','מכונית ספורט במנוע אמצעי',900000,7],['cars','car_gtr','מכונית מסלול יפנית',950000,7],
+ ['cars','car_gt','קופה ספורט בריטית',1.1e6,8],['cars','car_coupe','קופה גרמנית חזקה',1.2e6,8],['cars','car_armored','רכב שטח משוריין',1.4e6,9],['cars','car_limo','לימוזינה בריטית מפוארת',1.8e6,10],['cars','car_maybach','לימוזינה שחורה מאט',2.2e6,11],['cars','car_sport','מכונית-על גרמנית',2.6e6,12],
+ ['cars','car_bull','מכונית-על צהובה',3e6,13],['cars','car_dbs','גראנד טורר לבן',3.2e6,14],['cars','car_ghost','סדאן יוקרה שחורה',3.5e6,15],['cars','car_gt3','מכונית מסלול ירוקה עם כנף',3.8e6,15],['cars','car_hybrid','מכונית-על היברידית',4.5e6,16],['cars','car_phantom','לימוזינה מלכותית עם פסלון',5e6,17],
+ ['cars','car_wedge_y','מכונית טריז צהובה משנות ה־80',6e6,18,.0006],['cars','car_svj','מכונית-על בצבע זיקית',6.5e6,19],['cars','car_wedge','מכונית טריז אגדית אדומה',7e6,20,.0006],['cars','car_918','היפר־קאר היברידי כסוף',7.5e6,20],['cars','car_v12','מכונית-על כתומה היברידית',8e6,21],['cars','car_classic','מכונית אספנות משנות ה־80',9e6,22,.0006],
+ ['cars','car_senna','מכונית מסלול כחולה עם דלתות פרפר',1e7,24],['cars','car_eb110','מכונית-על מפחמן משנות ה־90',1.1e7,25,.0006],['cars','car_veyron','היפר־קאר כסוף',1.2e7,26],['cars','car_roadster','רודסטר קלאסי משנות ה־50',1.3e7,27,.0007],['cars','car_p1','היפר־קאר כתום',1.4e7,28],['cars','car_hyper','היפר־קאר היברידי איטלקי',1.6e7,30],
+ ['cars','car_lemans','מכונית מירוץ סיבולת',1.8e7,32,.0005],['cars','car_jesko','היפר־קאר עם כנף ענקית',2.2e7,36],['cars','car_pagani','היפר־קאר בעבודת יד',2.6e7,40],['cars','car_chiron','היפר־קאר משובץ נצנצים',3e7,42],['cars','car_slr','מכונית מירוץ כסופה משנות ה־50',3.5e7,44,.0008],['cars','car_bolide','היפר־קאר מסלול כחול',4e7,48],
+ ['moto','moto_scooter','קטנוע עירוני',12000,1],['moto','moto_road','אופנוע כביש',90000,2],['moto','moto_painted','אופנוע עם ציור אוויר על המיכל',250000,3],['moto','moto_sport','אופנוע ספורט',300000,4],['moto','moto_chopper','צ׳ופר זהב עם מזלג ארוך',400000,4],['moto','moto_billet','אופנוע מאלומיניום מחורץ',700000,6],
+ ['moto','moto_cafe','קפה רייסר מטיטניום',800000,6],['moto','moto_super','סופרבייק אדום קל משקל',1e6,7],['moto','moto_custom','אופנוע בעבודת יד',1.2e6,8],['moto','moto_cc','סופרבייק שחור במהדורה מוגבלת',1.4e6,9],['moto','moto_desmo','אופנוע מירוץ אדום לכביש',1.5e6,9],['moto','moto_hp4','אופנוע מסלול לבן מפחמן',1.8e6,10],
+ ['moto','moto_turbine','אופנוע עם מנוע טורבינה',2e6,11],['moto','moto_ncr','אופנוע מירוץ מטיטניום',2.5e6,12],['moto','moto_racer','אופנוע מירוץ קלאסי',3.5e6,14,.0006],['moto','moto_tomahawk','אופנוע ארבעה גלגלים עם מנוע ענק',4.5e6,16],['moto','moto_vintage','אופנוע אספנות משנות ה־20',5e6,18,.0007],
+ ['sea','sea_jetski','אופנוע ים',70000,2],['sea','sea_starter','סירת מנוע ראשונה',250000,4],['sea','sea_speed','סירת מנוע מהירה',950000,8],['sea','sea_cabin','סירת מנוע עם תא שינה',1.2e6,9],['sea','sea_day','סירת יום יוקרתית',1.6e6,10],['sea','sea_sail','סירת מפרש',3.5e6,14],['sea','sea_runabout','סירת עץ קלאסית',4.5e6,18,.0005],['sea','sea_fly55','יאכטת פליברידג׳ ותיקה',5.5e6,19],['sea','sea_open','יאכטה פתוחה מהירה',6.5e6,20],
+ ['sea','sea_cruiser','יאכטת שיוט משפחתית',8e6,22],['sea','sea_sub','צוללת פרטית',1e7,26],['sea','sea_classic','יאכטה מוטורית קלאסית',1.2e7,28],['sea','sea_pershing','יאכטת ביצועים',1.4e7,30],['sea','sea_fly','יאכטת פליברידג׳ מהירה',1.8e7,34],['sea','sea_blue','יאכטת ספורט גדולה',2.2e7,37],['sea','sea_yacht','יאכטת ספורט',2.8e7,40],['sea','sea_grey','יאכטת עיצוב',4.5e7,50],
+ ['sea','sea_explorer','יאכטת מסעות',1.5e8,110],['sea','sea_samar','סופר־יאכטה קלאסית',2.2e8,130],['sea','sea_super','סופר־יאכטה',3e8,160],['sea','sea_lux90','סופר־יאכטה 90 מטר',5e8,200],['sea','sea_dilbar','מגה־יאכטת יוקרה',9e8,250],
+ ['sea','sea_eclipse','מגה־יאכטה 160 מטר',1.2e9,280],['sea','sea_mega','מגה־יאכטה',1.6e9,300],['sea','sea_scher','מגה־יאכטה עם שני מנחתים',2e9,330],['sea','sea_a','מגה־יאכטה עתידנית',2.5e9,360],['sea','sea_cruise','ספינת תענוגות פרטית',6e9,550],
+ ['air','air_light','מטוס קל',1.5e6,8],['air','air_vlj','מיני־ג׳ט',4.5e6,16],['air','air_entry','ג׳ט קל לארבעה נוסעים',5.5e6,18],['air','air_honda','ג׳ט אישי מעוצב',6.5e6,20],
+ ['air','air_lear','ג׳ט קל ומהיר',1e7,23],['air','air_mid','מטוס מנהלים קטן',1.4e7,26],['air','air_g280','ג׳ט סופר־בינוני',2.2e7,33],['air','air_praetor','ג׳ט מנהלים מתקדם',2.5e7,35],
+ ['air','air_super','ג׳ט מנהלים בינוני',2.8e7,38],['air','air_jet','מטוס מנהלים',5e7,50],['air','air_heli','מסוק פרטי',6.5e7,60],['air','air_trijet','ג׳ט שלושה מנועים',7.5e7,66],
+ ['air','air_g650','ג׳ט בין־יבשתי מהיר',9.5e7,75],['air','air_long','מטוס פרטי לטיסות ארוכות',1.5e8,90],['air','air_g700','ג׳ט דגל עם תא ענק',1.8e8,100],['air','air_bbj','מטוס נוסעים פרטי',3.5e8,130],
+ ['air','air_acj','מטוס נוסעים בגרסת VIP',5e8,160],['air','air_dream','מטוס רחב־גוף VIP',1.2e9,230],['air','air_777','מטוס ענק בין־יבשתי',2e9,300],
+ ['air','air_liner','מטוס ג׳מבו פרטי',3e9,400],['air','air_palace','ארמון מעופף',5e9,500],['air','air_concorde','מטוס נוסעים על־קולי',6.5e9,580],['air','air_sonic','מטוס על־קולי ניסיוני',8e9,650],
+ ['watch','w_white','שעון אופנה לבן עם קריסטלים',1500,0],['watch','w_mesh','שעון שלד על רצועת רשת',3000,0],['watch','w_steel','שעון כרונוגרף מפלדה',25000,1],['watch','w_pilot','שעון טייסים עם סרגל חישוב',30000,1],['watch','w_space','כרונוגרף של טייסי חלל',35000,1],['watch','w_square','שעון מרובע מפלדה',40000,1],
+ ['watch','w_round','שעון עגול דו־גווני עם ברגים',45000,2],['watch','w_diver','שעון צלילה מפלדה',50000,1],['watch','w_rainbow','כרונוגרף עם מסגרת אבני קשת',60000,2],['watch','w_oyster','שעון וינטג׳ מזהב עם תאריך אדום',60000,2],['watch','w_ladies','שעון נשים עם מסגרת יהלומים',70000,2],['watch','w_rect','שעון מלבני דק מזהב',70000,2],
+ ['watch','w_reverso','שעון מלבני מתהפך מזהב',90000,3],['watch','w_dress','שעון ערב עגול מזהב',110000,3],['watch','w_tclassic','שעון טורבילון קלאסי',120000,3],['watch','w_octagon','שעון ספורט מתומן מפלדה',150000,3],['watch','w_twotone','שעון ספורט מזהב ופלדה',180000,4],['watch','w_racegold','כרונוגרף מירוצים מזהב',200000,4],
+ ['watch','w_gold','אוסף שעוני זהב עם חוגות צבעוניות',230000,4],['watch','w_racewhite','כרונוגרף מירוצים מזהב לבן',250000,4],['watch','w_blue','שעון ספורט מפלדה עם חוגה כחולה',400000,5],['watch','w_diamond','שעון תכשיט משובץ יהלומים',450000,5],['watch','w_skeleton','שעון שלד מפלטינה',900000,7],['watch','w_barrel','שעון שלד חבית מקרמיקה כחולה',1.2e6,8],
+ ['watch','w_compl','שעון מפת כוכבים אסטרונומי',1.8e6,10],['watch','w_planet','שעון פלנטריום עם כוכבי לכת',2.5e6,12],['watch','w_tbox','מארז שלושה שעוני טורבילון',3e6,14],['watch','w_tourb','שעון טורבילון עם לוח שנה נצחי',6e6,20],['watch','w_flown','שלושה כרונוגרפים שטסו לחלל',8e6,22],['watch','w_pocket','שעון כיס עם לוח שנה ושלב ירח',9e6,24],
+ ['watch','w_rare','כרונוגרף זהב וינטג׳ נדיר',1.2e7,28],['watch','w_chime','שעון זהב חרוט עם עשרים סיבוכים',2e7,34],
+ ['jewel','j_figaro','שרשרת חוליות',20000,1],['jewel','j_cluster','טבעת ספיר בשיבוץ פרחוני',15000,1],['jewel','j_cufflinks','חפתים מכסף עתיק',25000,1],['jewel','j_silver','צמיד כסף מעוטר',30000,1],['jewel','j_earrings','עגילי פיליגרן עם טורקיז',35000,1],['jewel','j_ring','טבעת יהלום קראט',42000,2],['jewel','j_bangle','צמיד זהב עם ברגים',45000,2],['jewel','j_grillz','שיני זהב',60000,2],['jewel','j_tennis','צמיד טניס יהלומים',80000,2],
+ ['jewel','j_chain','שרשרת קובנית עם תליון',150000,3],['jewel','j_brooch','סיכת טווס משובצת',250000,4],['jewel','j_intaglio','טבעת חותם עתיקה עם אמטיסט',400000,5],['jewel','j_yellow','טבעת יהלום צהוב',600000,6],['jewel','j_emerald','טבעת אמרלד',900000,7],['jewel','j_sapphire','טבעת ספיר כחול',1.8e6,11],['jewel','j_moonstone','ענק כלצדון וספירים צבעוניים',2.5e6,13],['jewel','j_necklace','ענק ספירים ויהלומים',3.2e6,15],['jewel','j_diamonds','ענק יהלומים נוצץ',5e6,18],['jewel','j_emnecklace','ענק אמרלד ויהלומים',1.5e7,35],['jewel','j_tiara','נזר יהלומים קיסרי',4e7,55],['jewel','j_pink','יהלום ורוד נדיר',8.5e7,90],['jewel','j_blue','יהלום כחול מקולל',2.5e8,180],
+ ['fashion','f_aviator','משקפי טייסים',1800,1],['fashion','f_wallet','ארנק עור כריש',2000,1],['fashion','f_rimless','משקפי טיטניום ללא מסגרת',2200,1],['fashion','f_glasses','משקפי שמש מעצבים',2500,1],['fashion','f_retro','משקפי שמש בעיצוב רטרו',3000,1],['fashion','f_hoodie','קפוצ׳ון קשמיר',3500,1],['fashion','f_phones','אוזניות אודיופיל',4500,1],['fashion','f_gloves','כפפות עור מעוטרות',5000,1],['fashion','f_robe','גלימת פשתן',6000,1],['fashion','f_tassel','נעלי זמש עם ציציות',7000,1],['fashion','f_bomber','מעיל טייסים מסאטן',8000,1],
+ ['fashion','f_loafers','נעלי מוקסין קלאסיות',9000,1],['fashion','f_driver','נעלי נהיגה מעור',12000,1],['fashion','f_shoes','נעלי עור תנין',15000,1],['fashion','f_vest','וסט משי רקום עתיק',18000,1],['fashion','f_puffer','מעיל פוך מבריק',20000,1],['fashion','f_jacket','מעיל קשמיר עם שכמייה',25000,1],['fashion','f_velvet','ז׳קט קטיפה רקום',30000,2],['fashion','f_weekender','תיק סופ״ש מעור מיושן',35000,2],['fashion','f_holdall','תיק מסע מעור עם כיסים',40000,2],['fashion','f_duffel','תיק צד מעור תנין',45000,2],['fashion','f_bag','תיק עור תנין',60000,2],['fashion','f_case','מזוודת עור וינטג׳',70000,2],['fashion','f_trunk','מזוודת מסע עתיקה',90000,3],['fashion','f_suit','חליפה בהזמנה אישית',120000,3],['fashion','f_birkin','תיק עור ורוד יוקרתי',150000,4],['fashion','f_couture','וסט הוט קוטור פיסולי',250000,5],
+ ['art','a_print','הדפס עץ יפני',8000,1],['art','a_oil','ציור כפרי אמריקאי',130000,3],['art','a_bronze','פסל ברונזה עירוני',1.6e6,10],['art','a_shark','כריש במכל – אמנות עכשווית',1.2e7,40],
+ ['art','a_modern','ציור זהב וינאי',4.8e7,70],['art','a_cafe','בית קפה בלילה',8e7,90],['art','a_jatte','פיקניק על אי בנהר',1.2e8,110],['art','a_lilies','שושני מים באגם',1.6e8,125],['art','a_pearl','דיוקן נערה בטורבן כחול',2e8,140],
+ ['art','a_swing','הנערה בנדנדה',2.5e8,155],['art','a_couple','דיוקן זוג בחדר',3e8,170],['art','a_mother','דיוקן אם באפור ושחור',3.8e8,185],['art','a_venus','הולדת האלה מן הים',4.5e8,200],['art','a_stars','ליל כוכבים סוער',6e8,220],['art','a_master','משמר העיר בלילה',9.5e8,250],
+ ['art','a_court','משפחת המלוכה בסטודיו',1.3e9,280],['art','a_hands','פרסקו הידיים הנוגעות',1.6e9,300],['art','a_garden','גן התענוגות',1.8e9,320],['art','a_supper','פרסקו הסעודה',2.2e9,350],['art','a_athens','פרסקו הפילוסופים',2.5e9,380],['art','a_smile','דיוקן החיוך המסתורי',3e9,420],
+ ['antique','an_chess','סט שחמט משיש',20000,1],['antique','an_clock','שעון אח מוזהב',45000,2],['antique','an_musicbox','תיבת נגינה משובצת',250000,4],['antique','an_vase','אגרטל חרסינה',400000,5],
+ ['antique','an_ewer','קנקן לכה מגולף',700000,6],['antique','an_chest','תיבת ברזל מימי הביניים',1.1e6,8],['antique','an_coins','אוסף מטבעות עתיקים',6e6,20],['antique','an_seal','חותם ירקן קיסרי',1.2e7,30],
+ ['antique','an_egg','ביצת תכשיט קיסרית',1.2e8,100],['antique','an_carriage','ביצה קיסרית עם כרכרה זעירה',1.6e8,120],['antique','an_mask','מסכת זהב פרעונית',2.5e8,150],['antique','an_crown','כתר, שרביט ותפוח מלכות',4e8,180],
+ ['life','l_crystal','סט קריסטל לוויסקי',12000,1],['life','l_caviar','שולחן ערוך עם כף פנינה לקוויאר',25000,1],['life','l_champagne','אוסף שמפניה בכל הגדלים',40000,1],['life','l_roaster','מכונת קלייה לקפה',60000,2],['life','l_piano','פסנתר כנף לבן',180000,3],['life','l_train','רכבת יוקרה פרטית',8e7,70],
+ ['homes','h_apartment','דירת יוקרה בעיר',1.2e6,5],['homes','h_paris','דירה פריזאית מעוצבת',1.5e6,6],['homes','h_cabin','בקתה ביער',2e6,8],['homes','h_singa','דירה במגדל באסיה',2.5e6,9],['homes','h_shingle','בית חוף מעץ',3.5e6,12],['homes','h_belle','וילה צרפתית צבעונית',4.5e6,14],
+ ['homes','h_modern','בית מודרניסטי במדבר',5e6,15],['homes','h_marina','דירה מול המרינה',6e6,16],['homes','h_cliff','בית אבן על צוק',8e6,20],['homes','h_shmaryahu','אחוזה בשרון',9e6,22],['homes','h_london','בית עירוני בלונדון',1e7,24],['homes','h_manor','אחוזה עם בריכה',1.2e7,26],
+ ['homes','h_chalet','אחוזת אבן בהרים',1.5e7,28],['homes','h_nyc','דירה בבניין היסטורי מול הפארק',1.8e7,30],['homes','h_glass','בית זכוכית ביער',2e7,32],['homes','h_hills','בית בגבעות עם נוף לעיר',2.2e7,33],['homes','h_villa','וילה עם בריכה',2.5e7,35],['homes','h_tlv','פנטהאוז במגדל בתל אביב',2.8e7,36],
+ ['homes','h_monaco','דירה בבניין יוקרה ים-תיכוני',3e7,38],['homes','h_beach','בית על החוף',3.5e7,42],['homes','h_coast','אחוזה ים-תיכונית בחוף',4e7,45],['homes','h_terraces','מגדל מרפסות ירוקות',4.5e7,48],['homes','h_artdeco','וילת ארט דקו עם בריכה',5e7,50],['homes','h_riviera','וילה בריביירה',6e7,55],
+ ['homes','h_miami','פנטהאוז מול המפרץ',7e7,60],['homes','h_colonial','אחוזה קולוניאלית עם חצר',9e7,70],['homes','h_sky','פנטהאוז במגדל העל',1.2e8,80],['homes','h_alpinelake','אחוזה על שפת אגם הררי',1.2e8,85],['homes','h_lake','וילה על שפת אגם',1.5e8,90],['homes','h_castle','טירה באירופה',1.8e8,100],
+ ['homes','h_hotel','מלון בוטיק מפואר',2.5e8,120],['homes','h_mega','מגה-אחוזה על הגבעה',3.5e8,150],['homes','h_alpine','מלון אלפיני היסטורי',6e8,200],['homes','h_palace','ארמון חוף',9e8,240],['homes','h_island','אי פרטי',1.2e9,280],['homes','h_atoll','אטול עם וילות מעל המים',2.5e9,330],
+ ['space','sp_flight','טיסה לגבול החלל',2.5e6,15],['space','sp_orbit','מסע במסלול סביב כדור הארץ',2.5e8,150],['space','sp_sat','לוויין פרטי',6e8,180],
+ ['space','sp_station','תחנת חלל פרטית',3e9,400],['space','sp_moon','חלקת קרקע על הירח',5e9,500],['space','sp_moonbase','בסיס על הירח',1.5e10,700],
+ ['space','sp_asteroid','אסטרואיד פרטי',3e10,850],['space','sp_mars','מושבה על מאדים',6e10,1000]
+].map(([c,id,n,p,s,d])=>({c,id,n,p,s,d}));
+const RANKS=[[0,'חסר כל'],[500,'מתחיל'],[1e4,'חוסך'],[1e5,'בעל עסק'],[1e6,'מיליונר'],[1e7,'מולטי־מיליונר'],[1e8,'טייקון'],[1e9,'מיליארדר'],[1e10,'איל הון'],[1e11,'אגדה כלכלית']];
+const EVENTS=[
+ ['הריבית ירדה — מחירי הנדל״ן קפצו ב־6%',()=>RE.forEach(r=>S.rpm[r.id]=(S.rpm[r.id]||1)*1.06)],
+ ['פאניקה בבורסה — המניות צנחו',()=>S.sp=S.sp.map((p,i)=>ST[i].k===1?p:p*.88)],
+ ['אופוריה בשוק — המניות מזנקות',()=>S.sp=S.sp.map((p,i)=>ST[i].k===1?p:p*1.1)],
+ ['ה־XCN זינק אחרי ציוץ של מיליארדר',()=>S.sp[6]*=1.45],
+ ['קריסה בקריפטו — XCN איבד 40%',()=>S.sp[6]*=.6],
+ ['חג קניות! כל ההכנסות פי 2 למשך 60 שניות',()=>S.boost=Date.now()+60000],
+ ['מכירה פומבית מוצלחת — ערך האומנות עלה ב־15%',()=>LX.forEach(x=>{if(x.c==='art')S.lm[x.id]=(S.lm[x.id]||1)*1.15})],
+ ['גל חום — עגלות המיצים והקיוסקים בשיא',()=>S.boost=Date.now()+45000],
+ ['ענן כחול חתמה על עסקה ענקית',()=>S.sp[0]*=1.25],
+ ['פיקסל ביו נכשלה בניסוי קליני',()=>S.sp[3]*=.7],
+ ['הנאסד״ק בשיא כל הזמנים — מניות הטכנולוגיה עלו ב־8%',()=>S.sp=S.sp.map((p,i)=>ST[i].k===2?p*1.08:p)],
+ ['דוחות אנבידיה הפתיעו — המניה זינקה ב־12%',()=>S.sp[SIX.NVDA]*=1.12],
+ ['טסלה החמיצה את תחזית המסירות — ירידה של 10%',()=>S.sp[SIX.TSLA]*=.9]
+];
+
+/* ---------- state ---------- */
+const KEY='tycoon-save-v1';
+const fresh=()=>({cash:0,earned:0,taps:0,job:0,bo:BIZ.map(()=>0),bu:BIZ.map(()=>0),spent:BIZ.map(()=>0),stg:0,
+ rown:{},rup:{},rpm:{},rview:0,rsort:0,skind:0,ssort:0,sh:ST.map(()=>0),sc:ST.map(()=>0),sp:ST.map(x=>x.p),sh0:ST.map(x=>x.p),hist:ST.map(x=>[x.p]),
+ lx:{},lm:{},lcat:'',lview:0,boost:0,rank:0,t:Date.now(),start:Date.now(),tab:'home',bm:1,qm:1,ach:{},bc:0,x2:0,dday:'',dstr:0,dmax:0,name:'',avi:0,mg:BIZ.map(()=>0),fam:0,gen:1,peak:0,life:0,dep:0,loan:0,cnt:{},ms:null,wday:'',auc:null,cbet:10,rb:{},fm:fmFresh(),ipo:null,rvb:{},rw:{},rwi:0,gs:Date.now(),rep:0,don:0,dpct:5,hday:'',bx:{},tut:0,fc:null,fcv:0});
+let S;
+const load=d=>{const f=fresh();let refund=0;
+ if(d&&Array.isArray(d.lo)){(d.lo).forEach((o,i)=>refund+=o*(+(d.lp||[])[i]||0));delete d.lo;delete d.lp}
+ if(d&&Array.isArray(d.biz)&&!d.bo){refund=(d.spent||[]).reduce((a,b)=>a+(+b||0),0);delete d.biz;delete d.spent}
+ if(d&&Array.isArray(d.ro)){const own={},pm={};d.ro.forEach((o,i)=>{const id=OLD_RE[i],r=RID[id],p=+(d.rp||[])[i]||r.p;pm[id]=p/r.p;if(o>0){own[id]=1;refund+=(o-1)*p}});d.rown=own;d.rpm=pm;delete d.ro;delete d.rp}
+ S=Object.assign(f,d&&typeof d==='object'?d:{});S.cash+=refund;for(const k of['lx','lm','rown','rup','rpm','ach','cnt','rb','rvb','bx','rw'])if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]={};
+ const f0=fresh();for(const k of Object.keys(f0))if(Array.isArray(f0[k])&&(!Array.isArray(S[k])||S[k].length!==f0[k].length))S[k]=Array.isArray(S[k])&&S[k].length<f0[k].length?S[k].concat(f0[k].slice(S[k].length)):f0[k];
+ if(!isFinite(S.cash))S.cash=0;if(!Array.isArray(S.dv))S.dv=[];for(const k of['dep','loan'])if(!isFinite(S[k])||S[k]<0)S[k]=0;
+ if(!S.wsnap)S.wsnap=wsnapNow();S.fm=Object.assign(fmFresh(),S.fm&&typeof S.fm==='object'&&!Array.isArray(S.fm)?S.fm:{});if(!Array.isArray(S.fm.kids))S.fm.kids=[];if(!Array.isArray(S.fm.tree))S.fm.tree=[];if(d&&d.tut==null)S.tut=S.earned>0?99:0;};
+
+/* ---------- helpers ---------- */
+const $=i=>document.getElementById(i);
+const U=['K','M','B','T','Qa','Qi','Sx'];
+const fn=n=>{const a=Math.abs(n);if(a<1000)return a<10&&n%1?n.toFixed(2):a<100&&n%1?n.toFixed(1):Math.floor(n).toString();
+ const e=Math.min(Math.floor(Math.log10(a)/3),U.length),v=n/1000**e;return v.toFixed(v<10?2:v<100?1:0)+U[e-1];};
+const M=n=>(n<0?'-₪':'₪')+fn(Math.abs(n));
+const rnd=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const nextCost=i=>S.bo[i]?(S.bu[i]<5?BIZ[i].c*UPC[S.bu[i]]:0):BIZ[i].c;
+const reqNw=i=>BIZ[i].c*.6;
+const unlocked=i=>S.bo[i]||(i===0||S.bo[i-1])&&netWorth()>=reqNw(i);
+const prestige=()=>LX.reduce((a,x)=>a+(S.lx[x.id]?x.s:0),0);
+const lprice=x=>x.p*(S.lm[x.id]||1);
+const lreq=x=>x.p*.3;
+const lopen=x=>S.lx[x.id]||netWorth()>=lreq(x);
+const pMult=()=>1+prestige()/100*(fmP('lux')?1.15:1);
+/* ---------- achievements: [group, id, icon, name, description, % income bonus, test] ---------- */
+const nRe=()=>Object.keys(S.rown).length;
+const ACH=[
+ ['כסף','a_1k','coin','הכסף הראשון','הרווח ₪1,000',1,()=>S.earned>=1e3],
+ ['כסף','a_1m','coin','מיליונר','הון נקי של ₪1 מיליון',2,()=>netWorth()>=1e6],
+ ['כסף','a_1b','star','מאפס למיליארד','הון נקי של ₪1 מיליארד',5,()=>netWorth()>=1e9],
+ ['כסף','a_1t','crown','טריליונר','הון נקי של ₪1 טריליון',5,()=>netWorth()>=1e12],
+ ['קריירה','a_t100','watch','לקוח מרוצה','שרת 100 לקוחות במשמרות',1,()=>(S.cnt.srv|0)>=100],
+ ['קריירה','a_t5k','watch','עובד החודש','שרת 2,000 לקוחות במשמרות',2,()=>(S.cnt.srv|0)>=2000],
+ ['קריירה','a_job','star','פסגת הקריירה','הגע לתפקיד הגבוה ביותר',2,()=>S.job>=CAREER.length-1],
+ ['עסקים','a_b1','shop','יזם','קנה את העסק הראשון',1,()=>S.bo.some(x=>x)],
+ ['עסקים','a_bmax','shop','עד הסוף','שדרג עסק לרמה המקסימלית',2,()=>S.bu.some(x=>x>=5)],
+ ['עסקים','a_ball','shop','אימפריה עסקית','החזק את כל העסקים במשחק',5,()=>S.bo.every(x=>x)],
+ ['נדל״ן','a_r1','bld','בעל נכס','קנה נכס ראשון',1,()=>nRe()>=1],
+ ['נדל״ן','a_r10','bld','משקיע נדל״ן','החזק 10 נכסים',2,()=>nRe()>=10],
+ ['נדל״ן','a_rup','tool','שיפוץ מלא','בצע את כל השיפורים בנכס אחד',2,()=>RE.some(r=>S.rown[r.id]&&nup(r.id)>=REUP.length)],
+ ['נדל״ן','a_rent','bld','בעל בית','שכירות של ₪10K לשנייה',3,()=>rentAll()>=1e4],
+ ['בורסה','a_s1','chart','משקיע','קנה מניה ראשונה',1,()=>S.sh.some(x=>x>0)],
+ ['בורסה','a_s3','chart','משקיע גלובלי','החזק מניה בת״א, בנאסד״ק ובקריפטו',2,()=>[0,1,2].every(k=>ST.some((s,i)=>(s.k|0)===k&&S.sh[i]>0))],
+ ['בורסה','a_x2','chart','כפול כסף','מכור מניה ברווח של 100% ומעלה',2,()=>S.x2>0],
+ ['בורסה','a_div','coin','מלך הדיבידנד','דיבידנד של ₪1K לשנייה',3,()=>divAll()>=1e3],
+ ['בורסה','a_hodl','gem','ידיים של יהלום','החזק מניה שאיבדה חצי מערכה',1,()=>ST.some((s,i)=>S.sh[i]>0&&S.sh[i]*S.sp[i]<=S.sc[i]*.5)],
+ ['יוקרה','a_l1','gem','טעם יקר','קנה פריט יוקרה ראשון',1,()=>Object.keys(S.lx).length>0],
+ ['יוקרה','a_lcat','gem','אספן','השלם קטגוריה שלמה באוסף',3,()=>CATS.some(c=>LX.every(x=>x.c!==c.id||S.lx[x.id]))],
+ ['יוקרה','a_p100','star','סלב','צבור 100 נקודות יוקרה',2,()=>prestige()>=100],
+ ['עסקים','a_m1','user','מנהל ראשון','גייס מנהל לעסק',1,()=>S.mg.some(x=>x)],
+ ['עסקים','a_m10','user','צוות הנהלה','גייס 10 מנהלים',3,()=>S.mg.filter(x=>x).length>=10],
+ ['ירושה','a_h1','crown','היורש','העבר את ההון לדור הבא',3,()=>S.gen>=2],
+ ['ירושה','a_h5','crown','שושלת','הגע לדור החמישי',5,()=>S.gen>=5],
+ ['פעילויות','a_bank','bank','בנקאי','פיקדון של ₪1 מיליון',1,()=>S.dep>=1e6],
+ ['פעילויות','a_dev','crane','קבלן','השלם פרויקט פיתוח',2,()=>(S.dv||[]).some(devDone)],
+ ['פעילויות','a_auc','gem','זוכה במכרז','זכה במכרז יוקרה',1,()=>(S.cnt.auc|0)>0],
+ ['פעילויות','a_jack','dice','ג׳קפוט','שלושה יהלומים במכונת המזל',2,()=>(S.cnt.jack|0)>0],
+ ['פעילויות','a_chest','gift','מלך המשימות','השלם את כל המשימות היומיות',1,()=>(S.cnt.chest|0)>0],
+ ['צ׳ופרים','a_bc','coin','צייד שטרות','תפוס 10 שטרות מעופפים',1,()=>S.bc>=10],
+ ['משפחה','a_love','user','דייט ראשון','צא לדייט ראשון',1,()=>S.fm.st>0],
+ ['משפחה','a_wed','user','מזל טוב!','התחתן',2,()=>S.fm.st===2],
+ ['משפחה','a_kid','user','הורה','הבא ילד לעולם',2,()=>S.fm.kids.length>0],
+ ['משפחה','a_k4','user','משפחה ברוכת ילדים','ארבעה ילדים',3,()=>S.fm.kids.length>=4],
+ ['משפחה','a_uni','user','בוגר אוניברסיטה','שלח ילד לאוניברסיטה',2,()=>S.fm.kids.some(k=>k.edu>=3)],
+ ['אימפריה','a_ipo','chart','צלצול הפעמון','הנפק את החברה שלך בבורסה',3,()=>!!S.ipo],
+ ['אימפריה','a_riv','trophy','טופ 100','הגע לטופ 100 בדירוג עשירי העולם',2,()=>richPos()<=100],
+ ['אימפריה','a_top','crown','העשיר בעולם','הגע למקום הראשון בעולם',5,()=>richPos()===1],
+ ['אימפריה','a_rep','gift','פילנתרופ','הגע למוניטין "פילנתרופ"',3,()=>repLvl()>=3],
+ ['צ׳ופרים','a_hol','gift','חוגג','אסוף מתנת חג',1,()=>(S.cnt.hol|0)>0],
+ ['כדורגל','a_fc','trophy','בעל קבוצה','קנה קבוצת כדורגל',2,()=>!!S.fc],
+ ['כדורגל','a_fcup','trophy','עלינו ליגה!','עלה ליגה עם הקבוצה',2,()=>S.fc&&(S.fc.t>0||S.fc.hist.length&&S.fc.hist.some(h=>h.p<=2))],
+ ['כדורגל','a_fcc','trophy','אלופים','זכה באליפות',3,()=>S.fc&&Object.keys(S.fc.tr).length>0],
+ ['כדורגל','a_fcw','crown','אלופי העולם','זכה בליגת האלופות העולמית',5,()=>S.fc&&(S.fc.tr[4]|0)>0],
+ ['צ׳ופרים','a_d7','gift','נאמן','אסוף מתנה יומית 7 ימים ברצף',2,()=>S.dmax>=7]
+];
+const AVIS=['🧑‍💼','👩‍💼','🤵','👸','🧔','👩‍🦰','🕴️','🦸','🐱','🦁'];
+const aPct=()=>ACH.reduce((a,x)=>a+(S.ach[x[1]]?x[5]:0),0);
+const aMult=()=>1+aPct()/100;
+const aCount=()=>ACH.filter(x=>S.ach[x[1]]).length;
+/* ---------- daily gift: minutes of income, minimum cash, x2 boost minutes ---------- */
+const DAILY=[[5,300,0],[10,600,0],[10,1000,10],[20,1500,0],[30,2500,0],[45,4000,0],[120,10000,30]];
+const dkey=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const dReady=()=>S.dday!==dkey();
+const dNext=()=>S.dday===dkey(Date.now()-864e5)&&S.dstr<7?S.dstr+1:1;
+const dCash=k=>Math.max(DAILY[k-1][1],ips()/bMult()*60*DAILY[k-1][0]);
+const bMult=()=>Date.now()<S.boost?2:1;
+const bizInc=i=>S.bo[i]?BIZ[i].i*UPM[S.bu[i]]*(S.mg[i]?2:1)*fmK(i)*(fmP('biz')?1.1:1)*bxM(i):0;
+const MGN=['רוני','מיכל','אבי','דנה','יוסי','שירה','עומר','נועה','איתי','ליאת','גל','תמר','אלון','מאיה','רועי','הילה','דוד','יעל','עידו','קרן'];
+const MGF=['👨‍💼','👩‍💼','🧑‍🍳','👩‍🔧','👨‍💻','👩‍🏫','🧔','👩‍🦱','👨‍🦰','👩'];
+const mgCost=i=>BIZ[i].c*6;
+const mgName=i=>MGN[i%MGN.length];
+/* ---------- inheritance (rebirth): family points from this generation's peak net worth ---------- */
+const famMult=()=>1+.1*(S.fam|0);
+const famGain=()=>Math.floor(10*Math.sqrt(Math.max(S.peak|0,netWorth())/1e9));
+const heirOk=()=>Math.max(S.peak||0,netWorth())>=1e9;
+const nup=id=>{let m=S.rup[id]|0,c=0;while(m){c+=m&1;m>>=1}return c};
+const rpx=r=>r.p*(S.rpm[r.id]||1);
+const rval=r=>rpx(r)*(1+.05*nup(r.id));
+const rrent=r=>r.r*(S.rpm[r.id]||1)*(1+.15*nup(r.id));
+const upCost=(r,k)=>r.p*(.06+.03*k);
+/* ---------- property development: [name, icon, total cost, build minutes] ---------- */
+const DEV=[['בית פרטי על מגרש','house',3e5,3],['בניין בוטיק 6 דירות','bld',4e6,8],['מרכז מסחרי שכונתי','mall',6e7,15],['מגדל מגורים','tower',9e8,30],['שכונה חדשה','home',2e10,60],['עיר נמל','boat',5e11,120]];
+const devR=k=>{const p=DEV[k][2];return 1.6*p*7.3e-4*Math.pow(p/3e4,-.073)};
+const devDone=d=>Date.now()>=d.end;
+const devV=d=>DEV[d.k][2]*(devDone(d)?1.25:1);
+const rentAll=()=>RE.reduce((a,r)=>a+(S.rown[r.id]?rrent(r):0),0)*(fmP('rent')?1.1:1)+(S.dv||[]).reduce((a,d)=>a+(devDone(d)?devR(d.k):0),0);
+const divAll=()=>ST.reduce((a,s,i)=>a+S.sh[i]*S.sp[i]*s.dv,0)*(fmP('div')?1.3:1);
+const ips=()=>(BIZ.reduce((a,_,i)=>a+bizInc(i),0)+rentAll()+divAll()+fcInc())*pMult()*aMult()*famMult()*fmMult()*repMult()*bMult();
+/* ---------- work shift (replaces tapping) ---------- */
+const SHT=[['משמרת שליחויות','🛵',['🍕','🍔','🌯','🥗','📦','🥤','🍣','🍩']],['משמרת בבר','🍸',['☕','🍺','🍷','🍹','🥤','🧃','🍸','🥛']],
+ ['משמרת בחנות','🛍️',['👟','👕','👜','🧢','⌚','👓','🧦','👗']],['ספרינט בהייטק','💻',['🐞','🔒','📱','💾','🌐','⚙️','📊','🔌']],
+ ['ישיבת הנהלה','💼',['📈','🤝','📝','🏢','💰','🏦','📣','🚀']]];
+const SHF=['🧑','👩','👨','👵','🧔','👴','👧','🧑‍🦱'];
+const shT=()=>S.job<2?0:S.job<4?1:S.job<5?2:S.job<7?3:4;
+const shPay=()=>(CAREER[S.job][1]*10+ips()*1.5)*(fmP('shift')?1.4:1);
+const shCD=()=>(60+15*Math.min(S.job,8))*1000;
+let SH=null;
+function shHome(){const b=$('shBtn');if(!b)return;const l=(S.shN||0)-Date.now(),r=l<=0;b.classList.toggle('cd',!r);
+ const sc=Math.ceil(l/1000),t=r?'למשמרת!':`${Math.floor(sc/60)}:${String(sc%60).padStart(2,'0')}`;
+ if($('shL').textContent!==t)$('shL').textContent=t}
+function shStart(){if(SH||(S.shN||0)>Date.now())return;const th=SHT[shT()],n=S.job<3?4:S.job<6?6:8,items=th[2].slice(0,n).sort(()=>Math.random()-.5);
+ SH={th,items,end:Date.now()+30000,pat:Math.max(1800,3200-S.job*140),sv:0,miss:0,cb:0,best:0,earn:0,pay:shPay(),cur:null};
+ modal(`<div class="shg"><div class="shtop"><span>⏱ <b class="n" id="shTm">30</b></span><span>${th[1]} ${th[0]}</span><b class="n" id="shEn">₪0</b></div>
+  <div class="shc" id="shC"><span class="face" id="shFc"></span><div class="bub" id="shW"></div><div class="pat"><i id="shP"></i></div><div class="cb" id="shCb"></div></div>
+  <div class="sho" style="grid-template-columns:repeat(${n>4?4:2},1fr)">${items.map((x,i)=>`<button data-sh="${i}">${x}</button>`).join('')}</div>
+  <p class="shh">לחץ על מה שהלקוח מבקש, מהר ככל שאפשר. רצף נכון מעלה את הבונוס!</p></div>`,'shm');
+ shNext();SH.iv=setInterval(shTick,50)}
+function shNext(){const it=SH.items[Math.floor(Math.random()*SH.items.length)];SH.cur={w:it,until:Date.now()+SH.pat,t0:Date.now()};
+ $('shW').textContent=it;$('shFc').textContent=SHF[Math.floor(Math.random()*SHF.length)];const c=$('shC');c.classList.remove('in');c.getBoundingClientRect();c.classList.add('in')}
+function shTick(){if(!SH)return;const now=Date.now();if(!$('shTm'))return shEnd(1);if(now>=SH.end)return shEnd();
+ $('shTm').textContent=Math.ceil((SH.end-now)/1000);const f=Math.max(0,(SH.cur.until-now)/(SH.cur.until-SH.cur.t0));const p=$('shP');p.style.width=f*100+'%';p.style.background=f<.3?'#d9534f':f<.6?'#f5b301':'#2fbf71';
+ if(now>SH.cur.until){SH.miss++;SH.cb=0;$('shCb').textContent='😤 הלקוח הלך';shNext()}}
+function shTap(i,el){if(!SH)return;if(SH.items[i]===SH.cur.w){SH.sv++;SH.cb++;SH.best=Math.max(SH.best,SH.cb);const v=SH.pay*(1+Math.min(SH.cb-1,10)*.1);SH.earn+=v;
+  $('shEn').textContent=M(SH.earn);$('shCb').textContent=SH.cb>1?`🔥 רצף ×${SH.cb} · בונוס +${Math.min(SH.cb-1,10)*10}%`:'😊 תודה!';
+  const f=document.createElement('span');f.className='fl n';f.textContent='+'+M(v);f.style.left='50%';f.style.top='60px';f.style.marginLeft='-40px';f.style.color='#0e7a4f';f.style.textShadow='none';$('shC').appendChild(f);setTimeout(()=>f.remove(),900);
+  shNext()}else{SH.cb=0;SH.cur.until-=700;el.classList.remove('no');el.getBoundingClientRect();el.classList.add('no');$('shCb').textContent='❌ לא זה!'}}
+function shEnd(q){if(!SH)return;clearInterval(SH.iv);const r=SH;SH=null;S.cash+=r.earn;S.earned+=r.earn;inc('sh');S.cnt.srv=(S.cnt.srv|0)+r.sv;S.shN=Date.now()+shCD();
+if(q){toast(`סוף משמרת · ${r.sv} לקוחות · +${M(r.earn)}`);save();return upd()}
+ const g=r.sv>=18?'🌟 משמרת מצוינת!':r.sv>=10?'👍 משמרת טובה':'משמרת קשה...';
+ modal(`<h2>סוף המשמרת</h2><p>${g}</p><div class="big n">+${M(r.earn)}</div><div class="shr"><div><b>${r.sv}</b><span>לקוחות</span></div><div><b>${r.best}</b><span>רצף שיא</span></div><div><b>${r.miss}</b><span>הלכו</span></div></div>
+  <p>המשמרת הבאה בעוד ${Math.round(shCD()/1000)} שניות</p><button class="btn" id="mclose" style="margin:auto">מעולה</button>`);achCheck();save();upd()}
+const parts=()=>({'מזומן':S.cash+Object.values(S.rb||{}).reduce((a,x)=>a+x,0),'עסקים':S.spent.reduce((a,b)=>a+b,0)*.5,'נדל״ן':RE.reduce((a,r)=>a+(S.rown[r.id]?rval(r):0),0)+(S.dv||[]).reduce((a,d)=>a+devV(d),0),'פיקדון':S.dep||0,'הלוואות':-(S.loan||0),
+ 'מניות':S.sh.reduce((a,o,i)=>a+o*S.sp[i],0)+ipoStake(),'כדורגל':fcVal(),'יוקרה':LX.reduce((a,x)=>a+(S.lx[x.id]?lprice(x):0),0)});
+const netWorth=()=>Object.values(parts()).reduce((a,b)=>a+b,0);
+const gross=()=>netWorth()+(S.loan||0);
+const credit=()=>Math.max(0,gross()*.3-(S.loan||0));
+const inc=k=>{S.cnt[k]=(S.cnt[k]|0)+1};
+const minInc=(m,lo)=>Math.max(lo,ips()/bMult()*60*m);
+const wsnapNow=()=>({t:Date.now(),tot:(S.life||0)+S.earned,nw:netWorth(),ach:Object.keys(S.ach||{}).length,sp:S.sp.slice(),gen:S.gen|0});
+const pay=c=>{if(S.cash+1e-9<c)return false;S.cash-=c;return true};
+let toastT;
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)};
+let openBz=null;
+const modal=(html,cls='')=>{$('mbox').className='box '+cls;$('mbox').innerHTML=html;$('modal').style.display='grid'};
+const closeModal=()=>{$('modal').style.display='none';openBz=null;openRe=null;openSt=null};
+
+/* ---------- tabs ---------- */
+const TABS=[['home','בית','home'],['biz','עסקים','shop'],['re','נדל״ן','bld'],['st','בורסה','chart'],['lux','יוקרה','gem'],['prof','פרופיל','user']];
+$('nav').innerHTML=TABS.map(([k,l,g])=>`<button data-tab="${k}" aria-label="${l}">${svg(g)}${l}</button>`).join('');
+
+const photo=(b,i)=>`<div class="ph" style="--c:${b.col}">${svg(b.g)}<img src="img/${b.id}.jpg" alt="${b.n}" loading="lazy"><span class="lv" id="lv${i}"></span><span class="lk">${svg('lock')}</span></div>`;
+const pic=(src,g,col)=>`<div class="ph" style="--c:${col}">${svg(g)}<img src="img/${src}.jpg" alt="" loading="lazy"><span class="lk">${svg('lock')}</span></div>`;
+const itemCard=x=>`<div class="it" id="it_${x.id}">${pic('lux/'+x.id,CAT[x.c].g,CAT[x.c].col)}<div class="ii"><h3>${x.n}</h3><div class="meta" id="im_${x.id}"></div><button class="btn" data-lx="${x.id}" id="ib_${x.id}"></button></div></div>`;
+const av=i=>`<span class="av" style="--c:${ST[i].col}"><b>${ST[i].t}</b><img src="img/st/${ST[i].t}.jpg" alt="" loading="lazy"></span>`;
+const ups=id=>`<span class="ups">${REUP.map(([n,g],k)=>`<i class="${(S.rup[id]>>k)&1?'on':''}" title="${n}">${svg(g)}</i>`).join('')}</span>`;
+const pct=x=>`${x>=0?'+':''}${(x*100).toFixed(2)}%`;
+const RESORT=[(a,b)=>a.p-b.p,(a,b)=>b.p-a.p,(a,b)=>b.r/b.p-a.r/a.p];
+const SSORT=[(a,b)=>ST[b].dv-ST[a].dv,(a,b)=>ST[a].dv-ST[b].dv,(a,b)=>S.sp[a]-S.sp[b],(a,b)=>S.sp[b]-S.sp[a]];
+let openRe=null,openSt=null;
+const lvl=i=>S.bo[i]?(S.bu[i]>=5?'מקס׳':'רמה '+S.bu[i]):'';
+const ic=(g,col)=>`<div class="ic" style="background:${col}">${svg(g)}</div>`;
+const seg=(name,opts,cur)=>`<div class="seg" data-seg="${name}">${opts.map(([v,l])=>`<button data-v="${v}" class="${v==cur?'on':''}">${l}</button>`).join('')}</div>`;
+
+function skyline(){
+ const B=[[8,30,52],[40,26,80],[68,34,64],[104,22,104],[128,40,72],[170,30,124],[202,24,90],[228,36,140],[266,28,98],[296,22,118],[320,34,70],[150,18,40],[90,16,36],[250,14,46]];
+ return `<svg id="sky" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <circle cx="300" cy="40" r="18" fill="#f5b301" opacity=".35"/>
+ ${B.map(([x,w,h],i)=>{let win='';for(let y=150-h+8;y<142;y+=12)for(let xx=x+5;xx<x+w-5;xx+=8)win+=`<rect x="${xx}" y="${y}" width="3" height="5" fill="#ffd34d" opacity="${(xx*7+y*3)%5?.85:.15}"/>`;
+  return `<g class="b" data-i="${i}" style="transform-box:fill-box"><rect x="${x}" y="${150-h}" width="${w}" height="${h}" fill="${i%2?'#16140f':'#1d1a13'}" stroke="#d9b45a26" stroke-width=".6"/>${win}</g>`}).join('')}
+ <rect x="0" y="146" width="360" height="4" fill="#0c0b09"/></svg>`;
+}
+function skyUpd(){const k=Math.min(14,Math.max(1,Math.floor(Math.log10(Math.max(1,netWorth()))*1.4)));
+ document.querySelectorAll('#sky .b').forEach(b=>b.classList.toggle('on',+b.dataset.i<k));}
+
+const V={
+ home(){
+  const j=CAREER[S.job],nx=CAREER[S.job+1];
+  return `<section id="hero">${skyline()}<div class="brand">הטייקון<small>דור ${S.gen|0||1}</small></div>
+   <button id="bonus" aria-label="בונוס">₪₪</button>
+   <div id="coinwrap"><button id="shBtn" aria-label="התחל משמרת"><span class="e">${SHT[shT()][1]}</span><b id="shL">למשמרת!</b><small id="shS">${SHT[shT()][0]}</small></button></div>
+   <div id="tapv">כל לקוח במשמרת: <b class="n" id="tv"></b></div></section>
+  <div class="sec">
+   ${(h=>h?`<div class="card hol">${`<div class="ic" style="background:#fff3c4;font-size:30px">${h[1]}</div>`}<h3>${h[0]}</h3><div class="meta">${h[5]} מתנת חג מחכה לך כל יום בחג</div><div class="acts"><button class="btn" id="holBtn">מתנת חג</button></div></div>`:'')(holNow())}
+   <div id="boostbox"></div>
+   <div class="card">${ic('watch','#0e5a42')}<h3>${j[0]}</h3><div class="meta">${nx?`הקידום הבא: ${nx[0]} · ₪${fn(nx[1]*10)} ללקוח`:'הגעת לפסגת הקריירה'}</div>
+    ${nx?`<div class="acts"><button class="btn" id="jobBtn">קידום<small class="n">${M(nx[2])}</small></button></div>`:''}</div>
+   <div class="card">${ic('gift','#b8452f')}<h3>מתנה יומית</h3><div class="meta" id="dmeta"></div>
+    <div class="acts"><button class="btn" id="dBtn">לאסוף</button></div><div class="days" id="ddays"></div></div>
+   <div class="stats"><div class="stat"><b class="n" id="hs1"></b><span>הכנסה לשנייה</span></div>
+    <div class="stat"><b class="n" id="hs2"></b><span>מכפיל יוקרה</span></div>
+    <div class="stat"><b class="n" id="hs3"></b><span>משמרות</span></div></div>
+   <div class="card">${ic('star','#2f6fa8')}<h3>משימות יומיות</h3><div class="meta" id="msm"></div><div class="ms" id="msl"></div></div>
+   <h2 style="margin-top:14px">פעילויות</h2>
+   <div class="hub"><button data-go="wheel" id="hbW"><span class="e">🎡</span><b>גלגל המזל</b><span id="hW"></span></button>
+    <button data-go="bank"><span class="e">🏦</span><b>הבנק</b><span id="hB"></span></button>
+    <button data-go="casino"><span class="e">🎰</span><b>קזינו</b><span>רולטה ומכונת מזל</span></button>
+    <button data-go="auc" id="hbA"><span class="e">🔨</span><b>מכרזי יוקרה</b><span id="hA"></span></button>
+    <button data-go="fam" id="hbF"><span class="e">👨‍👩‍👧</span><b>משפחה</b><span id="hF"></span></button>
+    <button data-go="rich"><span class="e">🌍</span><b>עשירי העולם</b><span id="hR"></span></button>
+    <button data-go="char"><span class="e">💝</span><b>צדקה</b><span id="hC"></span></button></div>
+   <button class="card" data-tab="prof" style="width:100%;text-align:start">${ic('user','#2f6fa8')}<h3>הפרופיל שלך</h3><div class="meta">ההון, התארים, ההישגים והסטטיסטיקות</div><b style="grid-row:1/3;grid-column:3;font-size:22px">←</b></button>
+  </div>`;
+ },
+ biz(){
+  const st=S.stg|0;
+  return `<div class="sec"><h2>עסקים</h2><p class="sub">קנה עסק, שדרג אותו עד הרמה המקסימלית, ופתח את העסק הבא. כל שלב גדול יותר מהקודם.</p>
+  <button class="fcard" data-go="fc"><span class="e">${S.fc?S.fc.e:'⚽'}</span><span><b>${S.fc?esc(S.fc.n):'קבוצת כדורגל'}</b><small>${S.fc?`${LG[S.fc.t][0]} · מקום ${fcSorted().findIndex(t=>t.me)+1} · כוח ${fcStr().toFixed(1)}`:'ליגות, משחקים, טבלה וקניית שחקנים'}</small></span><b>←</b></button>
+  ${seg('stg',STAGES.map((n,k)=>[k,`שלב ${k+1}`]),st)}
+  <p class="sub" style="margin-top:-4px"><b>${STAGES[st]}</b></p>
+  ${BIZ.map((b,i)=>b.s!==st?'':`<button class="bz" data-bz="${i}" id="bz${i}">${photo(b,i)}
+   <div class="bi"><h3>${b.n}</h3><div class="meta" id="zm${i}"></div><b class="inc" id="zi${i}"></b></div></button>`).join('')}</div>`;
+ },
+ re(){
+  const v=S.rview|0,list=RE.filter(r=>!v||S.rown[r.id]).sort(RESORT[S.rsort|0]);
+  if(v===2)return `<div class="sec"><h2>נדל״ן</h2>
+  <div class="hero"><span>שכירות לשנייה</span><b class="big n" id="rh1"></b><span id="rh2"></span></div>
+  ${seg('rview',[[0,'שוק הנדל״ן'],[1,'הנכסים שלי'],[2,'פיתוח']],v)}
+  <p class="sub">בונים מאפס: משלמים על הקרקע והבנייה, מחכים שהפרויקט יסתיים — ומקבלים נכס עם שכירות גבוהה ב־60% ושווי של 125% מהעלות. עד 3 פרויקטים במקביל.</p>
+  ${(S.dv||[]).length?`<h3 class="grp">הפרויקטים שלי</h3>${S.dv.map((d,j)=>`<div class="dev">${ic(DEV[d.k][1],devDone(d)?'#13985f':'#a37a00')}<h3>${DEV[d.k][0]}</h3><div class="meta" id="dvm${j}"></div><b class="n" id="dvr${j}" style="grid-row:1/3;grid-column:3"></b><div class="bar"><i id="dvb${j}"></i></div></div>`).join('')}`:''}
+  <h3 class="grp">פרויקטים חדשים</h3>
+  ${DEV.map((d,k)=>`<div class="dev">${ic(d[1],'#3b5f8a')}<h3>${d[0]}</h3><div class="meta">${d[3]} דק׳ בנייה · שכירות ${M(devR(k)*pMult())}/שנ׳</div><button class="btn" data-dev="${k}" id="dvB${k}" style="grid-row:1/3;grid-column:3">לבנות<small class="n">${M(d[2])}</small></button></div>`).join('')}</div>`;
+  return `<div class="sec"><h2>נדל״ן</h2>
+  <div class="hero"><span>שכירות לשנייה</span><b class="big n" id="rh1"></b><span id="rh2"></span></div>
+  ${seg('rview',[[0,'שוק הנדל״ן'],[1,'הנכסים שלי'],[2,'פיתוח']],v)}
+  <div class="chips">${seg('rsort',[[0,'זול קודם'],[1,'יקר קודם'],[2,'תשואה גבוהה']],S.rsort|0)}</div>
+  ${list.length?list.map(r=>`<button class="prop" data-rp="${r.id}" id="rp_${r.id}">${pic('re/'+r.id,r.g,r.col)}
+   <div class="pi"><b class="pr n" id="rpp_${r.id}"></b><b class="rr" id="rpr_${r.id}"></b>
+   <h3>${r.n}</h3><span class="loc">${svg('pin')}${r.l}</span>${ups(r.id)}</div></button>`).join(''):'<p class="sub">עוד אין לך נכסים. קנה נכס ראשון בשוק הנדל״ן.</p>'}</div>`;
+ },
+ st(){
+  const k=S.skind|0,idx=ST.map((_,i)=>i).filter(i=>(ST[i].k|0)===k).sort(SSORT[k===1?2+(S.ssort>2?1:0):S.ssort|0]);
+  const top=ST.map((_,i)=>i).filter(i=>ST[i].dv&&(ST[i].k|0)===k).sort(SSORT[0]).slice(0,5);
+  return `<div class="sec"><h2>בורסה</h2>
+  <div class="hero"><span>שווי תיק ההשקעות</span><b class="big n" id="pf1"></b><span id="pf2"></span><span class="dv">דיבידנד לשנייה <b class="n" id="pf3"></b></span></div>
+  ${ipoCard()}
+  ${seg('skind',[[0,'בורסת ת״א'],[2,'נאסד״ק'],[1,'קריפטו']],k)}
+  ${k===1?'<p class="sub">מטבעות קריפטו לא מחלקים דיבידנד, אבל הם זזים מהר מאוד — לשני הכיוונים.</p>':`<h3 class="grp">הכנסה יציבה</h3><p class="sub" style="margin-top:-6px">המניות שמחלקות את הדיבידנד הגבוה ביותר</p>
+  <div class="hs">${top.map(i=>`<button class="hc" data-so="${i}">${av(i)}<b>${ST[i].n}</b><span class="up">${(ST[i].dv*6000).toFixed(2)}% לדקה</span></button>`).join('')}</div>
+  <div class="chips">${seg('ssort',[[0,'דיבידנד גבוה'],[1,'דיבידנד נמוך'],[2,'זול קודם'],[3,'יקר קודם']],S.ssort|0)}</div>`}
+  <div class="slist">${idx.map(i=>`<button class="srow" data-so="${i}">${av(i)}<span class="sn"><b>${ST[i].n}</b><small id="sq${i}"></small></span>
+   <span class="sv"><b class="n" id="sp${i}"></b><small class="n" id="sc${i}"></small></span></button>`).join('')}</div></div>`;
+ },
+ bank(){
+  return `<div class="sec"><button class="back" data-tab="home">→ חזרה</button><h2>🏦 הבנק</h2>
+  <div class="hero"><span>פיקדון</span><b class="big n" id="bk1"></b><span>ריבית 0.1% לדקה, מצטברת · גם כשאתה לא במשחק</span></div>
+  <div class="cz"><h3>פיקדון</h3><p class="sub">כסף בפיקדון גדל לאט אבל בטוח, ונספר בהון הנקי.</p>
+   <div class="bk"><button class="btn" data-bk="d1">הפקד 10%</button><button class="btn" data-bk="d5">הפקד 50%</button><button class="btn" data-bk="d9">הפקד הכול</button></div>
+   <div class="bk"><button class="btn s" data-bk="w5">משוך 50%</button><button class="btn s" data-bk="w9">משוך הכול</button></div></div>
+  <div class="cz"><h3>הלוואה</h3><p class="sub">אפשר ללוות עד 30% מהנכסים שלך כדי לקנות משהו מוקדם. הריבית 0.2% לדקה, מצטברת — כדאי להחזיר מהר.</p>
+   <div class="stats" style="grid-template-columns:1fr 1fr;margin:0"><div class="stat"><b class="n" id="bk2" style="color:var(--red)"></b><span>החוב שלך</span></div><div class="stat"><b class="n" id="bk3"></b><span>אפשר עוד ללוות</span></div></div>
+   <div class="bk"><button class="btn" data-bk="l2">לווה 25%</button><button class="btn" data-bk="l5">לווה 50%</button><button class="btn" data-bk="l9">לווה הכול</button></div>
+   <div class="bk"><button class="btn s" data-bk="r2">החזר 25%</button><button class="btn s" data-bk="r9">החזר הכול</button></div></div></div>`;
+ },
+ casino(){
+  return `<div class="sec"><button class="back" data-tab="home">→ חזרה</button><h2>🎰 קזינו</h2>
+  <p class="sub">משחקים עם הכסף של המשחק. הבית תמיד מנצח בסוף — אז רק בשביל הכיף 😉</p>
+  <div class="hero"><span>מזומן להימורים</span><b class="big n" id="cz0"></b></div>
+  <div class="ctray"><span>בחר ז׳יטון:</span><div id="chT">${chipTray()}</div></div>
+  <div class="cz czr"><h3>רולטה</h3><p class="sub">בחר ז׳יטון ולחץ על מספר או על אזור בלוח. כל לחיצה מוסיפה עוד ז׳יטון, אז אפשר לשים כמה ז׳יטונים באותה נקודה ובכמה נקודות.<br>⚪ עיגול על הקו בין שני מספרים = חצי (×18) · ◻️ ריבוע בפינה בין ארבעה מספרים = רבע (×9)</p>
+   ${rWheel()}<div class="rhist" id="rH"></div><p id="rT" class="rmsg">שים ז׳יטונים ולחץ "לסובב"</p>
+   <div class="rboard" id="rBd">${rBoard()}</div>
+   <div class="rctl"><span>על הלוח: <b class="n" id="rTot"></b></span><button class="btn s" id="rClr">לנקות</button><button class="btn" id="rSpin">לסובב 🎡</button></div></div>
+  <div class="cz"><h3>מכונת מזל</h3><div class="reels"><span id="sl0">🍒</span><span id="sl1">💎</span><span id="sl2">7️⃣</span></div>
+   <p class="sub" style="text-align:center">💎💎💎 ×50 · 7️⃣7️⃣7️⃣ ×25 · ⭐⭐⭐ ×10 · שלושה זהים ×5 · שניים זהים ×1.2</p>
+   <button class="btn" id="slB">משוך את הידית</button></div></div>`;
+ },
+ prof(){
+  const r=S.rank,cj=CAREER[S.job];
+  return `<div class="sec"><div class="pcard"><div class="pav">${AVIS[S.avi|0]}<small>${r+1}</small></div>
+   <h2>${esc(S.name||'שחקן')} <button id="pEdit">עריכה</button></h2><div class="ptitle">${RANKS[r][1]}</div><p class="sub">${cj[0]} · דור ${S.gen|0||1} · משחק מאז ${new Date(S.start).toLocaleDateString('he-IL')}</p>
+   <div class="pnw"><span>ההון הנקי</span><b class="big n" id="pf_nw"></b><div class="pbar"><i id="pf_bar"></i></div><div class="pnext" id="pf_nx"></div></div></div>
+  <h2>תארים</h2><p class="sub">כל תואר נפתח כשההון הנקי שלך עובר סכום מסוים</p>
+  <div class="ttl">${RANKS.map(([v,n],k)=>`<span class="${k<r?'ok':k===r?'now':''}" title="${M(v)}">${k<=r?'✓ ':''}${n}${k>r?` · ${M(v)}`:''}</span>`).join('')}</div>
+  <div class="heir"><h3>👑 ירושה · דור ${S.gen|0||1}</h3><p>מגיעים למיליארד, מעבירים את ההון ליורש ומתחילים מחדש עם מכפיל משפחתי קבוע. כל נקודת משפחה = +10% לכל ההכנסות.</p>
+   <p>נקודות משפחה עכשיו: <b>${S.fam|0}</b> · מכפיל <b>×${famMult().toFixed(1)}</b></p><div id="hbox"></div></div>
+  <h2>ההון שלך</h2><p class="sub">ממה מורכב ההון הנקי</p><div id="parts"></div>
+  <h2 style="margin-top:18px">מכפילים</h2><div class="stats" id="pf_mu"></div>
+  <div class="card">${ic('trophy','#a37a00')}<h3>הישגים</h3><div class="meta" id="ameta"></div>
+   <div class="acts"><button class="btn s" id="aBtn">לכל ההישגים</button></div><div class="bar"><i id="abar"></i></div></div>
+  <div class="btns" style="justify-content:flex-start;flex-wrap:wrap;margin:14px 0 4px"><button class="btn s" id="repBtn">📊 הדוח השבועי</button><button class="btn s" id="bkBtn">💾 גיבוי ושחזור</button><button class="btn s" data-go="fam">👨‍👩‍👧 משפחה</button><button class="btn s" id="instBtn">📲 התקן כאפליקציה</button></div>
+  <h2 style="margin-top:18px">סטטיסטיקות</h2><div class="stats s4" id="pf_st"></div>
+  <button class="btn s" id="reset" style="margin-top:6px">התחל מחדש</button>
+  ${CREDITS.length?`<details class="cr"><summary>קרדיט לתמונות</summary><ul>${CREDITS.map(c=>`<li>${esc(BIZ.find(b=>b.id===c.id)?.n||c.id)}: <a href="${esc(c.page)}" target="_blank" rel="noopener">${esc(c.art||'Wikimedia Commons')}</a> · ${esc(c.lic)}</li>`).join('')}</ul></details>`:''}</div>`;
+ },
+ lux(){
+  const v=S.lview|0,c=CAT[S.lcat];let body;
+  if(v===1){const own=LX.filter(x=>S.lx[x.id]);body=own.length?`<div class="grid">${own.map(itemCard).join('')}</div>`:'<p class="sub">עוד אין לך פריטים באוסף. קנה משהו בחנות.</p>'}
+  else if(!c)body=`<div class="grid">${CATS.map(c=>`<button class="tile" data-cat="${c.id}">${pic('lux/'+(c.cover||LX.find(x=>x.c===c.id).id),c.g,c.col)}<div class="ii"><h3>${c.n}</h3><span class="meta">${c.t}</span><b class="cnt" id="cc_${c.id}"></b></div></button>`).join('')}</div>`;
+  else body=`<button class="back" data-cat="">→ כל הקטגוריות</button><h3 class="ch">${c.n}</h3><div class="grid">${LX.filter(x=>x.c===c.id).map(itemCard).join('')}</div>`;
+  return `<div class="sec"><h2>יוקרה ואספנות</h2><p class="sub">כל פריט מוסיף נקודות יוקרה, וכל נקודה מגדילה את כל ההכנסות ב־1%. רכבים מאבדים מערכם, אומנות ויהלומים בדרך כלל עולים.</p>
+  <div class="boost" id="pr"></div>${seg('lview',[[0,'חנות'],[1,'האוסף שלי']],v)}${body}</div>`;
+ }
+};
+
+const UPD={
+ home(){
+  $('tv').textContent=M(shPay());shHome();$('hs1').textContent=M(ips());$('hs2').textContent='×'+pMult().toFixed(2);$('hs3').textContent=fn(S.cnt.sh|0);
+  const nx=CAREER[S.job+1];if(nx&&$('jobBtn'))$('jobBtn').disabled=S.cash<nx[2];
+  const bl=S.boost-Date.now();$('boostbox').innerHTML=bl>0?`<div class="boost">כל ההכנסות פי 2 · עוד ${Math.ceil(bl/1000)} שניות</div>`:'';
+  skyUpd();
+  const rd=dReady(),k=rd?dNext():S.dstr;$('dmeta').textContent=rd?`יום ${k} מתוך 7 · ${k===7?'תיבת זהב!':M(dCash(k))}`:'אספת היום · חזור מחר';
+  $('dBtn').disabled=!rd;$('dBtn').textContent=rd?'לאסוף':'נאסף';
+  msRender();const wr=S.wday!==dkey();$('hW').textContent=wr?'סיבוב חינם מחכה!':'הסיבוב הבא מחר';$('hbW').classList.toggle('hot',wr);
+  $('hB').textContent=S.loan>0?`חוב ${M(S.loan)}`:S.dep>0?`פיקדון ${M(S.dep)}`:'פיקדונות והלוואות';
+  const au=S.auc&&S.auc.until>Date.now()?LX.find(x=>x.id===S.auc.id):null;$('hA').textContent=au?`עכשיו: ${au.n} · ${Math.ceil((S.auc.until-Date.now())/60000)} דק׳`:'אין מכרז כרגע';$('hbA').classList.toggle('hot',!!au);
+  $('hR').textContent=`מקום ${richPos()} מתוך ${RN}`;$('hC').textContent=`מוניטין: ${REPL[repLvl()][1]}`;
+  if($('holBtn')){const r=S.hday!==dkey();$('holBtn').disabled=!r;$('holBtn').textContent=r?'מתנת חג':'נאסף היום'}
+  {const F=S.fm,o=fmOpen();$('hF').textContent=!o?`נפתח בהון ${M(FMIN)}`:F.st===0?'מישהו מחכה לפגוש אותך':F.st===1?`יוצאים עם ${ptn()[0]} · ${Math.floor(F.love)}❤️`:`${ptn()[0]}${F.kids.length?` · ${F.kids.length} ילדים`:''} · אושר ${Math.round(F.h)}%`;$('hbF').classList.toggle('hot',o&&(F.st===0||F.st===1&&F.love>=100))}
+  $('ddays').innerHTML=[1,2,3,4,5,6,7].map(d=>`<span class="${d<k||(!rd&&d===k)?'ok':rd&&d===k?'now':''}">${d===7?'🎁':d}</span>`).join('');
+
+ },
+ prof(){
+  const nw=netWorth(),p=parts(),tot=Math.max(1,nw),cols={'מזומן':'#f5b301','עסקים':'#f08a24','נדל״ן':'#3b7fb8','מניות':'#13985f','יוקרה':'#d65f9c','כדורגל':'#2e86de','פיקדון':'#7b5cc4','הלוואות':'#c0392b'};
+  $('pf_nw').textContent=M(nw);const cr=RANKS[S.rank],nr=RANKS[S.rank+1];
+  if(nr){const f=Math.max(0,Math.min(1,Math.log10(Math.max(1,nw)/Math.max(1,cr[0]))/Math.log10(nr[0]/Math.max(1,cr[0]))));$('pf_bar').style.width=(f*100).toFixed(1)+'%';$('pf_nx').textContent=`התואר הבא: ${nr[1]} · עוד ${M(Math.max(0,nr[0]-nw))}`}
+  else{$('pf_bar').style.width='100%';$('pf_nx').textContent='הגעת לתואר הגבוה ביותר!'}
+  $('parts').innerHTML=Object.entries(p).filter(([k,v])=>v||!['פיקדון','הלוואות','כדורגל'].includes(k)).map(([k,v])=>`<div class="row"><span>${k}</span><div class="tr"><i style="width:${(Math.abs(v)/tot*100).toFixed(1)}%;background:${cols[k]}"></i></div><b class="v n">${M(v)}</b></div>`).join('');
+  const m=Math.floor((Date.now()-S.start)/60000),own=S.bo.filter(x=>x).length,sh=S.sh.filter(x=>x>0).length;
+  const st=[[M(ips()),'הכנסה לשנייה'],[M(S.earned),'סך הכול הרווחת'],[m<60?`${m} דק׳`:m<1440?`${Math.floor(m/60)} שע׳ ${m%60} דק׳`:`${Math.floor(m/1440)} ימים`,'זמן משחק'],[fn(S.cnt.srv|0),'לקוחות ששירתת'],
+   [`${own}/${BIZ.length}`,'עסקים'],[`${nRe()}/${RE.length}`,'נכסים'],[`${sh}/${ST.length}`,'מניות בתיק'],[`${Object.keys(S.lx).length}/${LX.length}`,'פריטי יוקרה'],
+   [fn(prestige()),'נקודות יוקרה'],[`${S.dmax|0} ימים`,'רצף יומי שיא'],[fn(S.bc|0),'שטרות שנתפסו'],[`${S.job+1}/${CAREER.length}`,'שלב בקריירה'],[`${S.mg.filter(x=>x).length}/${BIZ.length}`,'מנהלים'],[M((S.life||0)+S.earned),'הרווחת בכל הדורות']];
+  $('pf_st').innerHTML=st.map(([v,l])=>`<div class="stat"><b class="n">${v}</b><span>${l}</span></div>`).join('');
+  $('pf_mu').innerHTML=`<div class="stat"><b class="n">×${pMult().toFixed(2)}</b><span>מכפיל יוקרה</span></div><div class="stat"><b class="n">+${aPct()}%</b><span>בונוס הישגים</span></div><div class="stat"><b class="n">×${famMult().toFixed(1)}</b><span>מכפיל משפחה</span></div>`;
+  const pk=Math.max(S.peak||0,nw),hb=$('hbox'),hh=heirOk()?`<div class="big n">+${famGain()} נקודות</div><button class="btn" id="hBtn">להעביר לדור ${(S.gen|0)+1}</button>`
+   :`<div class="pbar"><i style="width:${Math.min(100,Math.max(0,Math.log10(Math.max(1,pk))/9*100)).toFixed(1)}%"></i></div><p class="sub" style="color:#d9d2f0">נפתח בהון של ₪1 מיליארד · השיא שלך בדור הזה ${M(pk)}</p>`;if(hb.dataset.h!==hh){hb.dataset.h=hh;hb.innerHTML=hh}
+  const c=aCount();$('ameta').textContent=`${c} מתוך ${ACH.length} · כל ההכנסות +${aPct()}%`;$('abar').style.width=(c/ACH.length*100)+'%';
+ },
+ biz(){
+  BIZ.forEach((b,i)=>{const card=$('bz'+i);if(!card)return;
+   const ok=unlocked(i),o=S.bo[i],c=nextCost(i);
+   card.classList.toggle('locked',!ok);card.classList.toggle('can',!!ok&&c>0&&S.cash>=c);
+   $('lv'+i).textContent=o?lvl(i):ok?'למכירה':'';$('lv'+i).style.display=o||ok?'':'none';
+   $('zm'+i).innerHTML=!ok?`דרוש שווי נקי <span class="n">${M(reqNw(i))}</span>${i&&!S.bo[i-1]?` · בעלות על ${BIZ[i-1].n}`:''}`
+    :o?`שדרוגים ${S.bu[i]}/5 · ${S.mg[i]?'👔 '+mgName(i):'אין מנהל'}`:`לחץ לקנייה · <span class="n">${M(c)}</span>`;
+   $('zi'+i).innerHTML=ok?`<span class="n">${M((o?bizInc(i):b.i)*pMult())}</span>/שנ׳`:'';$('zi'+i).style.opacity=o?1:.5;
+  });
+ },
+ bank(){
+  $('bk1').textContent=M(S.dep);$('bk2').textContent=M(S.loan);$('bk3').textContent=M(credit());
+ },
+ casino(){$('cz0').textContent=M(S.cash);if(chipList().map(c=>c[0]).join()!==chK)$('chT').innerHTML=chipTray();document.querySelectorAll('.chip').forEach(b=>b.disabled=S.cash<+b.dataset.chip&&!b.classList.contains('on'));rUpd()},
+ re(){
+  const own=RE.filter(r=>S.rown[r.id]);
+  $('rh1').textContent=M(rentAll()*pMult());$('rh2').textContent=`${own.length}/${RE.length} נכסים בבעלותך${S.dv.length?` · ${S.dv.length} פרויקטים`:''} · שווי ${M(own.reduce((a,r)=>a+rval(r),0))}`;
+  (S.dv||[]).forEach((d,j)=>{if(!$('dvm'+j))return;const dn=devDone(d),left=Math.max(0,d.end-Date.now());
+   $('dvm'+j).textContent=dn?`הושלם · שווי ${M(devV(d))}`:`בבנייה · עוד ${left>=6e4?Math.ceil(left/6e4)+' דק׳':Math.ceil(left/1e3)+' שנ׳'}`;
+   $('dvr'+j).textContent=dn?M(devR(d.k)*pMult())+'/שנ׳':'';$('dvb'+j).style.width=dn?'100%':(100*(1-left/(DEV[d.k][3]*6e4))).toFixed(1)+'%'});
+  DEV.forEach((d,k)=>{const b=$('dvB'+k);if(b)b.disabled=S.cash<d[2]||S.dv.filter(x=>!devDone(x)).length>=3});
+  RE.forEach(r=>{const e=$('rp_'+r.id);if(!e)return;const o=S.rown[r.id];
+   $('rpp_'+r.id).textContent=M(o?rval(r):rpx(r));$('rpr_'+r.id).innerHTML=`<span class="n">${M(rrent(r)*pMult())}</span>/שנ׳`;
+   e.classList.toggle('own',!!o);e.classList.toggle('can',!o&&S.cash>=rpx(r));});
+  if(openRe)reSheetUpd();
+ },
+ st(){
+  ipoUpd();let val=0,cost=0;
+  ST.forEach((s,i)=>{const p=S.sp[i],h=S.hist[i],ch=p/h[0]-1;val+=S.sh[i]*p;cost+=S.sc[i];
+   if($('sp'+i)){$('sp'+i).textContent=M(p);const c=$('sc'+i);c.textContent=`${ch>=0?'+':'-'}${M(Math.abs(p-h[0])).replace('-','')} (${pct(ch)})`;c.className='n '+(ch>=0?'up':'dn');
+    $('sq'+i).textContent=S.sh[i]?`${fn(S.sh[i])} בבעלותך`:'זמין לקנייה';}});
+  const pl=val-cost;$('pf1').textContent=M(val);$('pf2').innerHTML=`<span class="n ${pl>=0?'up':'dn'}">${pl>=0?'+':''}${M(pl)}</span> רווח/הפסד`;$('pf3').textContent=M(divAll()*pMult());
+  if(openSt!=null)stSheetUpd();
+ },
+ lux(){
+  $('pr').textContent=`נקודות יוקרה: ${prestige()} · כל ההכנסות ×${pMult().toFixed(2)}`;
+  CATS.forEach(c=>{const e=$('cc_'+c.id);if(e){const a=LX.filter(x=>x.c===c.id);e.textContent=`${a.filter(x=>S.lx[x.id]).length}/${a.length} בבעלותך`}});
+  LX.forEach(x=>{const m=$('im_'+x.id);if(!m)return;const p=lprice(x),o=S.lx[x.id],ok=lopen(x),ch=p/x.p-1;
+   $('it_'+x.id).classList.toggle('locked',!ok);
+   m.innerHTML=ok?`+${x.s} יוקרה · <span class="n ${ch>=0?'up':'dn'}">${ch>=0?'+':''}${(ch*100).toFixed(1)}%</span>`:`נפתח בהון נקי <span class="n">${M(lreq(x))}</span>`;
+   const b=$('ib_'+x.id);b.className='btn'+(o?' s':'');b.innerHTML=o?`מכירה<small class="n">${M(p*.95)}</small>`:`רכישה<small class="n">${M(p)}</small>`;b.disabled=!o&&(!ok||S.cash<p);});
+ }
+};
+
+function bzSheet(i){const b=BIZ[i],o=S.bo[i],u=S.bu[i],c=nextCost(i);openBz=i;
+ const now=o?bizInc(i):0,nx=o?(u<5?b.i*UPM[u+1]*(S.mg[i]?2:1):now):b.i,mg=S.mg[i];
+ modal(`${photo(b,"s")}<div class="in"><h2>${b.n}</h2><p>${b.d}</p>
+  <div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat"><b class="n">${M(now*pMult())}</b><span>הכנסה לשנייה עכשיו</span></div>
+  <div class="stat"><b class="n up">${M(nx*pMult())}</b><span>${o?'אחרי השדרוג':'אחרי הקנייה'}</span></div></div>
+  <div class="mgr ${mg?'on':''}"><span class="fa">${mg?MGF[i%MGF.length]:'👔'}</span><div>${mg?`<b>${mgName(i)} · מנהל/ת העסק</b>ההכנסה מהעסק כפולה`:`<b>גיוס מנהל/ת</b>${mgName(i)} ינהל/תנהל את העסק — ההכנסה ממנו תוכפל ×2${o?'':' · זמין אחרי הקנייה'}`}</div>
+   ${mg?'<span class="mtag">×2 ✓</span>':`<button class="btn" id="mgBuy" ${o&&S.cash>=mgCost(i)?'':'disabled'}>לגייס<small class="n">${M(mgCost(i))}</small></button>`}</div>
+  <ol class="ul">${UPN.map((n,k)=>`<li class="${o&&u>k?'done':o&&u===k?'nx':''}"><span>${n}</span><span class="n">×${UPM[k+1]}</span></li>`).join('')}</ol>
+  <div class="btns">${c?`<button class="btn" id="bzAct">${o?'שדרוג: '+UPN[u]:'קניית העסק'}<small class="n">${M(c)}</small></button>`:''}<button class="btn s" id="mclose">סגירה</button></div></div>`,'sh');
+ $('mbox').querySelector('.lv').textContent=lvl(i)||'למכירה';upd();}
+function reSheet(id){const r=RID[id];openRe=id;openSt=null;const o=S.rown[id];
+ modal(`${pic('re/'+id,r.g,r.col)}<div class="in"><h2>${r.n}</h2><p class="loc">${svg('pin')}${r.l}</p>
+  <div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat"><b class="n" id="rsI"></b><span>שכירות לשנייה</span></div><div class="stat"><b class="n" id="rsV"></b><span>${o?'שווי שוק':'מחיר'}</span></div></div>
+  <h3 class="grp" style="margin-top:4px">שדרוגים</h3><p class="sub" style="margin:-4px 0 8px">כל שדרוג מעלה את השכירות ב־15% ואת שווי הנכס ב־5%${o?'':' · זמין אחרי הקנייה'}</p>
+  <div class="rup">${REUP.map(([n,g],k)=>`<button class="ru ${(S.rup[id]>>k)&1?'on':''}" data-ru="${k}" id="ru${k}"><i>${svg(g)}</i><span>${n}</span><small class="n">${(S.rup[id]>>k)&1?'✓':M(upCost(r,k))}</small></button>`).join('')}</div>
+  <div class="btns" style="margin-top:14px">${o?`<button class="btn" id="reSell" style="background:var(--red)">מכירה<small class="n" id="rsS"></small></button>`:`<button class="btn" id="reBuy">קנייה<small class="n" id="rsB"></small></button>`}<button class="btn s" id="mclose">סגירה</button></div>
+  ${o?'<p class="sub" style="text-align:center;margin-top:8px">עמלת מכירה 5%</p>':''}</div>`,'sh');reSheetUpd();}
+function reSheetUpd(){const r=RID[openRe];if(!r||!$('rsI'))return;const o=S.rown[r.id];
+ $('rsI').textContent=M(rrent(r)*pMult());$('rsV').textContent=M(o?rval(r):rpx(r));
+ if(o)$('rsS').textContent=M(rval(r)*.95);else{$('rsB').textContent=M(rpx(r));$('reBuy').disabled=S.cash<rpx(r)}
+ REUP.forEach((_,k)=>{const b=$('ru'+k);if(b)b.disabled=!o||((S.rup[r.id]>>k)&1)||S.cash<upCost(r,k)});}
+function stSheet(i){const s=ST[i];openSt=i;openRe=null;
+ modal(`<div class="in"><div class="sth">${av(i)}<div><h2>${s.n}</h2><span class="sub">${s.t}${s.k===1?' · קריפטו':s.k===2?' · נאסד״ק':''}</span></div></div>
+  <div class="stp"><b class="n" id="ssP"></b> <span class="n" id="ssC"></span></div>
+  <svg class="spark big" viewBox="0 0 100 40" preserveAspectRatio="none"><polyline id="ssL"/></svg>
+  <div class="stats" style="grid-template-columns:1fr 1fr 1fr"><div class="stat"><b class="n" id="ssH"></b><span>בבעלותך</span></div><div class="stat"><b class="n" id="ssG"></b><span>רווח/הפסד</span></div><div class="stat"><b class="n">${s.dv?(s.dv*6000).toFixed(2)+'%':'—'}</b><span>דיבידנד לדקה</span></div></div>
+  ${seg('qm',[[1,'1'],[10,'10'],[100,'100'],[0,'מקסימום']],S.qm)}
+  <div class="btns"><button class="btn" data-sb="${i}" id="sbX"></button><button class="btn s" data-ss="${i}" id="ssX">מכירה</button><button class="btn s" id="mclose">סגירה</button></div></div>`,'sh');stSheetUpd();}
+function stSheetUpd(){const i=openSt;if(i==null||!$('ssP'))return;const p=S.sp[i],h=S.hist[i],ch=p/h[0]-1,pl=S.sh[i]?S.sh[i]*p-S.sc[i]:0;
+ $('ssP').textContent=M(p);$('ssC').textContent=pct(ch);$('ssC').className='n '+(ch>=0?'up':'dn');
+ $('ssH').textContent=fn(S.sh[i]);$('ssG').textContent=(pl>=0?'+':'')+M(pl);$('ssG').className='n '+(pl>=0?'up':'dn');
+ const q=S.qm||Math.floor(S.cash/p);$('sbX').innerHTML=`קנייה ${q?fn(q):''}<small class="n">${M(q*p)}</small>`;$('sbX').disabled=!q||S.cash<q*p;$('ssX').disabled=!S.sh[i];
+ const mn=Math.min(...h),mx=Math.max(...h),rg=mx-mn||1,el=$('ssL');
+ el.setAttribute('points',h.map((v,k)=>`${(k/(Math.max(1,h.length-1))*100).toFixed(1)},${(37-(v-mn)/rg*34).toFixed(1)}`).join(' '));
+ el.style.stroke=h[h.length-1]>=h[0]?'var(--up)':'var(--red)';}
+let achQ=[],achT=0;
+function achPop(){if(achT||!achQ.length)return;const [t,d]=achQ.shift(),e=$('achpop');e.innerHTML=`${svg('trophy')}<div><b>${t}</b><span>${d}</span></div>`;e.classList.add('on');
+ achT=setTimeout(()=>{e.classList.remove('on');setTimeout(()=>{achT=0;achPop()},400)},3200)}
+function achCheck(quiet){const nw=ACH.filter(x=>!S.ach[x[1]]&&x[6]());if(!nw.length)return;nw.forEach(x=>S.ach[x[1]]=1);if(quiet)return;
+ if(nw.length>2)achQ.push([`🏆 ${nw.length} הישגים חדשים!`,`כל ההכנסות +${nw.reduce((a,x)=>a+x[5],0)}%`]);
+ else nw.forEach(x=>achQ.push([`🏆 הישג חדש: ${x[3]}`,`${x[4]} · כל ההכנסות +${x[5]}%`]));achPop()}
+function achSheet(){const gs=[...new Set(ACH.map(x=>x[0]))];
+ modal(`<h2>הישגים</h2><p class="sub" style="text-align:center">${aCount()} מתוך ${ACH.length} · כל ההכנסות +${aPct()}%</p>
+ ${gs.map(g=>`<h3 class="agrp">${g}</h3><div class="agrid">${ACH.filter(x=>x[0]===g).map(x=>`<div class="ab ${S.ach[x[1]]?'':'off'}"><i>${svg(S.ach[x[1]]?x[2]:'lock')}</i><b>${x[3]}</b><span>${x[4]}</span><em>+${x[5]}% הכנסה</em></div>`).join('')}</div>`).join('')}
+ <button class="btn" id="mclose">סגור</button>`,'wide')}
+const kBonus=k=>k?k.edu+(kAge(k)>=18?1:0):0;
+function heirSheet(){if(!heirOk())return;const g=famGain(),nf=(S.fam|0)+g,K=S.fm.kids;
+ modal(`<h2>👑 העברה לדור הבא</h2><p>אתה פורש ומעביר את האימפריה ליורש. היורש מתחיל מחדש — אבל עם שם המשפחה.</p>
+ <div class="big n">+${g} נקודות משפחה</div><p>כל ההכנסות לתמיד: <b>×${famMult().toFixed(1)}</b> ← <b>×${(1+.1*nf).toFixed(1)}</b></p>
+ <p class="sub"><b>מתאפס:</b> כסף, עסקים ומנהלים, נדל״ן, מניות, פריטי יוקרה, קריירה ותארים.<br><b>נשמר:</b> נקודות המשפחה, ההישגים, השם, הרצף היומי והסטטיסטיקות.</p>
+ ${K.length?`<p><b>מי יירש?</b> ילד עם השכלה ובגרות מביא נקודות משפחה נוספות</p><div class="fgift">${K.map((k,j)=>`<button class="hk" id="hDo" data-k="${j}"><b>${kEmo(k)} ${k.n}</b><small>גיל ${Math.floor(kAge(k))} · ${KTR[k.t]} · +${kBonus(k)} נקודות</small></button>`).join('')}</div><button class="btn s" id="mclose" style="margin:12px auto 0">עוד לא</button>`
+ :`<div class="btns"><button class="btn" id="hDo" style="background:#3b2a6b">להעביר לדור ${(S.gen|0)+1}</button><button class="btn s" id="mclose">עוד לא</button></div>`}`)}
+function doHeir(kj){if(!heirOk())return;const F=S.fm,kid=F.kids[kj],g=famGain()+kBonus(kid),tree=F.tree.concat([{n:S.name||'שחקן',e:AVIS[S.avi|0],p:F.st===2?ptn()[0]:'',g:S.gen|0||1}]),pref=F.pref,k={fam:(S.fam|0)+g,gen:(S.gen|0)+1,ach:S.ach,name:S.name,avi:S.avi,dday:S.dday,dstr:S.dstr,dmax:S.dmax,bc:S.bc,x2:S.x2,start:S.start,cnt:S.cnt,ms:S.ms,wday:S.wday,wsnap:S.wsnap,life:(S.life||0)+S.earned,rep:S.rep,don:S.don,tut:S.tut,taps:S.taps};
+ load(null);Object.assign(S,k);S.fm.tree=tree;S.fm.pref=pref;if(kid)S.name=kid.n;S.cash=1000*S.gen;closeModal();achCheck();save();show('home');
+ modal(`<h2>👑 דור ${S.gen}</h2><p>היורש של משפחת ${esc(S.name||'השחקן')} מתחיל את הדרך</p><div class="big n">×${famMult().toFixed(1)}</div><p>על כל ההכנסות, לתמיד · מתחיל עם ${M(S.cash)}</p><button class="btn" id="mclose" style="margin:auto">יאללה</button>`)}
+/* ---------- bank ---------- */
+function bank(a){const c=S.cash,n={d1:.1,d5:.5,d9:1,w5:.5,w9:1,l2:.25,l5:.5,l9:1,r2:.25,r9:1}[a];
+ if(a[0]==='d'){const v=c*n;if(v<1)return toast('אין מספיק מזומן');S.cash-=v;S.dep+=v;inc('dep');toast(`הפקדת ${M(v)}`)}
+ if(a[0]==='w'){const v=S.dep*n;if(v<1)return;S.dep-=v;S.cash+=v;toast(`משכת ${M(v)}`)}
+ if(a[0]==='l'){const v=credit()*n;if(v<1)return toast('אין מסגרת אשראי פנויה');S.loan+=v;S.cash+=v;toast(`קיבלת הלוואה של ${M(v)}`)}
+ if(a[0]==='r'){const v=Math.min(S.cash,S.loan*n);if(v<1)return toast(S.loan<1?'אין חוב':'אין מספיק מזומן');S.loan-=v;S.cash-=v;if(S.loan<1)S.loan=0;toast(S.loan?`החזרת ${M(v)}`:'החוב נסגר!')}
+ msUpd();upd()}
+/* ---------- casino ---------- */
+const CHIPS=[[1,'#9aa5a0'],[5,'#c0392b'],[10,'#2f6fa8'],[25,'#1f8f5a'],[50,'#e67e22'],[100,'#1d1d1d'],[200,'#8e44ad'],[500,'#a2457c'],[1000,'#c99a00']];
+CHIPS.push([5e3,'#16a085'],[1e4,'#2c3e50'],[5e4,'#d35400'],[1e5,'#7f8c8d'],[1e6,'#b8860b'],[1e7,'#6c3483'],[1e8,'#117864'],[1e9,'#922b21'],[1e10,'#1a5276']);
+const cBet=()=>CHIPS.some(c=>c[0]===S.cbet)?S.cbet:10;
+const chipList=()=>CHIPS.filter(([v],k)=>k<9||v<=S.cash||v===cBet());
+let chK='';
+const chipTray=()=>{const L=chipList();chK=L.map(c=>c[0]).join();return L.map(([v,c])=>`<button class="chip ${v===cBet()?'on':''} ${v>=1e4?'sm':''}" data-chip="${v}" style="--c:${c}">${v<=1e3?v:v<1e6?v/1e3+'K':v<1e9?v/1e6+'M':v/1e9+'B'}</button>`).join('')};
+const REDN=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+let cBusy=false;
+/* ---------- roulette: European wheel, bets on numbers and outside areas ---------- */
+const WORD=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+const rCol=n=>n===0?'#13985f':REDN.includes(n)?'#c0392b':'#1d1d1d';
+const RBET={red:['אדום',n=>REDN.includes(n),2],black:['שחור',n=>n>0&&!REDN.includes(n),2],even:['זוגי',n=>n>0&&n%2===0,2],odd:['אי־זוגי',n=>n%2===1,2],
+ low:['1–18',n=>n>=1&&n<=18,2],high:['19–36',n=>n>=19,2],d1:['1–12',n=>n>=1&&n<=12,3],d2:['13–24',n=>n>=13&&n<=24,3],d3:['25–36',n=>n>=25,3],
+ c1:['2:1',n=>n>0&&n%3===1,3],c2:['2:1',n=>n>0&&n%3===2,3],c3:['2:1',n=>n>0&&n%3===0,3]};
+const rNums=k=>k[0]==='n'?[+k.slice(1)]:k[0]==='s'?k.slice(1).split('-').map(Number):k[0]==='q'?(m=>[m,m+1,m+3,m+4])(+k.slice(1)):null;
+const rWin=(k,n)=>{const a=rNums(k);if(a)return a.includes(n)?36/a.length:0;return RBET[k][1](n)?RBET[k][2]:0};
+let rWR=0,rBR=0,rHist=[];
+function rWheel(){const a=360/37,P=(r,d)=>{const t=d*Math.PI/180;return `${(r*Math.sin(t)).toFixed(2)},${(-r*Math.cos(t)).toFixed(2)}`};
+ const F=n=>n===0?'url(#rpG)':REDN.includes(n)?'url(#rpR)':'url(#rpB)';
+ const seg=WORD.map((n,j)=>{const c=j*a,a0=c-a/2,a1=c+a/2;return `<path d="M${P(84,a0)}L${P(117,a0)}A117,117 0 0,1 ${P(117,a1)}L${P(84,a1)}A84,84 0 0,0 ${P(84,a0)}Z" fill="${F(n)}"/>
+  <path d="M${P(84,a0)}L${P(117,a0)}" stroke="url(#rgold)" stroke-width="1.1"/>
+  <text transform="rotate(${c.toFixed(2)}) translate(0,-107)" text-anchor="middle" dominant-baseline="middle" font-size="9.5" font-weight="700" font-family="Frank Ruhl Libre,serif" fill="#fff8e6">${n}</text>`}).join('');
+ const sp=[0,1,2,3].map(k=>`<g transform="rotate(${k*90+45})"><path d="M0,-18L3.2,-56L0,-74L-3.2,-56Z" fill="url(#rgold)"/><circle cy="-74" r="4.2" fill="url(#rgold)"/></g>`).join('');
+ const dm=[0,1,2,3,4,5,6,7].map(k=>`<path transform="rotate(${k*45+22.5})" d="M0,-124L2.6,-120.5L0,-117L-2.6,-120.5Z" fill="url(#rgold)"/>`).join('');
+ return `<div class="rw"><svg viewBox="-135 -135 270 270"><defs>
+ <linearGradient id="rgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".35" stop-color="#e2bd5c"/><stop offset=".7" stop-color="#a87a22"/><stop offset="1" stop-color="#f3d98a"/></linearGradient>
+ <radialGradient id="rwood" cx=".5" cy=".5" r=".5"><stop offset=".86" stop-color="#2a1208"/><stop offset=".93" stop-color="#5b2a12"/><stop offset="1" stop-color="#1e0b04"/></radialGradient>
+ <radialGradient id="rtrack" cx=".5" cy=".5" r=".5"><stop offset=".9" stop-color="#3a2416"/><stop offset="1" stop-color="#1a0d06"/></radialGradient>
+ <radialGradient id="rcone" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#7a4a26"/><stop offset=".6" stop-color="#4a2810"/><stop offset="1" stop-color="#2a1406"/></radialGradient>
+ <linearGradient id="rpR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d61f3c"/><stop offset="1" stop-color="#7d0c1c"/></linearGradient>
+ <linearGradient id="rpB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c30"/><stop offset="1" stop-color="#060607"/></linearGradient>
+ <linearGradient id="rpG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18a865"/><stop offset="1" stop-color="#075a33"/></linearGradient>
+ <radialGradient id="rball" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e9e9ee"/><stop offset="1" stop-color="#9a9aa6"/></radialGradient></defs>
+ <circle r="134" fill="url(#rwood)"/><circle r="133" fill="none" stroke="url(#rgold)" stroke-width="2.2"/><circle r="126.5" fill="url(#rtrack)"/><circle r="126.5" fill="none" stroke="#d9b45a55" stroke-width=".8"/>${dm}
+ <g id="rwW" style="transform:rotate(${rWR}deg)"><circle r="117.6" fill="url(#rgold)"/>${seg}<circle r="117" fill="none" stroke="url(#rgold)" stroke-width="1.4"/>
+ <circle r="84" fill="url(#rgold)"/><circle r="82" fill="url(#rcone)"/><circle r="62" fill="none" stroke="#d9b45a44" stroke-width=".8"/>${sp}<circle r="20" fill="url(#rgold)"/><circle r="12" fill="#5a3a10"/><circle r="7" fill="url(#rgold)"/></g>
+ <g id="rwB" style="transform:rotate(${rBR}deg)"><g id="rwBr"><circle cy="-122.5" cx="1.2" r="6" fill="#0007"/><circle cy="-124" r="5.6" fill="url(#rball)"/></g></g></svg></div>`}
+function rBoard(){let h='<button class="r0" data-rb="n0">0</button>';
+ for(let r=0;r<12;r++){if(r%4===0){const d=r/4+1;h+=`<button class="dz" data-rb="d${d}" style="grid-row:${r+2}/span 4">${RBET['d'+d][0]}</button>`}
+  for(let c=1;c<=3;c++){const n=r*3+c;let sp='';
+   if(r===0)sp+=`<button class="sp st" data-rb="s0-${n}"></button>`;
+   if(c<3)sp+=`<button class="sp sr" data-rb="s${n}-${n+1}"></button>`;
+   if(r<11)sp+=`<button class="sp sb" data-rb="s${n}-${n+3}"></button>`;
+   if(c<3&&r<11)sp+=`<button class="sp sq" data-rb="q${n}"></button>`;
+   h+=`<div class="nc" style="grid-row:${r+2};grid-column:${c+1}"><button class="${REDN.includes(n)?'rr':'rb'}" data-rb="n${n}">${n}</button>${sp}</div>`}}
+ h+=`<button class="col" data-rb="c1" style="grid-column:2">2:1</button><button class="col" data-rb="c2" style="grid-column:3">2:1</button><button class="col" data-rb="c3" style="grid-column:4">2:1</button>`;
+ h+=`<div class="ob">${['low','even','red','black','odd','high'].map(k=>`<button class="out ${k==='red'?'rr':k==='black'?'rb':''}" data-rb="${k}">${RBET[k][0]}</button>`).join('')}</div>`;return h}
+let rLast='';
+function rUpd(){if(!$('rBd'))return;const b=S.rb||{},t=Object.values(b).reduce((a,x)=>a+x,0),key=JSON.stringify(b);
+ $('rTot').textContent=M(t);$('rSpin').disabled=cBusy||!t;$('rClr').disabled=cBusy||!t;
+ if(key!==rLast){rLast=key;$('rBd').querySelectorAll('[data-rb]').forEach(e=>{let c=e.querySelector('i');const v=b[e.dataset.rb];if(v){if(!c){c=document.createElement('i');e.appendChild(c)}c.textContent=fn(v)}else if(c)c.remove()})}
+ $('rH').innerHTML=rHist.map(n=>`<span style="background:${rCol(n)}">${n}</span>`).join('')}
+function rPlace(k){if(cBusy)return;const v=cBet();if(S.cash<v)return toast('אין מספיק מזומן לז׳יטון הזה');if(!pay(v))return;S.rb=S.rb||{};S.rb[k]=(S.rb[k]||0)+v;
+ document.querySelectorAll('.rboard .win').forEach(e=>e.classList.remove('win'));upd()}
+function rClear(){if(cBusy)return;const t=Object.values(S.rb||{}).reduce((a,x)=>a+x,0);S.cash+=t;S.rb={};upd()}
+function rSpin(){const b=S.rb||{},tot=Object.values(b).reduce((a,x)=>a+x,0);if(cBusy||!tot)return;cBusy=true;inc('cas');
+ const n=Math.floor(Math.random()*37),j=WORD.indexOf(n),A=360/37;
+ rWR+=360*4+Math.random()*360;const tgt=((j*A+rWR)%360+360)%360;rBR=rBR-360*5-(((rBR-tgt)%360)+360)%360;
+ const W=$('rwW'),B=$('rwB'),Br=$('rwBr');
+ if(Br){Br.style.transition='none';Br.style.transform='translate(0,0)';Br.getBoundingClientRect();Br.style.transition='';Br.style.transform='translate(0,23px)';}
+ if(W)W.style.transform=`rotate(${rWR}deg)`;if(B)B.style.transform=`rotate(${rBR}deg)`;
+ $('rT').textContent='הכדור מסתובב...';document.querySelectorAll('.rboard .win').forEach(e=>e.classList.remove('win'));upd();
+ setTimeout(()=>{let w=0;for(const[k,v]of Object.entries(b))w+=v*rWin(k,n);S.cash+=w;S.rb={};cBusy=false;rHist.unshift(n);rHist=rHist.slice(0,12);rLast='';
+  const nm=n===0?'אפס':REDN.includes(n)?'אדום':'שחור';
+  if($('rT'))$('rT').innerHTML=`יצא <span style="color:${rCol(n)==='#1d1d1d'?'var(--ink)':rCol(n)}">${n} ${nm}</span> · ${w?`<span style="color:var(--up)">זכית ${M(w)}! (${w>tot?'+':''}${M(w-tot)})</span>`:`הפסדת ${M(tot)}`}`;
+  document.querySelectorAll('.rboard [data-rb]').forEach(e=>{if(rWin(e.dataset.rb,n))e.classList.add('win')});
+  msUpd();save();upd()},5700)}
+const SYM=['🍒','🍋','🔔','⭐','💎','7️⃣'];
+function slots(){const b=cBet();if(cBusy)return;if(S.cash<b)return toast('אין מספיק מזומן לז׳יטון הזה');S.cash-=b;cBusy=true;inc('cas');
+ const r=[0,1,2].map(()=>SYM[Math.floor(Math.random()*6)]);let k=0;
+ const iv=setInterval(()=>{[0,1,2].forEach(j=>{if($('sl'+j)&&k<8+j*4)$('sl'+j).textContent=SYM[Math.floor(Math.random()*6)];if($('sl'+j)&&k===8+j*4)$('sl'+j).textContent=r[j]});
+  if(++k>16){clearInterval(iv);cBusy=false;const same=r[0]===r[1]&&r[1]===r[2],two=!same&&(r[0]===r[1]||r[1]===r[2]||r[0]===r[2]);
+   const m=same?({'💎':50,'7️⃣':25,'⭐':10}[r[0]]||5):two?1.2:0,w=b*m;S.cash+=w;if(same&&r[0]==='💎')inc('jack');
+   toast(w?`${same?'🎉 ':''}זכית ${M(w)}!`:`לא הפעם · הפסדת ${M(b)}`);msUpd();achCheck();upd()}},80)}
+/* ---------- wheel of fortune ---------- */
+const WH=[['5 דק׳','#c0392b',()=>cashP(5,300)],['⚡×2 10 דק׳','#8e44ad',()=>boostP(10)],['30 דק׳','#2f6fa8',()=>cashP(30,1500)],['מניה','#13985f',()=>shareP()],
+ ['10 דק׳','#d35400',()=>cashP(10,500)],['⚡×2 30 דק׳','#6b4026',()=>boostP(30)],['שעה!','#a37a00',()=>cashP(60,3000)],['15 דק׳','#1f8f8a',()=>cashP(15,800)]];
+function cashP(m,lo){const v=minInc(m,lo);S.cash+=v;S.earned+=v;return `${M(v)} במזומן`}
+function boostP(m){S.boost=Math.max(S.boost,Date.now())+m*6e4;return `כל ההכנסות פי 2 ל־${m} דקות`}
+function shareP(){const ix=ST.map((_,i)=>i).filter(i=>ST[i].k===2),i=ix[Math.floor(Math.random()*ix.length)],v=minInc(20,1000),q=Math.max(1,Math.floor(v/S.sp[i]));S.sh[i]+=q;S.sc[i]+=q*S.sp[i];return `${fn(q)} מניות ${ST[i].n} במתנה`}
+function wheelSheet(){const ok=S.wday!==dkey();
+ modal(`<h2>🎡 גלגל המזל</h2><p>סיבוב חינם אחד כל יום</p><div class="wheel"><div class="wd" id="wd" style="background:conic-gradient(${WH.map((w,i)=>`${w[1]} ${i*45}deg ${(i+1)*45}deg`).join(',')})">
+ ${WH.map((w,i)=>`<span style="transform:rotate(${i*45+22.5}deg)"><i style="top:-82px;transform:translate(-50%,-50%) rotate(0deg)">${w[0]}</i></span>`).join('')}</div><div class="hubc">₪</div></div>
+ <p id="wRes" style="min-height:24px;font-weight:700"></p><div class="btns"><button class="btn" id="wSpin" ${ok?'':'disabled'}>${ok?'לסובב!':'חזור מחר'}</button><button class="btn s" id="mclose">סגירה</button></div>`)}
+function spin(){if(S.wday===dkey())return;S.wday=dkey();const i=Math.floor(Math.random()*WH.length),R=360*6-(i*45+22.5);$('wSpin').disabled=true;$('wd').style.transform=`rotate(${R}deg)`;save();
+ setTimeout(()=>{const t=WH[i][2]();if($('wRes'))$('wRes').textContent='🎉 זכית: '+t;toast('גלגל המזל: '+t);save();upd()},4300)}
+/* ---------- daily missions ---------- */
+const MT={
+ srv:[g=>`שרת ${g} לקוחות במשמרות`,()=>[25,40,60][Math.floor(Math.random()*3)],()=>S.cnt.srv|0],
+ earn:[g=>`הרווח ${M(g)}`,()=>{const v=Math.max(2000,ips()/bMult()*900),e=10**Math.floor(Math.log10(v));return Math.ceil(v/e)*e},()=>(S.life||0)+S.earned],
+ up:[g=>`בצע ${g} שדרוגים לעסקים או לנכסים`,()=>2,()=>S.cnt.up|0],
+ sb:[g=>`קנה מניות ${g} פעמים`,()=>3,()=>S.cnt.sb|0],
+ bc:[g=>`תפוס ${g} שטרות מעופפים`,()=>2,()=>S.bc|0],
+ cas:[g=>`שחק ${g} סיבובים בקזינו`,()=>5,()=>S.cnt.cas|0],
+ lx:[g=>'קנה פריט יוקרה',()=>1,()=>S.cnt.lx|0],
+ dep:[g=>'הפקד כסף בבנק',()=>1,()=>S.cnt.dep|0]};
+function msGen(){const ks=Object.keys(MT).sort(()=>Math.random()-.5).slice(0,3);S.ms={day:dkey(),chest:0,l:ks.map(k=>({k,g:MT[k][1](),b:MT[k][2](),c:0}))}}
+function msUpd(){if(!S.ms||S.ms.day!==dkey())msGen();S.ms.l.forEach(m=>{if(!MT[m.k]){const k=Object.keys(MT).find(k=>!S.ms.l.some(x=>x.k===k));m.k=k;m.g=MT[k][1]();m.b=MT[k][2]()}})}
+const msP=m=>Math.min(m.g,Math.max(0,MT[m.k][2]()-m.b));
+let msH='';
+function msRender(){msUpd();const L=S.ms.l,done=L.filter(m=>m.c).length;
+ $('msm').textContent=S.ms.chest?'כל המשימות הושלמו · חזור מחר':`${done}/3 הושלמו · כל משימה ${M(minInc(15,500))} · כולן = תיבה`;
+ const h=L.map((m,j)=>{const p=msP(m),ok=p>=m.g;return `<div class="mrow ${m.c?'ok':''}"><span>${m.c?'✓ ':''}${MT[m.k][0](m.g)} <small class="n">${m.g>1?`${fn(p)}/${fn(m.g)}`:''}</small></span><button data-ms="${j}" ${ok&&!m.c?'':'disabled'}>${m.c?'נאסף':'לאסוף'}</button><div class="tr"><i style="width:${(p/m.g*100).toFixed(0)}%"></i></div></div>`}).join('')
+  +(done===3&&!S.ms.chest?`<button class="btn" data-ms="chest">🎁 לפתוח את התיבה</button>`:'');
+ if(h!==msH){msH=h;$('msl').innerHTML=h}}
+function msClaim(j){if(j==='chest'){if(S.ms.chest||S.ms.l.some(m=>!m.c))return;S.ms.chest=1;inc('chest');const v=minInc(60,3000);S.cash+=v;S.earned+=v;S.boost=Math.max(S.boost,Date.now())+15*6e4;
+  modal(`<h2>🎁 תיבת המשימות</h2><div class="big n">+${M(v)}</div><p>וגם: כל ההכנסות פי 2 למשך 15 דקות</p><button class="btn" id="mclose" style="margin:auto">מעולה</button>`);achCheck();return upd()}
+ const m=S.ms.l[+j];if(!m||m.c||msP(m)<m.g)return;m.c=1;const v=minInc(15,500);S.cash+=v;S.earned+=v;toast(`משימה הושלמה! +${M(v)}`);upd()}
+/* ---------- luxury auctions ---------- */
+let A=null;
+function aucNew(){const nw=netWorth();const c=LX.filter(x=>!S.lx[x.id]&&lprice(x)>=nw*.02&&lprice(x)<=nw*.5);if(!c.length)return;
+ S.auc={id:c[Math.floor(Math.random()*c.length)].id,until:Date.now()+5*6e4}}
+function aucSheet(){const x=S.auc&&S.auc.until>Date.now()?LX.find(y=>y.id===S.auc.id):null;
+ if(!x)return modal(`<h2>🔨 מכרזי יוקרה</h2><p>כרגע אין מכרז פתוח. מכרז חדש נפתח כל כמה דקות — שים לב לנקודה האדומה בדף הבית.</p><button class="btn" id="mclose" style="margin:auto">סגירה</button>`);
+ const p=lprice(x);A={x,p,bid:Math.round(p*.5),lead:'bot',max:p*(.75+Math.random()*.45),end:Date.now()+2e4,botAt:0};
+ modal(`${pic('lux/'+x.id,CAT[x.c].g,CAT[x.c].col)}<div class="in auc"><h2>🔨 ${x.n}</h2><p class="sub">מחיר שוק ${M(p)} · +${x.s} נקודות יוקרה · מתמודד מול אספן אחר</p>
+ <div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat"><b class="n" id="aB"></b><span>ההצעה הגבוהה</span></div><div class="stat"><b class="tm" id="aT"></b><span>שניות לסיום</span></div></div>
+ <p class="who" id="aW"></p><div class="btns"><button class="btn" id="aBid"></button><button class="btn s" id="aQuit">לוותר</button></div></div>`,'sh');aucUpd()}
+const aStep=()=>Math.round(A.p*.05);
+function aucUpd(){if(!A||!$('aB'))return;$('aB').textContent=M(A.bid);$('aT').textContent=Math.max(0,Math.ceil((A.end-Date.now())/1e3));
+ $('aW').className='who '+A.lead;$('aW').textContent=A.lead==='me'?'✓ אתה מוביל':'האספן השני מוביל';
+ $('aBid').innerHTML=`להציע<small class="n">${M(A.bid+aStep())}</small>`;$('aBid').disabled=A.lead==='me'||S.cash<A.bid+aStep()}
+function aucBid(){if(!A||A.lead==='me')return;const v=A.bid+aStep();if(S.cash<v)return;A.bid=v;A.lead='me';A.end=Math.max(A.end,Date.now()+8e3);A.botAt=Date.now()+900+Math.random()*1200;aucUpd()}
+function aucTick(){if(!A)return;const n=Date.now();if(!$('aB')){A=null;S.auc=null;return}
+ if(A.lead==='me'&&A.botAt&&n>=A.botAt){A.botAt=0;if(A.bid+aStep()<=A.max){A.bid+=aStep();A.lead='bot';A.end=Math.max(A.end,n+8e3)}}
+ if(n>=A.end){const x=A.x,win=A.lead==='me'&&pay(A.bid);S.auc=null;
+  if(win){S.lx[x.id]=1;inc('auc');inc('lx');modal(`<h2>🔨 זכית במכרז!</h2><p>${x.n} שלך תמורת</p><div class="big n">${M(A.bid)}</div><p>${A.bid<A.p?`חסכת ${M(A.p-A.bid)} ממחיר השוק`:''}</p><button class="btn" id="mclose" style="margin:auto">יש!</button>`);achCheck()}
+  else modal(`<h2>🔨 המכרז נגמר</h2><p>האספן השני זכה ב־${x.n} ב־${M(A.bid)}.</p><button class="btn" id="mclose" style="margin:auto">בפעם הבאה</button>`);A=null;return upd()}
+ aucUpd()}
+/* ---------- news with a decision ---------- */
+let pend=[];
+const DEC=[
+ {ok:()=>S.bo.filter(x=>x).length>=2,go(){const own=S.bo.map((o,i)=>o?i:-1).filter(i=>i>=0),i=own[Math.floor(Math.random()*(own.length-1))],v=Math.max(S.spent[i]*3,BIZ[i].c*2);
+  return [`מתחרה מציע לקנות את ${BIZ[i].n} שלך ב־${M(v)} — פי 3 ממה שהשקעת.`,[`למכור ב־${M(v)}`,()=>{S.cash+=v;S.bo[i]=0;S.bu[i]=0;S.spent[i]=0;S.mg[i]=0;return `מכרת את ${BIZ[i].n} ב־${M(v)}`}],['לא למכור',()=>'שמרת על העסק']]}},
+ {ok:()=>S.cash>2000,go(){const ix=ST.map((_,i)=>i).filter(i=>ST[i].k!==1),i=ix[Math.floor(Math.random()*ix.length)],v=S.cash*.1;
+  return [`חבר מהבורסה לוחש: "${ST[i].n} עומדת לזנק". להשקיע 10% מהמזומן (${M(v)})?`,['להשקיע',()=>{const q=Math.floor(v/S.sp[i]);if(!q)return 'לא היה מספיק כסף';S.cash-=q*S.sp[i];S.sh[i]+=q;S.sc[i]+=q*S.sp[i];const up=Math.random()<.6;S.sp[i]*=up?1.25:.82;return up?`הטיפ היה נכון! ${ST[i].n} עלתה ב־25%`:`אופס, ${ST[i].n} ירדה ב־18%`}],['לוותר',()=>'החלטת לא להסתכן']]}},
+ {ok:()=>S.cash>1000,go(){const v=Math.min(S.cash*.3,minInc(5,1000));
+  return [`חבר ותיק מבקש הלוואה של ${M(v)} ומבטיח להחזיר כפול בעוד דקה.`,['לעזור',()=>{S.cash-=v;if(Math.random()<.7)pend.push([Date.now()+6e4,v*2]);return 'העברת את הכסף. נראה אם יחזיר...'}],['לסרב',()=>'אולי בפעם אחרת']]}},
+ {ok:()=>S.bo.some(x=>x),go(){const v=minInc(3,500);
+  return [`העובדים דורשים בונוס של ${M(v)}. אם תסרב — אולי תהיה שביתה.`,['לשלם',()=>{if(!pay(v))return 'לא היה מספיק מזומן';S.boost=Math.max(S.boost,Date.now())+5*6e4;return 'העובדים מרוצים: כל ההכנסות פי 2 ל־5 דקות'}],['לסרב',()=>{if(Math.random()<.5){const l=Math.min(S.cash,minInc(5,500));S.cash-=l;return `שביתה! הפסדת ${M(l)}`}return 'העובדים ויתרו הפעם'}]]}},
+ {ok:()=>RE.some(r=>!S.rown[r.id]&&S.cash>=rpx(r)*.7),go(){const c=RE.filter(r=>!S.rown[r.id]&&S.cash>=rpx(r)*.7),r=c[c.length-1],v=rpx(r)*.7;
+  return [`בעל ${r.n} ב${r.l} חייב למכור מהר — ב־30% הנחה (${M(v)}).`,['לקנות',()=>{if(!pay(v))return 'לא היה מספיק מזומן';S.rown[r.id]=1;return `קנית ${r.n} בהנחה!`}],['לוותר',()=>'ויתרת על העסקה']]}},
+ {ok:()=>S.cash>5000,go(){const v=S.cash*.05;
+  return [`עמותה שכונתית מבקשת תרומה של ${M(v)}. התרומה תשפר את המוניטין שלך.`,['לתרום',()=>{S.cash-=v;S.boost=Math.max(S.boost,Date.now())+10*6e4;return 'תודה! המוניטין עלה: כל ההכנסות פי 2 ל־10 דקות'}],['לא עכשיו',()=>'אולי בפעם הבאה']]}}
+];
+let decO=null;
+function decShow(){const c=DEC.filter(d=>d.ok());if(!c.length)return;const [q,a,b]=c[Math.floor(Math.random()*c.length)].go();decO=[a,b];
+ modal(`<h2>📰 החלטה</h2><p>${q}</p><div class="btns"><button class="btn" data-dec="0">${a[0]}</button><button class="btn s" data-dec="1">${b[0]}</button></div>`)}
+/* ---------- weekly report ---------- */
+function repSheet(final){const w=S.wsnap,days=Math.max(1,Math.round((Date.now()-w.t)/864e5)),tot=(S.life||0)+S.earned-w.tot,nw=netWorth();
+ let bi=-1,bc=-1e9;ST.forEach((s,i)=>{const o=w.sp[i];if(o&&S.sh[i]>0){const c=S.sp[i]/o-1;if(c>bc){bc=c;bi=i}}});
+ const ac=Object.keys(S.ach).length-w.ach;
+ modal(`<h2>📊 ${final?'הדוח השבועי':'הדוח עד עכשיו'}</h2><p class="sub">${days===1?"היום האחרון":days+" ימים אחרונים"}</p><div class="rep">
+ <div class="row2b"><span>הרווחת</span><b class="n">${M(tot)}</b></div>
+ <div class="row2b"><span>שינוי בהון הנקי</span><b class="n" style="color:${nw>=w.nw?'var(--up)':'var(--red)'}">${nw>=w.nw?'+':''}${M(nw-w.nw)}</b></div>
+ <div class="row2b"><span>הישגים חדשים</span><b>${Math.max(0,ac)}</b></div>
+ <div class="row2b"><span>המניה הכי טובה בתיק</span><b>${bi>=0?`${ST[bi].n} ${pct(bc)}`:'—'}</b></div>
+ <div class="row2b"><span>התואר שלך</span><b>${RANKS[S.rank][1]}</b></div>
+ ${S.gen>(w.gen||1)?`<div class="row2b"><span>דורות חדשים</span><b>${S.gen-(w.gen||1)}</b></div>`:''}</div>
+ <button class="btn" id="${final&&dReady()&&S.earned>0?'dOpen':'mclose'}" style="margin:16px auto 0">ממשיכים</button>`);
+ if(final)S.wsnap=wsnapNow()}
+function pSheet(){modal(`<h2>עריכת פרופיל</h2><input class="nm" id="pName" maxlength="18" placeholder="השם שלך" value="${esc(S.name||'')}">
+ <div class="avs">${AVIS.map((a,i)=>`<button data-avi="${i}" class="${i===(S.avi|0)?'on':''}">${a}</button>`).join('')}</div>
+ <div class="btns"><button class="btn" id="pSave">שמירה</button><button class="btn s" id="mclose">ביטול</button></div>`)}
+function dSheet(){const k=dNext(),c=dCash(k),b=DAILY[k-1][2];
+ modal(`<h2>🎁 מתנה יומית</h2><p>יום ${k} ברצף${k===7?' · תיבת הזהב!':''}</p>
+ <div class="dprize">${DAILY.map((_,i)=>`<div class="${i+1<k?'ok':i+1===k?'now':''}">יום ${i+1}<br>${i===6?'🎁':DAILY[i][2]?'⚡':'₪'}</div>`).join('')}</div>
+ <div class="big n">+${M(c)}</div>${b?`<p>וגם: כל ההכנסות פי 2 למשך ${b} דקות</p>`:''}
+ <button class="btn" id="dClaim" style="margin:auto">לאסוף</button><p class="sub" style="margin-top:10px">היכנס כל יום כדי לשמור על הרצף. יום שמפספסים מחזיר ליום 1.</p>`)}
+function dClaim(){if(!dReady())return;const k=dNext(),c=dCash(k),b=DAILY[k-1][2];S.cash+=c;S.earned+=c;
+ if(b)S.boost=Math.max(S.boost,Date.now())+b*60000;S.dstr=k;S.dmax=Math.max(S.dmax|0,k);S.dday=dkey();closeModal();
+ toast(`אספת את המתנה היומית: +${M(c)}${b?` ועוד פי 2 ל־${b} דק׳`:''}`);achCheck();save();if(S.tab==='home')show('home');else upd()}
+function show(t){S.tab=t;$('main').innerHTML=V[t]();document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+ window.scrollTo(0,0);upd();if(t==='home')skyUpd();}
+function upd(){
+ $('cash').textContent=M(S.cash);$('ipsv').textContent=M(ips());$('nw').textContent=M(netWorth());$('rank').textContent=RANKS[S.rank][1];
+ UPD[S.tab]();
+ if(openBz!=null&&$('bzAct'))$('bzAct').disabled=S.cash<nextCost(openBz);
+ if(openBz!=null&&$('mgBuy'))$('mgBuy').disabled=!S.bo[openBz]||S.cash<mgCost(openBz);
+ tutUpd();
+}
+
+/* ---------- actions ---------- */
+document.addEventListener('click',e=>{
+ if(e.target.id==='modal'){if(SH)return;return closeModal()}
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(t.parentElement?.dataset.seg==='fcv'){S.fcv=+d.v;return show('fc')}
+ if(['fcBuy','fcNameOk','fcRen','fcPlay'].includes(t.id)||d.fce||d.fcb||d.fcs)return fcAct(t);
+ if(d.tab)return show(d.tab);
+ if(t.parentElement?.dataset.seg){S[t.parentElement.dataset.seg]=+d.v;if(t.parentElement.dataset.seg==='stg')return show('biz');if(t.parentElement.dataset.seg==='lview')return show('lux');if(['rview','rsort'].includes(t.parentElement.dataset.seg))return show('re');if(['skind','ssort'].includes(t.parentElement.dataset.seg))return show('st');if(t.parentElement.dataset.seg==='cbet')return show('casino');t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));return upd()}
+ if(t.id==='jobBtn'){const nx=CAREER[S.job+1];if(nx&&pay(nx[2])){S.job++;toast(`קיבלת קידום: ${nx[0]}!`);show('home')}return}
+ if(t.id==='bonus'){const g=Math.max(100,ips()*60);S.cash+=g;S.earned+=g;S.bc=(S.bc|0)+1;t.style.display='none';msUpd();toast(`מצאת שטר! +${M(g)}`);return upd()}
+ if(t.id==='reset')return modal(`<h2>להתחיל מחדש?</h2><p>כל הכסף, העסקים והנכסים יימחקו.</p><div class="btns"><button class="btn" id="doReset" style="background:var(--red)">כן, מאפס</button><button class="btn s" id="mclose">ביטול</button></div>`);
+ if(t.id==='doReset'){load(null);save();closeModal();return show('home')}
+ if(t.id==='shBtn')return shStart();
+ if(d.sh)return shTap(+d.sh,t);
+ if(t.id==='mclose')return closeModal();
+ if(t.id==='aBtn')return achSheet();
+ if(t.id==='mgBuy'&&openBz!=null){const i=openBz;if(S.bo[i]&&!S.mg[i]&&pay(mgCost(i))){S.mg[i]=1;toast(`${mgName(i)} מנהל/ת עכשיו את ${BIZ[i].n} · הכנסה ×2`);bzSheet(i)}return upd()}
+ if(t.id==='hBtn')return heirSheet();
+ if(d.go){if(d.go==='wheel')return wheelSheet();if(d.go==='auc')return aucSheet();return show(d.go)}
+ if(t.id==='wSpin')return spin();
+ if(d.ms!=null)return msClaim(d.ms);
+ if(d.bk)return bank(d.bk);
+ if(d.ipo)return ipoAct(d.ipo);
+ if(d.don)return donate(+d.don);
+ if(t.id==='holBtn')return holClaim();
+ if(t.id==='tutSkip'){S.tut=99;return upd()}
+ if(t.id==='tutNext'){S.tut=(S.tut|0)+1;return upd()}
+ if(d.chip){S.cbet=+d.chip;document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b===t));return upd()}
+ if(d.rb)return rPlace(d.rb);
+ if(t.id==='rClr')return rClear();
+ if(t.id==='rSpin')return rSpin();
+ if(t.id==='slB')return slots();
+ if(t.id==='aBid')return aucBid();
+ if(t.id==='aQuit'){A=null;S.auc=null;closeModal();return upd()}
+ if(d.dec!=null&&decO){const r=decO[+d.dec][1]();decO=null;closeModal();toast(r);achCheck();return upd()}
+ if(t.id==='repBtn')return repSheet(false);
+ if(d.dev!=null){const k=+d.dev,c=DEV[k][2];if(S.dv.filter(x=>!devDone(x)).length<3&&pay(c)){S.dv.push({k,end:Date.now()+DEV[k][3]*6e4});toast(`התחלת לבנות: ${DEV[k][0]}`);return show('re')}return}
+ if(t.id==='hDo')return doHeir(d.k!=null?+d.k:-1);
+ if(t.id==='instBtn')return instApp();if(t.id==='bkBtn')return bkSheet();if(t.id==='bkCopy')return bkCopy();if(t.id==='bkLoad')return bkLoad();
+ if(d.fa==='annY'||d.fa==='annN')return fmAnn(d.fa==='annY');
+ if(d.fa||d.fpref||d.fpick||d.fdate||d.fgift||d.fwed||d.fhome||d.fedu||d.fkb||d.fkbs)return fmAct(d.fa,t);
+ if(t.id==='pEdit')return pSheet();
+ if(d.avi!=null){t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));return}
+ if(t.id==='pSave'){S.name=$('pName').value.trim().slice(0,18);const a=document.querySelector('.avs .on');if(a)S.avi=+a.dataset.avi;save();closeModal();return show('prof')}
+ if(t.id==='dBtn')return dSheet();
+ if(t.id==='dClaim')return dClaim();
+ if(t.id==='dOpen')return dSheet();
+ if(d.bz!=null){const i=+d.bz;if(unlocked(i))bzSheet(i);else toast(`${BIZ[i].n} עדיין נעול`);return}
+ if(t.id==='bzAct'&&openBz!=null){const i=openBz,c=nextCost(i);if(c&&pay(c)){S.spent[i]+=c;if(S.bo[i])inc('up');
+  if(S.bo[i]){S.bu[i]++;toast(S.bu[i]>=5?`${BIZ[i].n} ברמה המקסימלית!`:`שדרוג: ${UPN[S.bu[i]-1]}`)}else{S.bo[i]=1;toast(`ברכות! ${BIZ[i].n} שלך`)}
+  bzSheet(i)}return}
+ if(d.rp){return reSheet(d.rp)}
+ if(t.id==='reBuy'&&openRe){const r=RID[openRe];if(!S.rown[r.id]&&pay(rpx(r))){S.rown[r.id]=1;toast(`קנית ${r.n} ב${r.l}`);reSheet(r.id)}return upd()}
+ if(t.id==='reSell'&&openRe){const r=RID[openRe];if(S.rown[r.id]){S.cash+=rval(r)*.95;delete S.rown[r.id];delete S.rup[r.id];toast(`מכרת את ${r.n}`);closeModal();return show('re')}return}
+ if(d.ru!=null&&openRe){const r=RID[openRe],k=+d.ru;if(S.rown[r.id]&&!((S.rup[r.id]>>k)&1)&&pay(upCost(r,k))){S.rup[r.id]=(S.rup[r.id]|0)|(1<<k);inc('up');toast(`${REUP[k][0]} · השכירות עלתה`);reSheet(r.id)}return upd()}
+ if(d.so!=null)return stSheet(+d.so);
+ if(d.sb!=null){const i=+d.sb,q=S.qm||Math.floor(S.cash/S.sp[i]),c=q*S.sp[i];if(q&&pay(c)){S.sh[i]+=q;S.sc[i]+=c;inc('sb');toast(`קנית ${fn(q)} מניות ${ST[i].n}`)}return upd()}
+ if(d.ss!=null){const i=+d.ss,q=Math.min(S.sh[i],S.qm||S.sh[i]);if(q){if(S.sp[i]*S.sh[i]>=2*S.sc[i]&&S.sc[i]>0)S.x2=(S.x2|0)+1;S.sc[i]*=(S.sh[i]-q)/S.sh[i];S.sh[i]-=q;S.cash+=q*S.sp[i];toast(`מכרת ${fn(q)} מניות ${ST[i].n}`)}return upd()}
+ if(d.cat!=null){S.lcat=d.cat;return show('lux')}
+ if(d.lx){const x=LX.find(x=>x.id===d.lx);if(!x)return;const p=lprice(x);
+  if(S.lx[x.id]){delete S.lx[x.id];S.cash+=p*.95;toast(`מכרת את ${x.n}`);if(S.lview)return show('lux')}
+  else if(lopen(x)&&pay(p)){S.lx[x.id]=1;inc('lx');toast(`${x.n} שלך! +${x.s} יוקרה`)}return upd()}
+});
+
+/* ---------- family ---------- */
+const PTN={f:[['נועה','👩','יזמית','biz','העסקים מרוויחים 10% יותר'],['מאיה','👩‍🦰','עורכת דין','loan','ריבית ההלוואות בחצי'],['תמר','👱‍♀️','כלכלנית','div','דיבידנד גבוה ב־30%'],['שירה','👩‍🦱','אדריכלית','rent','שכירות גבוהה ב־10%'],['יעל','👩‍🎨','מעצבת','lux','מכפיל היוקרה חזק ב־15%'],['הדס','👩‍🍳','שפית','shift','משמרות משלמות 40% יותר'],['ליאת','👩‍⚕️','רופאה','happy','המשפחה תמיד מאושרת יותר']],
+ m:[['אורי','👨','יזם','biz','העסקים מרוויחים 10% יותר'],['עידו','🧔','עורך דין','loan','ריבית ההלוואות בחצי'],['יואב','👱‍♂️','כלכלן','div','דיבידנד גבוה ב־30%'],['אלון','👨‍🦱','אדריכל','rent','שכירות גבוהה ב־10%'],['גיא','👨‍🎨','מעצב','lux','מכפיל היוקרה חזק ב־15%'],['רועי','👨‍🍳','שף','shift','משמרות משלמות 40% יותר'],['עמית','👨‍⚕️','רופא','happy','המשפחה תמיד מאושרת יותר']]};
+const DATES=[['☕','קפה',5,200,.0005],['🍽️','מסעדה',12,2000,.003],['🎭','הופעה',20,1e4,.008],['✈️','סופ״ש בפריז',35,5e4,.02]];
+const WED=[['חתונה צנועה בגינה',.02,1e4,.03],['אולם אירועים',.06,5e4,.06],['אחוזה בטוסקנה',.15,3e5,.12]];
+const EDU=[['גן פרטי',3,5e3,.002],['בית ספר פרטי',6,5e4,.005],['אוניברסיטה',18,3e5,.01]];
+const KN={b:['דניאל','אריאל','יונתן','איתמר','נועם','אביב','אלה'],g:['אגם','מיקה','עלמה','הילה','ליה','רומי','שקד']};
+const KTR=['ראש עסקי','גאון כספים','חובב נדל״ן','כוכב חברתי'];
+const HOMES=['room','studio','rowhouse','apt3','garden','apt4','duplex','cottage','beach','penthouse','vineyard'];
+const FYR=8*6e4,FMIN=5e4;
+const fmFresh=()=>({st:0,pref:'f',p:null,love:0,dt:0,wed:0,home:'',kids:[],h:70,nk:0,vac:0,ann:0,tree:[],cand:null});
+const fmP=k=>S.fm.st===2&&S.fm.p&&S.fm.p.k===k;
+const fmOpen=()=>S.fm.st>0||netWorth()>=FMIN||(S.peak||0)>=FMIN;
+const fmCost=(b,p)=>Math.max(b,netWorth()*p);
+const fmK=i=>{const k=S.fm.kids.find(k=>k.b===i);return k?1.5+.25*k.edu:1};
+const fmMult=()=>S.fm.st===2?(1+WED[S.fm.wed-1][3])*(1+S.fm.h/1000):1;
+const kAge=k=>(Date.now()-k.born)/FYR;
+const kEmo=k=>{const a=kAge(k);return a<3?'👶':a<13?(k.g==='b'?'👦':'👧'):a<18?(k.g==='b'?'🧑':'👱‍♀️'):(k.g==='b'?'👨':'👩')};
+const kMax=()=>{const r=RID[S.fm.home];if(!r)return 0;return 1+(r.p>=1e6)+(r.p>=3e6)+(r.p>=1.4e7)};
+const ptn=()=>S.fm.p?PTN[S.fm.p.s][S.fm.p.i]:null;
+const myHomes=()=>HOMES.filter(id=>S.rown[id]);
+function fmCand(){const n=PTN[S.fm.pref].length,a=[...Array(n).keys()].sort(()=>Math.random()-.5).slice(0,3);S.fm.cand=a.map(i=>[S.fm.pref,i])}
+V.fam=()=>{const F=S.fm,nw=netWorth();
+ let h=`<div class="sec"><button class="back" data-tab="home">→ חזרה</button><h2>👨‍👩‍👧 משפחה</h2>`;
+ if(!fmOpen())return h+`<div class="card">${ic('user','#a2457c')}<h3>עוד מוקדם לאהבה</h3><div class="meta">כשההון הנקי שלך יגיע ל־${M(FMIN)} תתחיל לפגוש אנשים מעניינים</div><div class="bar"><i style="width:${Math.min(100,nw/FMIN*100)}%"></i></div></div></div>`;
+ if(F.st===0){if(!F.cand)fmCand();
+  h+=`<p class="sub">את מי תרצה להכיר? לכל אחד יתרון משלו, שמתחיל לעבוד אחרי החתונה.</p>
+  <div class="seg"><button data-fpref="f" class="${F.pref==='f'?'on':''}">להכיר אישה</button><button data-fpref="m" class="${F.pref==='m'?'on':''}">להכיר גבר</button></div>
+  <div class="fcand">${F.cand.map(([s,i],j)=>{const p=PTN[s][i];return `<div class="fc"><span class="fe">${p[1]}</span><b>${p[0]}</b><small>${p[2]}</small><span class="fperk">${p[4]}</span><button class="btn" data-fpick="${j}">לצאת לדייט</button></div>`}).join('')}</div>
+  <button class="btn s" data-fa="new" style="margin:10px auto 0;display:block">להכיר אנשים אחרים</button>`}
+ else{const p=ptn();
+  if(F.st===1)h+=`<div class="fcouple"><span class="fe">${AVIS[S.avi|0]}</span><span class="fh">❤️</span><span class="fe">${p[1]}</span></div>
+  <div class="card">${ic('user','#c0392b')}<h3>יוצאים עם ${p[0]}</h3><div class="meta">${p[2]} · אחרי החתונה: ${p[4]}</div><div class="bar fl2"><i id="fLove" style="width:${F.love}%"></i></div></div>
+  <p class="sub" id="fLv">אהבה ${Math.floor(F.love)}/100${F.love>=100?' · הזמן להציע נישואין! 💍':''}</p>
+  <h3 class="grp">לצאת לדייט</h3><div class="fdates">${DATES.map((d,k)=>`<button data-fdate="${k}"><span class="e">${d[0]}</span><b>${d[1]}</b><small>+${d[2]} אהבה</small><small class="n" id="fdc${k}"></small></button>`).join('')}</div>
+  <p class="sub" id="fdw"></p>
+  <div class="btns" style="margin-top:8px"><button class="btn s" data-fa="gift">🎁 לתת מתנה מהיוקרה</button>${F.love>=100?`<button class="btn" data-fa="prop">💍 להציע נישואין</button>`:''}</div>
+  <button class="lnk" data-fa="break">להיפרד</button>`;
+  else{const w=WED[F.wed-1],r=RID[F.home];
+   h+=`<div class="fcouple"><span class="fe">${AVIS[S.avi|0]}</span><span class="fh">💍</span><span class="fe">${p[1]}</span></div>
+   <div class="card">${ic('user','#c0392b')}<h3>נשוי/אה ל${p[0]}</h3><div class="meta">${p[2]} · ${p[4]}<br>${w[0]} · כל ההכנסות +${Math.round(w[3]*100)}% לתמיד</div></div>
+   <div class="card">${ic('star','#e67e22')}<h3>אושר המשפחה</h3><div class="meta" id="fHm"></div><div class="bar"><i id="fH"></i></div></div>
+   <div class="fdates">${DATES.map((d,k)=>`<button data-fdate="${k}"><span class="e">${d[0]}</span><b>${d[1]} זוגי</b><small>+${Math.round(d[2]/2)} אושר</small><small class="n" id="fdc${k}"></small></button>`).join('')}</div>
+   <p class="sub" id="fdw"></p>
+   <button class="btn" data-fa="vac" id="fVac" style="width:100%;margin-bottom:12px">🏝️ חופשה משפחתית<small class="n" id="fVc"></small></button>
+   <h3 class="grp">הבית</h3>
+   <div class="card">${ic('house','#3b7fb8')}<h3>${r?r.n+' · '+r.l:'אין לכם בית משותף'}</h3><div class="meta">${r?`גרים כאן · מקום ל־${kMax()} ילדים`:'צריך דירה או בית מהנדל״ן כדי לגור יחד ולהביא ילדים'}</div>
+    <div class="acts"><button class="btn s" data-fa="home">${r?'לעבור דירה':'לבחור בית'}</button></div></div>
+   <h3 class="grp">הילדים</h3>
+   ${F.kids.map((k,j)=>{const a=kAge(k),e=EDU[k.edu];return `<div class="card fkid">${`<div class="ic" style="background:#fde7c8;font-size:30px">${kEmo(k)}</div>`}<h3>${k.n}</h3><div class="meta"><span id="fka${j}"></span> · ${KTR[k.t]}${k.edu?` · ${EDU[k.edu-1][0]} ✓`:''}${k.b>=0&&S.bo[k.b]?`<br>מנהל/ת את ${BIZ[k.b].n} (×${fmK(k.b).toFixed(2)})`:''}</div>
+     <div class="acts">${e?`<button class="btn s" data-fedu="${j}" id="fe${j}">${e[0]}<small class="n">${M(fmCost(e[2],e[3]))}</small></button>`:''}${a>=18?`<button class="btn s" data-fkb="${j}">${k.b>=0?'עסק אחר':'לנהל עסק'}</button>`:''}</div></div>`}).join('')||'<p class="sub">עוד אין ילדים</p>'}
+   <p class="sub" id="fNk"></p>`}}
+ if(F.tree.length)h+=`<h3 class="grp">🌳 אילן היוחסין</h3><div class="ftree">${F.tree.map(t=>`<span>${t.e} <b>${esc(t.n)}</b>${t.p?` + ${t.p}`:''} <small>דור ${t.g}</small></span>`).join('')}</div>`;
+ return h+'</div>'};
+UPD.fam=()=>{const F=S.fm;if(!fmOpen())return;const now=Date.now(),cd=F.dt-now;
+ document.querySelectorAll('[data-fdate]').forEach(b=>{const d=DATES[+b.dataset.fdate],c=fmCost(d[3],d[4]);$('fdc'+b.dataset.fdate).textContent=M(c);b.disabled=cd>0||S.cash<c});
+ if($('fdw'))$('fdw').textContent=cd>0?`הדייט הבא בעוד ${Math.ceil(cd/1000)} שניות`:'';
+ if(F.st===2){$('fH').style.width=F.h+'%';$('fHm').textContent=`${Math.round(F.h)}% · כל ההכנסות +${(F.h/10).toFixed(1)}%`;
+  const vc=F.vac-now,c=fmCost(2e4,.02);$('fVc').textContent=vc>0?`עוד ${Math.ceil(vc/6e4)} דק׳`:M(c);$('fVac').disabled=vc>0||S.cash<c;
+  F.kids.forEach((k,j)=>{const a=$('fka'+j);if(a)a.textContent=`בן/בת ${Math.floor(kAge(k))}`;const e=EDU[k.edu],b=$('fe'+j);if(b&&e){b.disabled=kAge(k)<e[1]||S.cash<fmCost(e[2],e[3]);b.querySelector('small').textContent=kAge(k)<e[1]?`מגיל ${e[1]}`:M(fmCost(e[2],e[3]))}});
+  $('fNk').textContent=!F.home?'':F.kids.length>=kMax()?(F.kids.length<4?'בית גדול יותר = מקום לעוד ילדים':''):`👶 תינוק בדרך... עוד ${Math.max(1,Math.ceil((F.nk-now)/6e4))} דק׳`}};
+function fmAct(a,t){const F=S.fm,d=t.dataset;
+ if(d.fpref){F.pref=d.fpref;fmCand();return show('fam')}
+ if(d.fpick){const [s,i]=F.cand[+d.fpick],p=PTN[s][i];F.p={s,i,k:p[3]};F.st=1;F.love=10;F.cand=null;toast(`יצאת לדייט ראשון עם ${p[0]} ❤️`);inc('fdate');return show('fam')}
+ if(d.fdate){const k=+d.fdate,D=DATES[k],c=fmCost(D[3],D[4]);if(F.dt>Date.now()||!pay(c))return;F.dt=Date.now()+60000;inc('fdate');
+  if(F.st===1){F.love=Math.min(100,F.love+D[2]);toast(`${D[0]} ${D[1]} עם ${ptn()[0]} · +${D[2]} אהבה`)}else{F.h=Math.min(100,F.h+D[2]/2);toast(`${D[0]} ${D[1]} זוגי · המשפחה מאושרת יותר`)}return show('fam')}
+ const fa=d.fa;
+ if(fa==='new'){fmCand();return show('fam')}
+ if(fa==='break'){return modal(`<h2>להיפרד מ${ptn()[0]}?</h2><p>האהבה שצברתם תיעלם.</p><div class="btns"><button class="btn" data-fa="break2" style="background:var(--red)">להיפרד</button><button class="btn s" id="mclose">ביטול</button></div>`)}
+ if(fa==='break2'){F.st=0;F.p=null;F.love=0;F.cand=null;closeModal();return show('fam')}
+ if(fa==='gift'){const own=LX.filter(x=>S.lx[x.id]).sort((a,b)=>b.s-a.s).slice(0,12);
+  return modal(`<h2>🎁 מתנה ל${ptn()[0]}</h2><p>בחר פריט יוקרה שיש לך. הפריט עובר במתנה, ונקודות היוקרה שלו יורדות ממך.</p>${own.length?`<div class="fgift">${own.map(x=>`<button data-fgift="${x.id}"><b>${x.n}</b><small>+${Math.min(40,Math.round(8+Math.sqrt(x.s)*3))} אהבה</small></button>`).join('')}</div>`:'<p><b>אין לך עדיין פריטי יוקרה.</b> אפשר לקנות בלשונית יוקרה.</p>'}<button class="btn s" id="mclose" style="margin:12px auto 0">סגירה</button>`)}
+ if(d.fgift){const x=LX.find(y=>y.id===d.fgift);if(!x||!S.lx[x.id])return;delete S.lx[x.id];const v=Math.min(40,Math.round(8+Math.sqrt(x.s)*3));F.love=Math.min(100,F.love+v);closeModal();toast(`${ptn()[0]} התרגש/ה מה${x.n}! +${v} אהבה`);return show('fam')}
+ if(fa==='prop'){const r=fmCost(5000,.02);
+  return modal(`<h2>💍 הצעת נישואין</h2><p>טבעת: ${M(r)}. אחרי ה"כן" בוחרים חתונה — חתונה גדולה יותר נותנת בונוס קבוע גדול יותר.</p>
+  <div class="fwed">${WED.map((w,k)=>{const c=r+fmCost(w[2],w[1]);return `<button data-fwed="${k}" ${S.cash<c?'disabled':''}><b>${w[0]}</b><small>כל ההכנסות +${Math.round(w[3]*100)}% לתמיד</small><span class="n">${M(c)}</span></button>`}).join('')}</div><button class="btn s" id="mclose" style="margin:12px auto 0">עוד לא</button>`)}
+ if(d.fwed){const k=+d.fwed,c=fmCost(5000,.02)+fmCost(WED[k][2],WED[k][1]);if(!pay(c))return;F.st=2;F.wed=k+1;F.h=85;F.ann=Date.now();F.nk=Date.now()+5*6e4;
+  modal(`<h2>💒 מזל טוב!</h2><div class="fcouple"><span class="fe">${AVIS[S.avi|0]}</span><span class="fh">💍</span><span class="fe">${ptn()[1]}</span></div><p>התחתנת עם ${ptn()[0]} ב${WED[k][0]}!</p><div class="big n">+${Math.round(WED[k][3]*100)}%</div><p>לכל ההכנסות, לתמיד · ועכשיו: ${ptn()[4]}</p><p class="sub">${F.home?'':'בחרו בית משותף כדי להביא ילדים'}</p><button class="btn" id="mclose" style="margin:auto">🎉</button>`);achCheck();return show('fam')}
+ if(fa==='home'){const hs=myHomes();
+  return modal(`<h2>🏠 הבית שלכם</h2><p>בחרו נכס מגורים מהנדל״ן. בית גדול יותר = מקום לעוד ילדים.</p>${hs.length?`<div class="fgift">${hs.map(id=>{const r=RID[id];return `<button data-fhome="${id}" ${id===F.home?'disabled':''}><b>${r.n}</b><small>${r.l} · מקום ל־${1+(r.p>=1e6)+(r.p>=3e6)+(r.p>=1.4e7)} ילדים</small></button>`}).join('')}</div>`:'<p><b>אין לך נכס מגורים.</b> אפשר לקנות יחידת דיור, דירה או בית בלשונית נדל״ן.</p>'}<button class="btn s" id="mclose" style="margin:12px auto 0">סגירה</button>`)}
+ if(d.fhome){F.home=d.fhome;if(!F.nk||F.nk<Date.now())F.nk=Date.now()+5*6e4;F.h=Math.min(100,F.h+10);closeModal();toast(`עברתם ל${RID[F.home].n}!`);return show('fam')}
+ if(fa==='vac'){const c=fmCost(2e4,.02);if(F.vac>Date.now()||!pay(c))return;F.vac=Date.now()+30*6e4;F.h=100;S.boost=Math.max(S.boost,Date.now())+10*6e4;toast('🏝️ חופשה מושלמת! אושר 100% וכל ההכנסות פי 2 ל־10 דקות');return show('fam')}
+ if(d.fedu){const k=F.kids[+d.fedu],e=EDU[k.edu];if(!e||kAge(k)<e[1]||!pay(fmCost(e[2],e[3])))return;k.edu++;F.h=Math.min(100,F.h+10);toast(`${k.n} התחיל/ה ${e[0]} 🎓`);return show('fam')}
+ if(d.fkb){const j=+d.fkb,own=S.bo.map((o,i)=>o?i:-1).filter(i=>i>=0&&!F.kids.some((k,x)=>x!==j&&k.b===i));
+  return modal(`<h2>${F.kids[j].n} מנהל/ת עסק</h2><p>העסק שהילד/ה מנהל/ת מרוויח פי ${(1.5+.25*F.kids[j].edu).toFixed(2)} — יותר השכלה = יותר רווח.</p><div class="fgift">${own.map(i=>`<button data-fkbs="${j}:${i}"><b>${BIZ[i].n}</b><small>${M(bizInc(i)*pMult())}/שנ׳</small></button>`).join('')||'<p>אין עסקים פנויים</p>'}</div><button class="btn s" id="mclose" style="margin:12px auto 0">סגירה</button>`)}
+ if(d.fkbs){const [j,i]=d.fkbs.split(':').map(Number);F.kids[j].b=i;closeModal();toast(`${F.kids[j].n} מנהל/ת עכשיו את ${BIZ[i].n}`);return show('fam')}}
+function fmTick(){const F=S.fm,now=Date.now();if(F.st!==2)return;
+ const fl=fmP('happy')?50:20;if(F.h>fl)F.h=Math.max(fl,F.h-(fmP('happy')?.5:1)/36);
+ if(F.home&&!S.rown[F.home])F.home='';
+ const free=$('modal').style.display!=='grid';
+ if(free&&F.home&&F.kids.length<kMax()&&now>=F.nk){const g=Math.random()<.5?'b':'g',ns=KN[g].filter(n=>!F.kids.some(k=>k.n===n)),n=ns[Math.floor(Math.random()*ns.length)]||KN[g][0];
+  F.kids.push({n,g,born:now,edu:0,t:Math.floor(Math.random()*KTR.length),b:-1});F.nk=now+20*6e4;F.h=Math.min(100,F.h+15);
+  modal(`<h2>👶 מזל טוב!</h2><div class="big">${g==='b'?'💙':'💗'}</div><p>נולד/ה לכם ${g==='b'?'בן':'בת'}: <b>${n}</b></p><p class="sub">תכונה: ${KTR[F.kids.at(-1).t]} · בגיל 18 יוכל/תוכל לנהל עסק, ובירושה — לרשת את האימפריה</p><button class="btn" id="mclose" style="margin:auto">💕</button>`);achCheck();if(S.tab==='fam')show('fam');return}
+ if(free&&now-F.ann>2*3600e3){F.ann=now;const c=fmCost(5e3,.01);
+  modal(`<h2>💐 יום נישואין!</h2><p>היום יום הנישואין שלך ושל ${ptn()[0]}. לחגוג עם מתנה (${M(c)})?</p><div class="btns"><button class="btn" data-fa="annY">לחגוג</button><button class="btn s" data-fa="annN">שכחתי...</button></div>`)}}
+function fmAnn(y){const F=S.fm;closeModal();if(y&&pay(fmCost(5e3,.01))){F.h=Math.min(100,F.h+20);toast('💐 ערב מושלם · המשפחה מאושרת')}else{F.h=Math.max(20,F.h-15);toast('😬 אופס... האושר במשפחה ירד')}}
+/* ---------- backup ---------- */
+const bkCode=()=>'TYC1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+function instApp(){
+ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return toast('המשחק כבר מותקן כאפליקציה ✓');
+ if(window.__bip){const p=window.__bip;window.__bip=null;p.prompt();p.userChoice.then(c=>{if(c.outcome==='accepted')toast('הותקן! 👑')});return}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ modal(`<h2>📲 התקנה כאפליקציה</h2>${ios?`<p>בספארי: לחץ על כפתור השיתוף <b>⬆️</b> למטה, ואז על <b>״הוסף למסך הבית״</b>.</p>`:`<p>בכרום: פתח את התפריט <b>⋮</b> ולחץ <b>״התקנת אפליקציה״</b> או <b>״הוספה למסך הבית״</b>.</p>`}<p>המשחק ייפתח במסך מלא, עם אייקון משלו, ויעבוד גם בלי אינטרנט.</p><div class="btns"><button class="btn" id="mclose">הבנתי</button></div>`)}
+function bkSheet(){save();modal(`<h2>💾 גיבוי ושחזור</h2><p>המשחק נשמר רק בדפדפן הזה. העתק את קוד הגיבוי ושמור אותו (בפתקים או במייל לעצמך).</p>
+ <textarea class="bk" id="bkOut" readonly>${bkCode()}</textarea><button class="btn" id="bkCopy" style="margin:8px auto 16px">📋 להעתיק את הקוד</button>
+ <p style="margin-bottom:6px"><b>שחזור:</b> הדבק כאן קוד גיבוי</p><textarea class="bk" id="bkIn" placeholder="TYC1:..."></textarea>
+ <div class="btns" style="margin-top:8px"><button class="btn" id="bkLoad" style="background:#3b2a6b">לשחזר</button><button class="btn s" id="mclose">סגירה</button></div>`)}
+function bkCopy(){const t=$('bkOut');t.select();const ok=()=>toast('הקוד הועתק ✓');try{navigator.clipboard.writeText(t.value).then(ok,()=>{document.execCommand('copy');ok()})}catch(e){document.execCommand('copy');ok()}}
+function bkLoad(){const v=($('bkIn').value||'').trim();let d=null;try{d=JSON.parse(decodeURIComponent(escape(atob(v.replace(/^TYC1:/,'')))))}catch(e){}
+ if(!d||typeof d!=='object'||!isFinite(d.cash)||!Array.isArray(d.bo))return toast('הקוד לא תקין');
+ load(d);save();closeModal();show('home');toast('המשחק שוחזר ✓')}
+/* ---------- IPO ---------- */
+const compVal=()=>S.spent.reduce((a,b)=>a+b,0);
+const IPON=8,IPOV=1e7;
+const ipoOk=()=>!S.ipo&&S.bo.filter(x=>x).length>=IPON&&compVal()>=IPOV;
+const ipoTk=()=>{const n=(S.name||'').replace(/[^א-תA-Za-z]/g,'');return n?n.slice(0,3):'אני'};
+const ipoStake=()=>S.ipo?S.ipo.sh*S.ipo.p:0;
+function ipoTick(){const I=S.ipo;if(!I)return;const tg=compVal()/1e6;I.p=Math.max(.01,I.p*Math.exp(.0003+.012*rnd()));I.p+=(tg-I.p)*.01;I.h.push(I.p);if(I.h.length>60)I.h.shift()}
+function ipoCard(){const I=S.ipo;
+ if(!I){const n=S.bo.filter(x=>x).length,cv=compVal();
+  return `<div class="card ipo">${ic('chart','#13985f')}<h3>🔔 להנפיק את החברה שלך</h3><div class="meta">מוכרים 25% מהאימפריה למשקיעים ומקבלים כסף גדול עכשיו. 75% נשארים שלך — כמניה בבורסה.<br>
+   <span class="${n>=IPON?'ok':''}">${n>=IPON?'✓':'✗'} ${n}/${IPON} עסקים</span> · <span class="${cv>=IPOV?'ok':''}">${cv>=IPOV?'✓':'✗'} השקעה בעסקים ${M(cv)}/${M(IPOV)}</span></div>
+   <div class="acts"><button class="btn" data-ipo="go" ${ipoOk()?'':'disabled'}>להנפיק</button></div></div>`}
+ return `<div class="card ipo">${ic('chart','#13985f')}<h3>🏛️ ${esc(ipoTk())} · החברה שלך</h3><div class="meta">מחיר מניה <b class="n" id="ipP"></b> <span id="ipC"></span><br>בידיך ${(I.sh/I.tot*100).toFixed(0)}% · שווי <b class="n" id="ipV"></b></div>
+  <div class="btns" style="grid-column:1/4;margin-top:6px"><button class="btn s" data-ipo="s" id="ipS">למכור 5%<small class="n" id="ipSv"></small></button><button class="btn s" data-ipo="b" id="ipB">לקנות 5%<small class="n" id="ipBv"></small></button></div></div>`}
+function ipoUpd(){const I=S.ipo;if(!I||!$('ipP'))return;$('ipP').textContent=M(I.p);const c=I.p/I.h[0]-1;$('ipC').textContent=pct(c);$('ipC').className=c>=0?'up':'dn';$('ipV').textContent=M(ipoStake());
+ const q=I.tot*.05;$('ipSv').textContent=M(q*I.p);$('ipBv').textContent=M(q*I.p);$('ipS').disabled=I.sh<q;$('ipB').disabled=I.sh+q>I.tot||S.cash<q*I.p}
+function ipoAct(a){const I=S.ipo;
+ if(a==='go'){if(!ipoOk())return;const v=compVal()*.25;
+  return modal(`<h2>🔔 הנפקה בבורסה</h2><p>החברה תיסחר בשם <b>${esc(ipoTk())}</b>. אתה מוכר 25% מהמניות ומקבל:</p><div class="big n">+${M(v)}</div><p class="sub">75% נשארים שלך. המחיר יעלה כשתשקיע עוד בעסקים — ויקפוץ ויירד כמו כל מניה.</p>
+   <div class="btns"><button class="btn" data-ipo="go2">🔔 לצלצל בפעמון</button><button class="btn s" id="mclose">עוד לא</button></div>`)}
+ if(a==='go2'){if(!ipoOk())return;const v=compVal()*.25,p=compVal()/1e6;S.cash+=v;S.earned+=v;S.ipo={p,sh:75e4,tot:1e6,h:[p],t:Date.now()};
+  modal(`<h2>🎉 הונפקת!</h2><p>${esc(ipoTk())} נסחרת בבורסה</p><div class="big n">+${M(v)}</div><button class="btn" id="mclose" style="margin:auto">🔔</button>`);achCheck();return S.tab==='st'&&show('st')}
+ if(!I)return;const q=I.tot*.05;
+ if(a==='s'&&I.sh>=q){I.sh-=q;S.cash+=q*I.p;toast(`מכרת 5% מהחברה ב־${M(q*I.p)}`)}
+ if(a==='b'&&I.sh+q<=I.tot&&pay(q*I.p)){I.sh+=q;toast('קנית בחזרה 5% מהחברה')}
+ upd()}
+/* ---------- rivals ---------- */
+const RIV=(()=>{let a=20261219;const r=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const FN=['אלכסנדר','מרקוס','סופיה','ליאם','אמה','לוקאס','איזבלה','נואה','אוליביה','מתאו','קלואה','חוויאר','יוקי','הירו','מאי','ראג׳','פריה','ארג׳ון','לין','וויי','אנה','אוסקר','אלזה','פייר','קמיל','לוקה','ג׳וליה','דייגו','קרלוס','פטרה','ניקו','אמיר','לילה','עומר','דנה','יונתן','מאיה','אריק','איבון','הנס','אינגריד','פאולו','נדיה','סרגיי','טארו','מינג','קנג׳י','אלנה','רפאל','זארה'];
+ const LN='אבגדהוזחטיכלמנסעפצקרשת';const FL=['🇺🇸','🇬🇧','🇫🇷','🇩🇪','🇮🇹','🇪🇸','🇯🇵','🇨🇳','🇮🇳','🇧🇷','🇨🇦','🇦🇺','🇮🇱','🇰🇷','🇲🇽','🇸🇪','🇨🇭','🇦🇪','🇸🇬','🇳🇱'];
+ const IN=['💻','🛢️','🏦','🏗️','🚢','💊','👗','🍔','🎮','✈️','🚗','🏨','📱','⚡','💎','🛒','🎬','🏭'];
+ const SP={0:['🛰️','הטייקון מהחלל'],2:['🏰','משפחת אבני־חן'],5:['💻','קרן "אופק"'],12:['🚢','איל הספנות'],30:['👜','גברת פלטינום'],70:['🎩','הברון מהשרון']};
+ const used=new Set(),L=[];for(let k=0;k<199;k++){let n;do{n=FN[Math.floor(r()*FN.length)]+' '+LN[Math.floor(r()*LN.length)]+'.'}while(used.has(n));used.add(n);
+  const v=2e13*Math.pow(300/2e13,k/198)*(.88+.24*r()),f=FL[Math.floor(r()*FL.length)],e=IN[Math.floor(r()*IN.length)];L.push(SP[k]?[SP[k][0],SP[k][1],v,f]:[e,n,v,f])}
+ return L})();
+const RN=RIV.length+1;
+const rivNw=i=>RIV[i][2]*(1+.04*Math.max(0,(Date.now()-(S.gs||Date.now()))/36e5))*(1+.5*((S.gen|1)-1));
+const richPos=()=>{const nw=netWorth();let c=1;for(let i=0;i<RIV.length;i++)if(rivNw(i)>nw)c++;return c};
+const RMS=[150,100,50,20,10,3,1];
+function rivTick(){const nw=netWorth();
+ if(!S.rwi){S.rwi=1;RIV.forEach((_,i)=>{if(nw>rivNw(i))S.rw[i]=1});return}
+ let n=0,last=-1;const p0=200-Object.keys(S.rw).length;
+ for(let i=0;i<RIV.length;i++)if(!S.rw[i]&&nw>rivNw(i)){S.rw[i]=1;n++;last=i;inc('riv')}
+ if(!n)return;const v=minInc(2*n,300*n);S.cash+=v;S.earned+=v;
+ const pos=richPos(),ms=RMS.find(m=>pos<=m&&p0>m);
+ if(ms&&$('modal').style.display!=='grid'){const b=minInc(30,5000);S.cash+=b;S.earned+=b;
+  modal(`<h2>🌍 ${pos===1?'האדם העשיר בעולם!':`טופ ${ms} בעולם!`}</h2><div class="big">${pos===1?'👑':'🏆'}</div><p>אתה במקום <b>${pos}</b> מתוך ${RN} בדירוג עשירי העולם</p><div class="big n">+${M(b+v)}</div><p class="sub">בונוס על הקפיצה בדירוג</p><button class="btn" id="mclose" style="margin:auto">יש!</button>`)}
+ else toast(`🌍 עקפת את ${RIV[last][1]} ${RIV[last][3]||''}${n>1?` ועוד ${n-1}`:''} · מקום ${pos} · +${M(v)}`)}
+V.rich=()=>`<div class="sec"><button class="back" data-tab="home">→ חזרה</button><h2>🌍 עשירי העולם</h2><p class="sub">${RN} האנשים העשירים בעולם. כולם מתעשרים עם הזמן — על כל מי שתעקוף תקבל בונוס, ובקפיצות גדולות בדירוג בונוס מיוחד.</p>
+ <div class="hero rhero"><span>המקום שלך</span><b class="big n" id="rcP"></b><span id="rcN"></span></div><div class="rich" id="rcL"></div></div>`;
+UPD.rich=()=>{const nw=netWorth(),L=RIV.map((r,i)=>({e:r[0],n:r[1],f:r[3]||'',v:rivNw(i)})).concat([{e:AVIS[S.avi|0],n:S.name?S.name+' (אתה)':'אתה',f:'',v:nw,me:1}]).sort((a,b)=>b.v-a.v);
+ const me=L.findIndex(x=>x.me),show=new Set();for(let k=0;k<5;k++)show.add(k);for(let k=me-4;k<=me+3;k++)if(k>=0&&k<L.length)show.add(k);show.add(L.length-1);
+ $('rcP').textContent=`#${me+1} / ${RN}`;$('rcN').textContent=me>0?`הבא לעקיפה: ${L[me-1].n} ${L[me-1].f} · עוד ${M(L[me-1].v-nw)}`:'👑 אתה האדם העשיר בעולם';
+ let h='',prev=-1;[...show].sort((a,b)=>a-b).forEach(k=>{if(k-prev>1)h+='<p class="rgap">• • •</p>';prev=k;const x=L[k];h+=`<div class="${x.me?'me':''} ${k<3?'t'+k:''}"><b class="rk">${k+1}</b><span class="e">${x.e}</span><span class="rn">${esc(x.n)} ${x.f}</span><b class="n">${M(x.v)}</b></div>`});
+ $('rcL').innerHTML=h};
+/* ---------- charity ---------- */
+const CAUSES=[['🍞','בנק מזון'],['🏥','בית חולים לילדים'],['🌳','קרן ייעור'],['🎓','מלגות לסטודנטים']];
+const REPL=[[0,'אלמוני'],[10,'תורם'],[30,'נדיב'],[70,'פילנתרופ'],[150,'נדבן ידוע'],[300,'אגדה']];
+const repLvl=()=>{let l=0;while(REPL[l+1]&&(S.rep||0)>=REPL[l+1][0])l++;return l};
+const repMult=()=>1+.03*repLvl();
+V.char=()=>{const l=repLvl(),nx=REPL[l+1];return `<div class="sec"><button class="back" data-tab="home">→ חזרה</button><h2>💝 צדקה ומוניטין</h2>
+ <div class="hero"><span>המוניטין שלך</span><b class="big">${REPL[l][1]}</b><span>${Math.floor(S.rep||0)} נקודות · כל ההכנסות +${l*3}%</span>${nx?`<div class="pbar"><i style="width:${Math.min(100,((S.rep||0)-REPL[l][0])/(nx[0]-REPL[l][0])*100)}%"></i></div><span>הבא: ${nx[1]} ב־${nx[0]} נקודות</span>`:''}</div>
+ <p class="sub">תרומה גדולה ביחס להון שלך מביאה יותר מוניטין. המוניטין נשאר במשפחה גם בירושה, ומדרגה "נדיב" מגיעות הזמנות מיוחדות.</p>
+ ${seg('dpct',[[1,'1%'],[5,'5%'],[10,'10%'],[25,'25%']],S.dpct||5)}
+ <div class="hub">${CAUSES.map((c,k)=>`<button data-don="${k}"><span class="e">${c[0]}</span><b>${c[1]}</b><span class="n" id="dn${k}"></span></button>`).join('')}</div>
+ <p class="sub">סך הכול תרמת: <b class="n" id="dTot"></b></p></div>`};
+const donAmt=()=>S.cash*(S.dpct||5)/100;
+UPD.char=()=>{const v=donAmt();CAUSES.forEach((_,k)=>{$('dn'+k).textContent=`לתרום ${M(v)}`;document.querySelector(`[data-don="${k}"]`).disabled=v<10});$('dTot').textContent=M(S.don||0)};
+function donate(k){const v=donAmt();if(v<10||!pay(v))return;const l0=repLvl(),g=100*v/Math.max(1e4,netWorth()+v);S.rep=(S.rep||0)+g;S.don=(S.don||0)+v;inc('don');
+ toast(`${CAUSES[k][0]} תודה! תרמת ${M(v)} ל${CAUSES[k][1]} · +${g.toFixed(1)} מוניטין`);if(repLvl()>l0)modal(`<h2>💝 ${REPL[repLvl()][1]}</h2><p>המוניטין שלך עלה מדרגה</p><div class="big n">+${repLvl()*3}%</div><p>לכל ההכנסות</p><button class="btn" id="mclose" style="margin:auto">תודה</button>`);show('char')}
+/* ---------- holidays ---------- */
+const HOL=[['ראש השנה','🍎','Tishri',1,10,'שנה טובה ומתוקה!'],['סוכות','🌿','Tishri',15,22,'חג סוכות שמח!'],['חנוכה','🕎','Kislev',25,30,'חנוכה שמח!'],['חנוכה','🕎','Tevet',1,3,'חנוכה שמח!'],
+ ['ט״ו בשבט','🌳','Shevat',13,16,'חג האילנות שמח!'],['פורים','🎭','Adar',12,16,'פורים שמח!'],['פורים','🎭','Adar II',12,16,'פורים שמח!'],['פסח','🍷','Nisan',14,22,'חג פסח שמח!'],
+ ['יום העצמאות','🇮🇱','Iyar',3,6,'חג עצמאות שמח!'],['שבועות','🧀','Sivan',5,8,'חג שבועות שמח!']];
+const holFmt=(()=>{try{return new Intl.DateTimeFormat('en-u-ca-hebrew',{month:'long',day:'numeric'})}catch(e){return null}})();
+function holNow(t=new Date()){if(!holFmt)return null;try{const ps=holFmt.formatToParts(t),m=ps.find(x=>x.type==='month').value,d=+ps.find(x=>x.type==='day').value;return HOL.find(h=>h[2]===m&&d>=h[3]&&d<=h[4])||null}catch(e){return null}}
+function holClaim(){const h=holNow();if(!h||S.hday===dkey())return;S.hday=dkey();inc('hol');const v=minInc(20,2000);S.cash+=v;S.earned+=v;S.boost=Math.max(S.boost,Date.now())+15*6e4;
+ modal(`<h2>${h[1]} ${h[0]}</h2><p>${h[5]} הנה מתנת חג:</p><div class="big n">+${M(v)}</div><p>וגם: כל ההכנסות פי 2 ל־15 דקות</p><button class="btn" id="mclose" style="margin:auto">${h[1]} תודה!</button>`);achCheck();upd()}
+/* ---------- business events ---------- */
+const bxM=i=>{const x=S.bx[i];return x&&x[1]>Date.now()?x[0]:1};
+const bxSet=(i,m,min)=>{S.bx[i]=[m,Date.now()+min*6e4]};
+const evC=(m,lo)=>Math.max(lo,Math.min(minInc(m,lo),S.cash*.2));
+const ownRand=()=>{const o=S.bo.map((x,i)=>x?i:-1).filter(i=>i>=0);return o[Math.floor(Math.random()*o.length)]};
+DEC.push(
+ {ok:()=>S.bo.some(x=>x),go(){const i=ownRand(),n=BIZ[i].n,c=evC(5,800);
+  return [`🔥 ${n} הפך לוויראלי ברשתות! תור ארוך של לקוחות בחוץ.`,[`להשקיע בשיווק (${M(c)})`,()=>{if(!pay(c))return 'לא היה מספיק מזומן';bxSet(i,3,15);return `${n} מרוויח פי 3 ל־15 דקות!`}],['ליהנות מהגל',()=>{bxSet(i,2,5);return `${n} מרוויח פי 2 ל־5 דקות`}]]}},
+ {ok:()=>S.bo.some(x=>x),go(){const i=ownRand(),n=BIZ[i].n,c=evC(4,600);
+  return [`✊ העובדים ב${n} שובתים ודורשים העלאה.`,[`להעלות שכר (${M(c)})`,()=>{if(!pay(c))return 'לא היה מספיק מזומן — השביתה נמשכת';bxSet(i,1.5,10);return `העובדים מרוצים: ${n} מרוויח פי 1.5 ל־10 דקות`}],['לחכות שיעבור',()=>{bxSet(i,0,3);return `${n} סגור ל־3 דקות בגלל השביתה`}]]}},
+ {ok:()=>S.bo.some(x=>x),go(){const i=ownRand(),n=BIZ[i].n,c=evC(3,500);
+  return [`📋 פקח הגיע לביקורת פתע ב${n}.`,[`לשפץ ולשדרג (${M(c)})`,()=>{if(!pay(c))return 'לא היה מספיק מזומן';bxSet(i,1.5,20);return `הביקורת עברה בהצטיינות! ${n} פי 1.5 ל־20 דקות`}],['לקוות לטוב',()=>{if(Math.random()<.5)return 'הפקח לא מצא כלום. מזל!';const f=evC(6,800);S.cash=Math.max(0,S.cash-f);return `קיבלת קנס של ${M(f)}`}]]}},
+ {ok:()=>S.bo.some(x=>x),go(){const i=ownRand(),n=BIZ[i].n;
+  return [`⭐ סלבית מפורסמת ביקרה ב${n}!`,['להעלות תמונה משותפת',()=>{bxSet(i,2.5,10);return `התמונה התפוצצה: ${n} פי 2.5 ל־10 דקות`}],['לשמור על הפרטיות שלה',()=>{S.rep=(S.rep||0)+3;return 'היא העריכה את זה · +3 מוניטין'}]]}},
+ {ok:()=>repLvl()>=2,go(){return [`🎤 בזכות המוניטין שלך הוזמנת לנאום בכנס כלכלי גדול.`,['לנאום',()=>{S.boost=Math.max(S.boost,Date.now())+15*6e4;S.rep=(S.rep||0)+2;return 'הנאום הצליח! כל ההכנסות פי 2 ל־15 דקות'}],['לוותר',()=>'אולי בשנה הבאה']]}});
+/* ---------- tutorial ---------- */
+const TUT=[['ברוך הבא ל״הטייקון״! 👋 בוא נתחיל: לחץ על "למשמרת!" ושרת לקוחות כדי להרוויח את הכסף הראשון.','#shBtn',()=>(S.cnt.sh|0)>=1],
+ ['יופי! 💰 עכשיו עבור ללשונית "עסקים" למטה.','#nav [data-tab=biz]',()=>S.tab==='biz'||S.bo[0]],
+ ['לחץ על עגלת המיצים וקנה אותה. עסק מרוויח כסף לבד — גם כשאתה לא משחק.','#bz0',()=>S.bo[0]],
+ ['מעולה! 🎉 העסק כבר מרוויח לשנייה. שדרג אותו, קנה עוד עסקים, ואחר כך נדל״ן ומניות.',null,null],
+ ['בדף הבית מחכות לך מתנה יומית, משימות, משפחה ועוד. בהצלחה בדרך למיליארד! 🚀',null,null]];
+let tutK='';
+function tutUpd(){const k=S.tut|0,el=$('tut');document.querySelectorAll('.tuton').forEach(e=>e.classList.remove('tuton'));
+ if(k>=TUT.length){if(el.style.display!=='none')el.style.display='none';return}
+ const t=TUT[k];if(t[2]&&t[2]()){S.tut=k+1;return tutUpd()}
+ const key=k+'';if(tutK!==key){tutK=key;el.innerHTML=`<p>${t[0]}</p><div><button id="tutSkip">דלג על ההדרכה</button>${t[2]?'':`<button id="tutNext" class="btn">${k===TUT.length-1?'סיום':'הבנתי'}</button>`}</div><small>${k+1}/${TUT.length}</small>`;el.style.display='block'}
+ if(t[1]&&$('modal').style.display!=='grid'){const e=document.querySelector(t[1]);if(e)e.classList.add('tuton')}}
+/* ---------- football club ---------- */
+const LG=[['ליגה ג׳',46,2e3],['ליגה ב׳',54,1e4],['הליגה הלאומית',62,5e4],['ליגת העל',71,2.5e5],['ליגת האלופות העולמית',82,1.25e6]];
+const FCPRICE=3e6,FCOPEN=1e6,FCRT=60e3,FCMAX=24;
+const FTN=['כוכבי הגליל','נמרי הדרום','אדומי הכרמל','ברקי השרון','כחולי החוף','ענקי העמק','סערת הנגב','נשרי ההר','גלי הים','להבות המרכז','זאבי הצפון','דולפיני המפרץ','צבאי הגלבוע','שועלי השפלה','רעם הבקעה','ברזל העיר','יהלומי הנמל','אבירי הגבעה','פנתרים שחורים','סוסי הערבה','עיט הזהב','מלכי המזרח','טיטאני הצפון','אלופי הים התיכון','סופת האוקיינוס','דרקוני ההרים','כתרים כחולים','חומת האבן','שחפי החוף','אריות השקיעה','להב הכסף','כוכב הבוקר'];
+const PFN=['דניאל','עומר','יוסי','איתי','נועם','אורי','רון','אלון','מתן','גיא','תומר','עידן','שחר','בן','אביב','ליאור','אדם','אריאל','מאור','רז','חוסה','לוקה','מרקו','אנדרה','קאי','מתאו','ניקו','סמי','טיאגו','יאן'];
+const PLN=['כהן','לוי','מזרחי','פרץ','ביטון','אזולאי','דהן','אברהם','פרידמן','שלום','סילבה','רוסי','מולר','דיאס','קוסטה','נובאק','ברגר','אלמידה','פרנקו','לורנצו'];
+const POS=['שוער','בלם','קשר','חלוץ'],POSE=['🧤','🛡️','⚙️','🎯'],XI=[1,4,3,3];
+const pPrice=r=>Math.round(1e4*Math.pow(1.13,r-40)/100)*100;
+const rr=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+let pid=Date.now()%1e6;
+const mkP=(p,r)=>({id:++pid,n:PFN[rr(0,PFN.length-1)]+' '+PLN[rr(0,PLN.length-1)],p,r:Math.max(30,Math.min(99,r)),a:rr(18,33)});
+const fcXI=()=>{const F=S.fc,x=[];XI.forEach((k,p)=>F.sq.filter(q=>q.p===p).sort((a,b)=>b.r-a.r).slice(0,k).forEach(q=>x.push(q.id)));return x};
+const fcStr=()=>{const F=S.fc;if(!F)return 0;const ids=fcXI(),ps=F.sq.filter(q=>ids.includes(q.id));const miss=11-ps.length;return (ps.reduce((a,q)=>a+q.r,0)+miss*25)/11};
+const fcInc=()=>S.fc?S.fc.fans*(.05+.1*S.fc.t):0;
+const fcVal=()=>S.fc?FCPRICE*(1+S.fc.t)+S.fc.sq.reduce((a,q)=>a+pPrice(q.r),0)*.7:0;
+function fcMarket(){const m=LG[S.fc.t][1];S.fc.mk=[0,1,1,2,2,3,3,rr(0,3)].map(p=>mkP(p,m+rr(-4,12)))}
+function fcSeason(){const F=S.fc,m=LG[F.t][1],nm=FTN.slice().sort(()=>Math.random()-.5).slice(0,9);
+ F.tb=[{n:F.n,me:1}].concat(nm.map(n=>({n,s:m+rr(-5,5)}))).map(t=>Object.assign(t,{P:0,W:0,D:0,L:0,GF:0,GA:0,pts:0}));
+ F.ord=F.tb.map((_,i)=>i).sort(()=>Math.random()-.5);F.r=0;F.last=[];F.nt=Date.now()+FCRT;fcMarket()}
+function fcPair(r){const o=S.fc.ord,n=o.length,rd=r%(n-1),rot=[o[0]].concat(o.slice(1).slice(rd).concat(o.slice(1).slice(0,rd))),out=[];
+ for(let k=0;k<n/2;k++){let h=rot[k],a=rot[n-1-k];if((r>=n-1)!==(k%2===1))[h,a]=[a,h];out.push([h,a])}return out}
+const tStr=i=>S.fc.tb[i].me?fcStr():S.fc.tb[i].s;
+const pois=l=>{let L=Math.exp(-l),k=0,p=1;do{k++;p*=Math.random()}while(p>L);return k-1};
+function fcSim(h,a){const sh=tStr(h)*(1+(Math.random()-.5)*.08),sa=tStr(a)*(1+(Math.random()-.5)*.08);return [pois(1.35*Math.pow(sh/sa,3.2)*1.12),pois(1.35*Math.pow(sa/sh,3.2))]}
+function fcApply(h,a,g){const T=S.fc.tb,H=T[h],A=T[a];H.P++;A.P++;H.GF+=g[0];H.GA+=g[1];A.GF+=g[1];A.GA+=g[0];
+ if(g[0]>g[1]){H.W++;A.L++;H.pts+=3}else if(g[0]<g[1]){A.W++;H.L++;A.pts+=3}else{H.D++;A.D++;H.pts++;A.pts++}}
+const fcSorted=()=>S.fc.tb.map((t,i)=>Object.assign({i},t)).sort((a,b)=>b.pts-a.pts||(b.GF-b.GA)-(a.GF-a.GA)||b.GF-a.GF);
+const fcMyMatch=()=>{const F=S.fc;if(F.r>=18)return null;const me=F.tb.findIndex(t=>t.me);return fcPair(F.r).find(m=>m.includes(me))};
+function fcRound(myG){const F=S.fc,me=F.tb.findIndex(t=>t.me),res=[];let mine=null;
+ fcPair(F.r).forEach(([h,a])=>{const g=(myG&&(h===me||a===me))?myG:fcSim(h,a);fcApply(h,a,g);res.push([h,a,g]);if(h===me||a===me)mine=[h,a,g]});
+ F.last=res;F.r++;F.nt=Date.now()+FCRT;
+ const [h,a,g]=mine,my=h===me?g[0]:g[1],op=h===me?g[1]:g[0],opp=F.tb[h===me?a:h].n,w=my>op?1:my<op?-1:0,pr=LG[F.t][2];
+ if(w>0){S.cash+=pr;S.earned+=pr;inc('fcw')}else if(!w){S.cash+=pr/3;S.earned+=pr/3}
+ F.fans=Math.max(500,F.fans+(w>0?200*(F.t+1):w?-60:40*(F.t+1)));
+ fcMarket();
+ const msg=`⚽ ${w>0?'ניצחון':w?'הפסד':'תיקו'} ${my}–${op} נגד ${opp}${w>=0?` · +${M(w>0?pr:pr/3)}`:''}`;
+ if(F.r>=18)fcEnd();return msg}
+function fcEnd(){const F=S.fc,L=fcSorted(),pos=L.findIndex(t=>t.me)+1,t0=F.t,pr=LG[t0][2];let txt='',b=0;
+ if(pos===1){b=pr*15;F.tr[t0]=(F.tr[t0]|0)+1;txt=`🏆 אלופים! זכיתם ב${LG[t0][0]}!`}
+ if(pos<=2&&t0<LG.length-1){F.t++;b+=pr*5;txt+=(txt?' ':'')+`⬆️ עולים ל${LG[F.t][0]}!`}
+ else if(pos>=9&&t0>0){F.t--;txt=`⬇️ ירדתם ל${LG[F.t][0]}...`}
+ if(!txt)txt=`סיימתם במקום ${pos} מתוך 10`;
+ S.cash+=b;S.earned+=b;F.hist.unshift({s:F.sea,t:t0,p:pos});F.hist=F.hist.slice(0,12);F.sea++;fcSeason();
+ F.endMsg=[txt,b,pos];achCheck()}
+function fcBuy(){if(S.fc||netWorth()<FCOPEN||!pay(FCPRICE))return;const sq=[];[[0,2],[1,6],[2,6],[3,4]].forEach(([p,k])=>{for(let i=0;i<k;i++)sq.push(mkP(p,rr(38,50)))});
+ S.fc={n:'אריות '+(S.name||'העיר'),e:'🦁',t:0,sea:1,sq,fans:1000,tr:{},hist:[],view:0};fcSeason();inc('fcb');achCheck();
+ modal(`<h2>⚽ קנית קבוצת כדורגל!</h2><div class="big">🏟️</div><p>איך תקרא הקבוצה?</p><input class="nm" id="fcName" maxlength="20" value="${esc(S.fc.n)}"><div class="crests">${FCE.map(e=>`<button data-fce="${e}" class="${e===S.fc.e?'on':''}">${e}</button>`).join('')}</div><button class="btn" id="fcNameOk" style="margin:12px auto 0">יאללה לליגה!</button>`);}
+const FCE=['🦁','🦅','🐺','🐯','🦈','🐉','⚡','🔥','👑','⭐'];
+let fcLive=null;
+function fcPlay(){const F=S.fc;if(!F||fcLive||F.r>=18)return;const m=fcMyMatch(),me=F.tb.findIndex(t=>t.me),[h,a]=m,g=fcSim(h,a);
+ const ev=[];for(let k=0;k<g[0];k++)ev.push([rr(1,90),0]);for(let k=0;k<g[1];k++)ev.push([rr(1,90),1]);ev.sort((x,y)=>x[0]-y[0]);
+ const H=F.tb[h],A=F.tb[a];fcLive={h,a,g,ev,min:0,sc:[0,0]};
+ modal(`<div class="live"><p class="lv1">${LG[F.t][0]} · מחזור ${F.r+1}</p><div class="lsc"><div><span class="e">${H.me?F.e:'⚽'}</span><b>${esc(H.n)}</b><small>כוח ${tStr(h).toFixed(1)}</small></div><div class="ls"><b class="n" id="lvS">0 – 0</b><span id="lvM">0'</span></div><div><span class="e">${A.me?F.e:'⚽'}</span><b>${esc(A.n)}</b><small>כוח ${tStr(a).toFixed(1)}</small></div></div>
+  <div class="lbar"><i id="lvB"></i></div><div class="lev" id="lvE"></div><button class="btn" id="mclose" style="margin:12px auto 0;display:none">סיום</button></div>`,'wide');
+ const iv=setInterval(()=>{const L=fcLive;if(!L||!$('lvM')){clearInterval(iv);if(L){fcLive=null;const msg=fcRound(L.g);toast(msg)}return}
+  L.min++;$('lvM').textContent=L.min+"'";$('lvB').style.width=(L.min/90*100)+'%';
+  L.ev.filter(e=>e[0]===L.min).forEach(e=>{L.sc[e[1]]++;const t=e[1]?A:H,mine=!!t.me,sc=mine?F.sq[rr(0,F.sq.length-1)].n:'';
+   $('lvE').insertAdjacentHTML('afterbegin',`<p class="${mine?'my':''}">${e[0]}' ⚽ גול ל${esc(t.n)}${mine?` · ${esc(sc)}`:''}</p>`);$('lvS').textContent=`${L.sc[1]} – ${L.sc[0]}`;$('lvS').classList.remove('gl');void $('lvS').offsetWidth;$('lvS').classList.add('gl')});
+  if(L.min>=90){clearInterval(iv);fcLive=null;const msg=fcRound(L.g);const my=H.me?L.g[0]:L.g[1],op=H.me?L.g[1]:L.g[0];
+   $('lvE').insertAdjacentHTML('afterbegin',`<p class="fin">שריקת סיום · ${my>op?'🎉 ניצחון!':my<op?'😞 הפסד':'🤝 תיקו'}</p>`);$('mclose').style.display='flex';
+   if(S.fc.endMsg)setTimeout(fcEndShow,900);upd()}},55)}
+function fcEndShow(){const e=S.fc.endMsg;if(!e)return;S.fc.endMsg=null;modal(`<h2>סוף העונה</h2><div class="big">${e[2]===1?'🏆':e[0].includes('⬆️')?'⬆️':e[0].includes('⬇️')?'⬇️':'⚽'}</div><p>${e[0]}</p>${e[1]?`<div class="big n">+${M(e[1])}</div><p>פרס כספי</p>`:''}<p class="sub">עונה ${S.fc.sea} מתחילה ב${LG[S.fc.t][0]}</p><button class="btn" id="mclose" style="margin:auto">לעונה הבאה</button>`);if(S.tab==='fc')show('fc')}
+function fcTick(){const F=S.fc;if(!F||fcLive)return;if(Date.now()>=F.nt){const msg=fcRound();if(S.tab==='fc')show('fc');toast(msg)}
+ if(F.endMsg&&$('modal').style.display!=='grid')fcEndShow()}
+V.fc=()=>{const F=S.fc;let h=`<div class="sec"><button class="back" data-tab="biz">→ לעסקים</button>`;
+ if(!F){const ok=netWorth()>=FCOPEN;return h+`<h2>⚽ קבוצת כדורגל</h2><div class="fcbuy"><div class="e">🏟️</div><h3>קנה קבוצת כדורגל</h3><p>מתחילים בליגה ג׳ עם סגל צעיר. קונים שחקנים, מנצחים במשחקים, עולים ליגה — עד ליגת האלופות העולמית. כל ניצחון מביא פרס כספי ואוהדים, והאוהדים מכניסים כסף כל שנייה.</p>
+  <div class="lgl">${LG.map((l,k)=>`<span>${k+1}. ${l[0]}</span>`).join('')}</div>
+  <button class="btn" id="fcBuy" ${ok&&S.cash>=FCPRICE?'':'disabled'}>לקנות ב־${M(FCPRICE)}</button>${ok?'':`<p class="sub">נפתח בהון נקי של ${M(FCOPEN)}</p>`}</div></div>`}
+ const L=fcSorted(),pos=L.findIndex(t=>t.me)+1,v=S.fcv|0;
+ h+=`<div class="fchero"><span class="crest">${F.e}</span><div><h2>${esc(F.n)}</h2><p>${LG[F.t][0]} · עונה ${F.sea} · מחזור ${Math.min(18,F.r+1)}/18</p></div><button class="lnk" id="fcRen">שינוי שם</button>
+  <div class="fcst"><div><b>${pos}</b><span>מקום</span></div><div><b>${fcStr().toFixed(1)}</b><span>כוח הקבוצה</span></div><div><b class="n">${fn(F.fans)}</b><span>אוהדים</span></div><div><b class="n">${M(fcInc()*pMult())}</b><span>לשנייה</span></div></div>
+  ${Object.keys(F.tr).length?`<div class="trs">${Object.entries(F.tr).map(([t,c])=>`<span>🏆 ${LG[t][0]} ×${c}</span>`).join('')}</div>`:''}</div>`;
+ const m=fcMyMatch();if(m){const [hh,aa]=m,H=F.tb[hh],A=F.tb[aa];h+=`<div class="nxm"><p>המשחק הבא · <span id="fcT"></span></p><div class="vs"><b>${H.me?F.e+' ':''}${esc(H.n)}</b><span>נגד</span><b>${A.me?F.e+' ':''}${esc(A.n)}</b></div><p class="sub">${H.me?'בבית':'בחוץ'} · כוח ${tStr(hh).toFixed(1)} מול ${tStr(aa).toFixed(1)}</p><button class="btn" id="fcPlay">⚽ לשחק עכשיו</button></div>`}
+ h+=seg('fcv',[[0,'טבלה'],[1,'תוצאות'],[2,'הסגל'],[3,'העברות']],v);
+ if(v===0){h+=`<div class="ftb"><div class="fh"><span>#</span><span>קבוצה</span><span>מש׳</span><span>הפרש</span><span>נק׳</span></div>${L.map((t,k)=>`<div class="${t.me?'me':''} ${k<2&&F.t<LG.length-1?'up':''} ${k>=8&&F.t>0?'dn':''}"><span>${k+1}</span><span>${t.me?F.e+' ':''}${esc(t.n)}</span><span>${t.P}</span><span class="n">${t.GF-t.GA>0?'+':''}${t.GF-t.GA}</span><b>${t.pts}</b></div>`).join('')}</div>
+  <p class="sub">${F.t<LG.length-1?'🟢 שני הראשונים עולים ליגה':'🏆 המקום הראשון — אלופי העולם'}${F.t>0?' · 🔴 שני האחרונים יורדים':''}</p>
+  ${F.hist.length?`<h3 class="grp">עונות קודמות</h3><div class="fhist">${F.hist.map(x=>`<span>עונה ${x.s} · ${LG[x.t][0]} · מקום ${x.p}${x.p===1?' 🏆':''}</span>`).join('')}</div>`:''}`}
+ if(v===1){const me=F.tb.findIndex(t=>t.me);h+=F.last.length?`<h3 class="grp">מחזור ${F.r||18}</h3><div class="fres">${F.last.map(([a,b,g])=>`<div class="${a===me||b===me?'me':''}"><span>${esc(F.tb[a]?.n||'')}</span><b class="n">${g[1]} – ${g[0]}</b><span>${esc(F.tb[b]?.n||'')}</span></div>`).join('')}</div>`:'<p class="sub">עוד לא שוחקו משחקים העונה</p>'}
+ if(v===2){const xi=fcXI();h+=`<p class="sub">ההרכב (4-3-3) נבחר אוטומטית מהשחקנים הטובים ביותר ⭐ · ${F.sq.length}/${FCMAX} שחקנים</p><div class="fsq">${[0,1,2,3].map(p=>F.sq.filter(q=>q.p===p).sort((a,b)=>b.r-a.r).map(q=>`<div class="${xi.includes(q.id)?'xi':''}"><span class="pe">${POSE[p]}</span><span class="pn"><b>${esc(q.n)}${xi.includes(q.id)?' ⭐':''}</b><small>${POS[p]} · גיל ${q.a}</small></span><b class="rt">${q.r}</b><button class="btn s" data-fcs="${q.id}">מכירה<small class="n">${M(pPrice(q.r)*.7)}</small></button></div>`).join('')).join('')}</div>`}
+ if(v===3){h+=`<p class="sub">שוק ההעברות מתחדש אחרי כל מחזור. שחקן חזק מהשחקן הכי חלש בהרכב — נכנס להרכב ומחזק את הקבוצה.</p><div class="fsq">${F.mk.map(q=>`<div><span class="pe">${POSE[q.p]}</span><span class="pn"><b>${esc(q.n)}</b><small>${POS[q.p]} · גיל ${q.a}</small></span><b class="rt">${q.r}</b><button class="btn" data-fcb="${q.id}">קנייה<small class="n">${M(pPrice(q.r))}</small></button></div>`).join('')}</div>`}
+ return h+'</div>'};
+UPD.fc=()=>{const F=S.fc;if(!F){const b=$('fcBuy');if(b)b.disabled=netWorth()<FCOPEN||S.cash<FCPRICE;return}
+ if($('fcT'))$('fcT').textContent=`מתחיל בעוד ${Math.max(0,Math.ceil((F.nt-Date.now())/1000))} שנ׳`;
+ document.querySelectorAll('[data-fcb]').forEach(b=>{const q=F.mk.find(x=>x.id==b.dataset.fcb);b.disabled=!q||S.cash<pPrice(q.r)||F.sq.length>=FCMAX})};
+function fcAct(t){const F=S.fc,d=t.dataset;
+ if(t.id==='fcBuy')return fcBuy();
+ if(d.fce){F.e=d.fce;document.querySelectorAll('[data-fce]').forEach(b=>b.classList.toggle('on',b===t));return}
+ if(t.id==='fcNameOk'){const v=($('fcName').value||'').trim();if(v)F.n=v.slice(0,20);F.tb.forEach(x=>{if(x.me)x.n=F.n});closeModal();return show('fc')}
+ if(t.id==='fcRen')return modal(`<h2>שם הקבוצה</h2><input class="nm" id="fcName" maxlength="20" value="${esc(F.n)}"><div class="crests">${FCE.map(e=>`<button data-fce="${e}" class="${e===F.e?'on':''}">${e}</button>`).join('')}</div><button class="btn" id="fcNameOk" style="margin:12px auto 0">שמירה</button>`);
+ if(t.id==='fcPlay')return fcPlay();
+ if(d.fcb){const q=F.mk.find(x=>x.id==d.fcb);if(!q||F.sq.length>=FCMAX||!pay(pPrice(q.r)))return;F.sq.push(q);F.mk=F.mk.filter(x=>x!==q);inc('fcp');toast(`✍️ ${q.n} חתם בקבוצה! (${q.r})`);return show('fc')}
+ if(d.fcs){const q=F.sq.find(x=>x.id==d.fcs);if(!q||F.sq.length<=11)return toast('צריך לפחות 11 שחקנים');S.cash+=pPrice(q.r)*.7;F.sq=F.sq.filter(x=>x!==q);toast(`מכרת את ${q.n}`);return show('fc')}}
+/* ---------- loop ---------- */
+let last=performance.now(),acc1=0,acc5=0,nextEv=Date.now()+45000,nextBonus=Date.now()+30000,uiAcc=0,nextDec=Date.now()+3*6e4,nextAuc=Date.now()+6e4;
+function step(now){
+ const dt=Math.min(1,(now-last)/1000);last=now;
+ const g=ips()*dt;S.cash+=g;S.earned+=g;
+ acc1+=dt;acc5+=dt;uiAcc+=dt;
+ if(acc1>=1){acc1=0;ST.forEach((s,i)=>{S.sp[i]=Math.max(.05,S.sp[i]*Math.exp(s.m-s.v*s.v/2+s.v*rnd()));const h=S.hist[i];h.push(S.sp[i]);if(h.length>60)h.shift()});achCheck();aucTick();ipoTick();rivTick();fcTick();pend=pend.filter(([at,v])=>{if(Date.now()<at)return true;S.cash+=v;toast(`החבר החזיר ${M(v)} — כפול!`);return false});const nwv=netWorth();if(nwv>(S.peak||0)){if((S.peak||0)<1e9&&nwv>=1e9)setTimeout(()=>toast('👑 נפתחה הירושה! אפשר להעביר את ההון לדור הבא בפרופיל'),3000);S.peak=nwv}}
+ if(acc5>=5){acc5=0;S.dep*=1+.001/12;S.loan*=1+.002/12*(fmP('loan')?.5:1);fmTick();RE.forEach(r=>S.rpm[r.id]=(S.rpm[r.id]||1)*Math.exp(.0006+.004*rnd()));LX.forEach(x=>{const c=CAT[x.c];S.lm[x.id]=(S.lm[x.id]||1)*Math.exp((x.d??c.d)+c.v*rnd())});save()}
+ const n=Date.now();
+ if(n>nextEv&&S.earned>200){const e=EVENTS[Math.floor(Math.random()*EVENTS.length)];e[1]();$('ticker').textContent='מבזק: '+e[0];toast(e[0]);nextEv=n+60000+Math.random()*60000}
+ if(n>nextBonus&&S.tab==='home'&&$('bonus')){const b=$('bonus');b.style.display='block';b.style.left=(10+Math.random()*70)+'%';setTimeout(()=>{if(b)b.style.display='none'},8000);nextBonus=n+50000+Math.random()*50000}
+ if(n>nextDec){nextDec=n+(4+Math.random()*3)*6e4;if(S.earned>5e3&&$('modal').style.display!=='grid'&&!['casino'].includes(S.tab))decShow()}
+ if(n>nextAuc){nextAuc=n+(6+Math.random()*4)*6e4;if((!S.auc||S.auc.until<n)&&netWorth()>5e4)aucNew()}
+ let r=S.rank;while(RANKS[r+1]&&netWorth()>=RANKS[r+1][0])r++;
+ if(r>S.rank&&$('modal').style.display!=='grid'){S.rank=r;if(S.tab==='prof')show('prof');modal(`<h2>${RANKS[r][1]}!</h2><p>ההון הנקי שלך עבר</p><div class="big n">${M(RANKS[r][0])}</div><button class="btn" id="mclose" style="margin:auto">ממשיכים</button>`)}
+ if(uiAcc>=.2){uiAcc=0;upd()}
+ requestAnimationFrame(step);
+}
+
+/* ---------- save ---------- */
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
+addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);
+
+function start(hot){
+ let d=hot&&hot.cash!=null?hot:null;
+ if(!d)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ load(d);
+ const away=Math.min(4*3600,(Date.now()-S.t)/1000),gain=ips()/bMult()*away*.5;
+ S.dep*=Math.pow(1.001,away/60);S.loan*=Math.pow(1+.002*(fmP('loan')?.5:1),away/60);msUpd();
+ show(TABS.some(t=>t[0]===S.tab)?S.tab:'home');
+ if(S.earned>0)setTimeout(()=>achCheck(),1500);
+ if(Date.now()-S.wsnap.t>=7*864e5&&S.earned>0)repSheet(true);
+ else if(away>60&&gain>1){S.cash+=gain;S.earned+=gain;
+  modal(`<h2>ברוך שובך</h2><p>העסקים שלך המשיכו לעבוד בזמן שלא היית (${Math.round(away/60)} דקות)</p><div class="big n">+${M(gain)}</div><button class="btn" id="${dReady()&&S.earned>0?'dOpen':'mclose'}" style="margin:auto">לאסוף</button>`)}
+ else if(dReady()&&S.earned>0)dSheet();
+ window.claude?.hot?.snapshot?.(()=>S);
+ requestAnimationFrame(step);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+<script>
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
