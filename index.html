@@ -535,13 +535,15 @@ const BIZ=[
  {id:'bank',s:4,n:'בנק פרטי',d:'ניהול הון למשפחות העשירות',g:'bank',c:1.5e13,i:2e10,col:'#6e5710'},
  {id:'space',s:4,n:'חברת לוויינים',d:'אינטרנט מהחלל לכל כדור הארץ',g:'rocket',c:6e13,i:7e10,col:'#1b2440'}
 ];
+/* balance: base payback starts at 5 minutes and grows ×1.5 for each business */
+BIZ.forEach((b,k)=>b.i=+(b.c/(300*Math.pow(1.5,k))).toPrecision(2));
 /* photo credits (Wikimedia Commons) — filled by the image import */
 const CREDITS=[];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const STAGES=['רחוב','עיר','חברות','תאגידים','אימפריה'];
 const UPN=['ציוד חדש','צוות נוסף','קמפיין שיווק','סניף שני','מותג ארצי'];
 const UPM=[1,2,3.5,6,10,18];
-const UPC=[.6,1.5,4,10,25];
+const UPC=[1.8,4.5,12,30,75];
 const RE=[
  {id:'parking',n:'חניה בחניון מקורה',l:'חולון',g:'park',p:12000,col:'#56606b'},
  {id:'warehouse',n:'מחסן באזור התעשייה',l:'אשדוד',g:'box',p:30000,r:22,col:'#6f7b55'},
@@ -571,7 +573,7 @@ const RE=[
  {id:'port',n:'מסוף נמל פרטי',l:'סינגפור',g:'boat',p:1e11,col:'#24476b'},
  {id:'smartcity',n:'עיר חכמה',l:'הנגב',g:'tower',p:3e11,col:'#11806a'}
 ];
-RE.forEach(x=>{if(!x.r)x.r=+(x.p*7.3e-4*Math.pow(x.p/3e4,-.073)).toPrecision(3)});
+RE.forEach(x=>{x.r=+(x.p*7.3e-4*Math.pow(x.p/3e4,-.3)).toPrecision(3)});
 const RID=Object.fromEntries(RE.map(r=>[r.id,r]));
 const OLD_RE=['warehouse','studio','apt4','penthouse','offices','mall','tower'];
 const REUP=[['ריהוט מלא','sofa'],['מטבח חדש','chef'],['מיזוג אוויר','snow'],['שיפוץ כללי','tool'],['חניה פרטית','park']];
@@ -617,6 +619,7 @@ const ST=[
  {n:'פפסיקו',t:'PEP',p:537,v:.007,m:.0002,dv:1.8e-4,k:2,col:'#1d6e8f'},
  {n:'איירביאנדבי',t:'ABNB',p:462,v:.021,m:.0003,dv:0,k:2,col:'#c2461c'}
 ];
+ST.forEach(s=>{s.dv/=50});
 const SIX=Object.fromEntries(ST.map((s,i)=>[s.t,i]));
 const CATS=[
  {id:'cars',cover:'car_hyper',n:'רכבים',t:'מרכב ראשון ועד היפר־קאר',g:'car',col:'#b5304a',d:-.0008,v:.002},
@@ -729,7 +732,7 @@ const prestige=()=>LX.reduce((a,x)=>a+(S.lx[x.id]?x.s:0),0);
 const lprice=x=>x.p*(S.lm[x.id]||1);
 const lreq=x=>x.p*.3;
 const lopen=x=>S.lx[x.id]||netWorth()>=lreq(x);
-const pMult=()=>1+prestige()/100*(fmP('lux')?1.15:1);
+const pMult=()=>1+Math.sqrt(prestige())/20*(fmP('lux')?1.15:1);
 /* ---------- achievements: [group, id, icon, name, description, % income bonus, test] ---------- */
 const nRe=()=>Object.keys(S.rown).length;
 const ACH=[
@@ -805,10 +808,10 @@ const nup=id=>{let m=S.rup[id]|0,c=0;while(m){c+=m&1;m>>=1}return c};
 const rpx=r=>r.p*(S.rpm[r.id]||1);
 const rval=r=>rpx(r)*(1+.05*nup(r.id));
 const rrent=r=>r.r*(S.rpm[r.id]||1)*(1+.15*nup(r.id));
-const upCost=(r,k)=>r.p*(.06+.03*k);
+const upCost=(r,k)=>r.p*(.15+.1*k);
 /* ---------- property development: [name, icon, total cost, build minutes] ---------- */
 const DEV=[['בית פרטי על מגרש','house',3e5,3],['בניין בוטיק 6 דירות','bld',4e6,8],['מרכז מסחרי שכונתי','mall',6e7,15],['מגדל מגורים','tower',9e8,30],['שכונה חדשה','home',2e10,60],['עיר נמל','boat',5e11,120]];
-const devR=k=>{const p=DEV[k][2];return 1.6*p*7.3e-4*Math.pow(p/3e4,-.073)};
+const devR=k=>{const p=DEV[k][2];return 1.6*p*7.3e-4*Math.pow(p/3e4,-.3)};
 const devDone=d=>Date.now()>=d.end;
 const devV=d=>DEV[d.k][2]*(devDone(d)?1.25:1);
 const rentAll=()=>RE.reduce((a,r)=>a+(S.rown[r.id]?rrent(r):0),0)*(fmP('rent')?1.1:1)+(S.dv||[]).reduce((a,d)=>a+(devDone(d)?devR(d.k):0),0);
@@ -953,18 +956,18 @@ const V={
   ${ipoCard()}
   ${seg('skind',[[0,'בורסת ת״א'],[2,'נאסד״ק'],[1,'קריפטו']],k)}
   ${k===1?'<p class="sub">מטבעות קריפטו לא מחלקים דיבידנד, אבל הם זזים מהר מאוד — לשני הכיוונים.</p>':`<h3 class="grp">הכנסה יציבה</h3><p class="sub" style="margin-top:-6px">המניות שמחלקות את הדיבידנד הגבוה ביותר</p>
-  <div class="hs">${top.map(i=>`<button class="hc" data-so="${i}">${av(i)}<b>${ST[i].n}</b><span class="up">${(ST[i].dv*6000).toFixed(2)}% לדקה</span></button>`).join('')}</div>
+  <div class="hs">${top.map(i=>`<button class="hc" data-so="${i}">${av(i)}<b>${ST[i].n}</b><span class="up">${(ST[i].dv*360000).toFixed(1)}% לשעה</span></button>`).join('')}</div>
   <div class="chips">${seg('ssort',[[0,'דיבידנד גבוה'],[1,'דיבידנד נמוך'],[2,'זול קודם'],[3,'יקר קודם']],S.ssort|0)}</div>`}
   <div class="slist">${idx.map(i=>`<button class="srow" data-so="${i}">${av(i)}<span class="sn"><b>${ST[i].n}</b><small id="sq${i}"></small></span>
    <span class="sv"><b class="n" id="sp${i}"></b><small class="n" id="sc${i}"></small></span></button>`).join('')}</div></div>`;
  },
  bank(){
   return `<div class="sec"><button class="back" data-tab="home">→ חזרה</button><h2>🏦 הבנק</h2>
-  <div class="hero"><span>פיקדון</span><b class="big n" id="bk1"></b><span>ריבית 0.1% לדקה, מצטברת · גם כשאתה לא במשחק</span></div>
+  <div class="hero"><span>פיקדון</span><b class="big n" id="bk1"></b><span>ריבית 0.2% לשעה, מצטברת · גם כשאתה לא במשחק</span></div>
   <div class="cz"><h3>פיקדון</h3><p class="sub">כסף בפיקדון גדל לאט אבל בטוח, ונספר בהון הנקי.</p>
    <div class="bk"><button class="btn" data-bk="d1">הפקד 10%</button><button class="btn" data-bk="d5">הפקד 50%</button><button class="btn" data-bk="d9">הפקד הכול</button></div>
    <div class="bk"><button class="btn s" data-bk="w5">משוך 50%</button><button class="btn s" data-bk="w9">משוך הכול</button></div></div>
-  <div class="cz"><h3>הלוואה</h3><p class="sub">אפשר ללוות עד 30% מהנכסים שלך כדי לקנות משהו מוקדם. הריבית 0.2% לדקה, מצטברת — כדאי להחזיר מהר.</p>
+  <div class="cz"><h3>הלוואה</h3><p class="sub">אפשר ללוות עד 30% מהנכסים שלך כדי לקנות משהו מוקדם. הריבית 0.4% לשעה, מצטברת — כדאי להחזיר מהר.</p>
    <div class="stats" style="grid-template-columns:1fr 1fr;margin:0"><div class="stat"><b class="n" id="bk2" style="color:var(--red)"></b><span>החוב שלך</span></div><div class="stat"><b class="n" id="bk3"></b><span>אפשר עוד ללוות</span></div></div>
    <div class="bk"><button class="btn" data-bk="l2">לווה 25%</button><button class="btn" data-bk="l5">לווה 50%</button><button class="btn" data-bk="l9">לווה הכול</button></div>
    <div class="bk"><button class="btn s" data-bk="r2">החזר 25%</button><button class="btn s" data-bk="r9">החזר הכול</button></div></div></div>`;
@@ -1005,7 +1008,7 @@ const V={
   if(v===1){const own=LX.filter(x=>S.lx[x.id]);body=own.length?`<div class="grid">${own.map(itemCard).join('')}</div>`:'<p class="sub">עוד אין לך פריטים באוסף. קנה משהו בחנות.</p>'}
   else if(!c)body=`<div class="grid">${CATS.map(c=>`<button class="tile" data-cat="${c.id}">${pic('lux/'+(c.cover||LX.find(x=>x.c===c.id).id),c.g,c.col)}<div class="ii"><h3>${c.n}</h3><span class="meta">${c.t}</span><b class="cnt" id="cc_${c.id}"></b></div></button>`).join('')}</div>`;
   else body=`<button class="back" data-cat="">→ כל הקטגוריות</button><h3 class="ch">${c.n}</h3><div class="grid">${LX.filter(x=>x.c===c.id).map(itemCard).join('')}</div>`;
-  return `<div class="sec"><h2>יוקרה ואספנות</h2><p class="sub">כל פריט מוסיף נקודות יוקרה, וכל נקודה מגדילה את כל ההכנסות ב־1%. רכבים מאבדים מערכם, אומנות ויהלומים בדרך כלל עולים.</p>
+  return `<div class="sec"><h2>יוקרה ואספנות</h2><p class="sub">כל פריט מוסיף נקודות יוקרה, ונקודות יוקרה מגדילות את כל ההכנסות (100 נקודות = ×1.5, 400 = ×2, 1,600 = ×3). רכבים מאבדים מערכם, אומנות ויהלומים בדרך כלל עולים.</p>
   <div class="boost" id="pr"></div>${seg('lview',[[0,'חנות'],[1,'האוסף שלי']],v)}${body}</div>`;
  }
 };
@@ -1112,7 +1115,7 @@ function stSheet(i){const s=ST[i];openSt=i;openRe=null;
  modal(`<div class="in"><div class="sth">${av(i)}<div><h2>${s.n}</h2><span class="sub">${s.t}${s.k===1?' · קריפטו':s.k===2?' · נאסד״ק':''}</span></div></div>
   <div class="stp"><b class="n" id="ssP"></b> <span class="n" id="ssC"></span></div>
   <svg class="spark big" viewBox="0 0 100 40" preserveAspectRatio="none"><polyline id="ssL"/></svg>
-  <div class="stats" style="grid-template-columns:1fr 1fr 1fr"><div class="stat"><b class="n" id="ssH"></b><span>בבעלותך</span></div><div class="stat"><b class="n" id="ssG"></b><span>רווח/הפסד</span></div><div class="stat"><b class="n">${s.dv?(s.dv*6000).toFixed(2)+'%':'—'}</b><span>דיבידנד לדקה</span></div></div>
+  <div class="stats" style="grid-template-columns:1fr 1fr 1fr"><div class="stat"><b class="n" id="ssH"></b><span>בבעלותך</span></div><div class="stat"><b class="n" id="ssG"></b><span>רווח/הפסד</span></div><div class="stat"><b class="n">${s.dv?(s.dv*360000).toFixed(1)+'%':'—'}</b><span>דיבידנד לשעה</span></div></div>
   ${seg('qm',[[1,'1'],[10,'10'],[100,'100'],[0,'מקסימום']],S.qm)}
   <div class="btns"><button class="btn" data-sb="${i}" id="sbX"></button><button class="btn s" data-ss="${i}" id="ssX">מכירה</button><button class="btn s" id="mclose">סגירה</button></div></div>`,'sh');stSheetUpd();}
 function stSheetUpd(){const i=openSt;if(i==null||!$('ssP'))return;const p=S.sp[i],h=S.hist[i],ch=p/h[0]-1,pl=S.sh[i]?S.sh[i]*p-S.sc[i]:0;
@@ -1710,8 +1713,8 @@ function step(now){
  const dt=Math.min(1,(now-last)/1000);last=now;
  const g=ips()*dt;S.cash+=g;S.earned+=g;
  acc1+=dt;acc5+=dt;uiAcc+=dt;
- if(acc1>=1){acc1=0;ST.forEach((s,i)=>{S.sp[i]=Math.max(.05,S.sp[i]*Math.exp(s.m-s.v*s.v/2+s.v*rnd()));const h=S.hist[i];h.push(S.sp[i]);if(h.length>60)h.shift()});achCheck();aucTick();ipoTick();rivTick();fcTick();pend=pend.filter(([at,v])=>{if(Date.now()<at)return true;S.cash+=v;toast(`החבר החזיר ${M(v)} — כפול!`);return false});const nwv=netWorth();if(nwv>(S.peak||0)){if((S.peak||0)<1e9&&nwv>=1e9)setTimeout(()=>toast('👑 נפתחה הירושה! אפשר להעביר את ההון לדור הבא בפרופיל'),3000);S.peak=nwv}}
- if(acc5>=5){acc5=0;S.dep*=1+.001/12;S.loan*=1+.002/12*(fmP('loan')?.5:1);fmTick();RE.forEach(r=>S.rpm[r.id]=(S.rpm[r.id]||1)*Math.exp(.0006+.004*rnd()));LX.forEach(x=>{const c=CAT[x.c];S.lm[x.id]=(S.lm[x.id]||1)*Math.exp((x.d??c.d)+c.v*rnd())});save()}
+ if(acc1>=1){acc1=0;ST.forEach((s,i)=>{S.sp[i]=Math.max(.05,S.sp[i]*Math.exp(s.m/300+s.v/8*rnd()));const h=S.hist[i];h.push(S.sp[i]);if(h.length>60)h.shift()});achCheck();aucTick();ipoTick();rivTick();fcTick();pend=pend.filter(([at,v])=>{if(Date.now()<at)return true;S.cash+=v;toast(`החבר החזיר ${M(v)} — כפול!`);return false});const nwv=netWorth();if(nwv>(S.peak||0)){if((S.peak||0)<1e9&&nwv>=1e9)setTimeout(()=>toast('👑 נפתחה הירושה! אפשר להעביר את ההון לדור הבא בפרופיל'),3000);S.peak=nwv}}
+ if(acc5>=5){acc5=0;S.dep*=1+.002/720;S.loan*=1+.004/720*(fmP('loan')?.5:1);fmTick();RE.forEach(r=>S.rpm[r.id]=(S.rpm[r.id]||1)*Math.exp(.000004+.0008*rnd()));LX.forEach(x=>{const c=CAT[x.c];S.lm[x.id]=(S.lm[x.id]||1)*Math.exp((x.d??c.d)/150+c.v/3*rnd())});save()}
  const n=Date.now();
  if(n>nextEv&&S.earned>200){const e=EVENTS[Math.floor(Math.random()*EVENTS.length)];e[1]();$('ticker').textContent='מבזק: '+e[0];toast(e[0]);nextEv=n+60000+Math.random()*60000}
  if(n>nextBonus&&S.tab==='home'&&$('bonus')){const b=$('bonus');b.style.display='block';b.style.left=(10+Math.random()*70)+'%';setTimeout(()=>{if(b)b.style.display='none'},8000);nextBonus=n+50000+Math.random()*50000}
@@ -1733,7 +1736,7 @@ function start(hot){
  if(!d)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  load(d);
  const away=Math.min(4*3600,(Date.now()-S.t)/1000),gain=ips()/bMult()*away*.5;
- S.dep*=Math.pow(1.001,away/60);S.loan*=Math.pow(1+.002*(fmP('loan')?.5:1),away/60);msUpd();
+ S.dep*=Math.pow(1.002,away/3600);S.loan*=Math.pow(1+.004*(fmP('loan')?.5:1),away/3600);msUpd();
  show(TABS.some(t=>t[0]===S.tab)?S.tab:'home');
  if(S.earned>0)setTimeout(()=>achCheck(),1500);
  if(Date.now()-S.wsnap.t>=7*864e5&&S.earned>0)repSheet(true);
