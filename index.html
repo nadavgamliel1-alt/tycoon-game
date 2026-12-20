@@ -181,6 +181,8 @@ textarea.bk{width:100%;height:70px;font:12px monospace;direction:ltr;border-radi
 .hs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:2px 16px}
 .hc{flex:none;width:128px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;font-size:14px}
 .hc span{font-size:13px;font-weight:500}
+.pfsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}.pfsum div{background:var(--cardbg);border:var(--hair);border-radius:14px;padding:10px;text-align:center}.pfsum b{display:block;font-size:17px;color:var(--gold2)}.pfsum b.up{color:#3ecf8e}.pfsum b.dn{color:#ef6b6b}.pfsum span{font-size:12px;color:var(--mut,#9a9a9a)}
+.srow .sn small{display:block}
 .slist{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .srow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);min-height:64px}.srow:last-child{border-bottom:0}
 .sn{flex:1;display:flex;flex-direction:column}.sn b{font-weight:500}.sn small,.sv small{font-size:12.5px;color:var(--mut)}
@@ -967,12 +969,22 @@ const V={
    <h3>${r.n}</h3><span class="loc">${svg('pin')}${r.l}</span>${ups(r.id)}</div></button>`).join(''):'<p class="sub">עוד אין לך נכסים. קנה נכס ראשון בשוק הנדל״ן.</p>'}</div>`;
  },
  st(){
-  const k=S.skind|0,idx=ST.map((_,i)=>i).filter(i=>(ST[i].k|0)===k).sort(SSORT[k===1?2+(S.ssort>2?1:0):S.ssort|0]);
+  const k=S.skind|0;
+  if(k===3){const own=ST.map((_,i)=>i).filter(i=>S.sh[i]>0).sort((a,b)=>S.sh[b]*S.sp[b]-S.sh[a]*S.sp[a]);
+   return `<div class="sec"><h2>בורסה</h2>
+  <div class="hero"><span>שווי תיק ההשקעות</span><b class="big n" id="pf1"></b><span id="pf2"></span><span class="dv">דיבידנד לשנייה <b class="n" id="pf3"></b></span></div>
+  ${seg('skind',[[3,'💼 התיק שלי'],[0,'ת״א'],[2,'נאסד״ק'],[1,'קריפטו']],k)}
+  ${own.length?`<div class="pfsum"><div><b class="n" id="pfN"></b><span>מניות שונות</span></div><div><b class="n" id="pfC"></b><span>השקעת</span></div><div><b class="n" id="pfP"></b><span>תשואה</span></div></div>
+  <div class="slist">${own.map(i=>`<button class="srow" data-so="${i}">${av(i)}<span class="sn"><b>${ST[i].n}</b><small id="pq${i}"></small><small id="pd${i}"></small></span>
+   <span class="sv"><b class="n" id="pv${i}"></b><small class="n" id="pg${i}"></small></span></button>`).join('')}</div>
+  <p class="sub" style="margin-top:10px">לחץ על מניה כדי לקנות עוד או למכור.</p>`
+   :'<div class="cz" style="text-align:center"><p class="sub">עוד אין לך מניות בתיק.<br>קנה מניות בבורסת ת״א, בנאסד״ק או בקריפטו, והן יופיעו כאן עם הרווח או ההפסד על כל אחת.</p></div>'}</div>`}
+  const idx=ST.map((_,i)=>i).filter(i=>(ST[i].k|0)===k).sort(SSORT[k===1?2+(S.ssort>2?1:0):S.ssort|0]);
   const top=ST.map((_,i)=>i).filter(i=>ST[i].dv&&(ST[i].k|0)===k).sort(SSORT[0]).slice(0,5);
   return `<div class="sec"><h2>בורסה</h2>
   <div class="hero"><span>שווי תיק ההשקעות</span><b class="big n" id="pf1"></b><span id="pf2"></span><span class="dv">דיבידנד לשנייה <b class="n" id="pf3"></b></span></div>
   ${ipoCard()}
-  ${seg('skind',[[0,'בורסת ת״א'],[2,'נאסד״ק'],[1,'קריפטו']],k)}
+  ${seg('skind',[[3,'💼 התיק שלי'],[0,'ת״א'],[2,'נאסד״ק'],[1,'קריפטו']],k)}
   ${k===1?'<p class="sub">מטבעות קריפטו לא מחלקים דיבידנד, אבל הם זזים מהר מאוד — לשני הכיוונים.</p>':`<h3 class="grp">הכנסה יציבה</h3><p class="sub" style="margin-top:-6px">המניות שמחלקות את הדיבידנד הגבוה ביותר</p>
   <div class="hs">${top.map(i=>`<button class="hc" data-so="${i}">${av(i)}<b>${ST[i].n}</b><span class="up">${(ST[i].dv*360000).toFixed(1)}% לשעה</span></button>`).join('')}</div>
   <div class="chips">${seg('ssort',[[0,'דיבידנד גבוה'],[1,'דיבידנד נמוך'],[2,'זול קודם'],[3,'יקר קודם']],S.ssort|0)}</div>`}
@@ -1094,7 +1106,12 @@ const UPD={
   ipoUpd();let val=0,cost=0;
   ST.forEach((s,i)=>{const p=S.sp[i],h=S.hist[i],ch=p/h[0]-1;val+=S.sh[i]*p;cost+=S.sc[i];
    if($('sp'+i)){$('sp'+i).textContent=M(p);const c=$('sc'+i);c.textContent=`${ch>=0?'+':'-'}${M(Math.abs(p-h[0])).replace('-','')} (${pct(ch)})`;c.className='n '+(ch>=0?'up':'dn');
-    $('sq'+i).textContent=S.sh[i]?`${fn(S.sh[i])} בבעלותך`:'זמין לקנייה';}});
+    $('sq'+i).textContent=S.sh[i]?`${fn(S.sh[i])} בבעלותך`:'זמין לקנייה';}
+   if($('pv'+i)&&S.sh[i]>0){const v=S.sh[i]*p,g=v-S.sc[i],r=S.sc[i]>0?g/S.sc[i]:0;$('pv'+i).textContent=M(v);
+    const e=$('pg'+i);e.textContent=`${g>=0?'+':'-'}${M(Math.abs(g))} (${pct(r)})`;e.className='n '+(g>=0?'up':'dn');
+    $('pq'+i).textContent=`${fn(S.sh[i])} מניות · קנייה ממוצעת ${M(S.sc[i]/S.sh[i])} · עכשיו ${M(p)}`;
+    $('pd'+i).textContent=s.dv?`דיבידנד ${M(S.sh[i]*p*s.dv*pMult()*(fmP('div')?1.3:1))}/שנ׳`:'';}});
+  if($('pfN')){const n=ST.filter((_,i)=>S.sh[i]>0).length;$('pfN').textContent=n;$('pfC').textContent=M(cost);const r=cost>0?(val-cost)/cost:0;$('pfP').textContent=pct(r);$('pfP').className='n '+(r>=0?'up':'dn')}
   const pl=val-cost;$('pf1').textContent=M(val);$('pf2').innerHTML=`<span class="n ${pl>=0?'up':'dn'}">${pl>=0?'+':''}${M(pl)}</span> רווח/הפסד`;$('pf3').textContent=M(divAll()*pMult());
   if(openSt!=null)stSheetUpd();
  },
