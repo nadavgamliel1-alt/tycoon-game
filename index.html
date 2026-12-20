@@ -533,14 +533,24 @@ const BIZ=[
  {id:'air',s:4,n:'חברת תעופה',d:'טיסות ישירות ליעדים בכל העולם',g:'plane',c:1.1e12,i:1.7e9,col:'#2459c9'},
  {id:'chips',s:4,n:'מפעל שבבים',d:'מעבדים לטלפונים ולמחשבים',g:'box',c:4e12,i:6e9,col:'#3d4f5c'},
  {id:'bank',s:4,n:'בנק פרטי',d:'ניהול הון למשפחות העשירות',g:'bank',c:1.5e13,i:2e10,col:'#6e5710'},
- {id:'space',s:4,n:'חברת לוויינים',d:'אינטרנט מהחלל לכל כדור הארץ',g:'rocket',c:6e13,i:7e10,col:'#1b2440'}
+ {id:'space',s:4,n:'חברת לוויינים',d:'אינטרנט מהחלל לכל כדור הארץ',g:'rocket',c:6e13,i:7e10,col:'#1b2440'},
+ /* stage 6 — global */
+ {id:'fund',s:5,n:'קרן השקעות עולמית',d:'מנהלת טריליונים בכל הבורסות',g:'chart',c:2.5e14,i:1,col:'#2a3d6b'},
+ {id:'energy',s:5,n:'חברת אנרגיה ירוקה',d:'שדות סולאריים וטורבינות רוח בחמש יבשות',g:'star',c:1e15,i:1,col:'#3f7f2e'},
+ {id:'hospital',s:5,n:'רשת בתי חולים',d:'מרכזים רפואיים מתקדמים בכל העולם',g:'bld',c:4e15,i:1,col:'#1f8f8a'},
+ {id:'evcar',s:5,n:'תאגיד רכב חשמלי',d:'מפעלי ענק ומיליוני רכבים בשנה',g:'car',c:1.6e16,i:1,col:'#b5304a'},
+ /* stage 7 — future */
+ {id:'ai',s:6,n:'מעבדת בינה מלאכותית',d:'חוות שרתים שמריצות את העתיד',g:'box',c:7e16,i:1,col:'#5b4bd1'},
+ {id:'quantum',s:6,n:'חברת מחשוב קוונטי',d:'מחשבים שפותרים את הבלתי אפשרי',g:'coin',c:3e17,i:1,col:'#334a7a'},
+ {id:'asteroid',s:6,n:'כרייה באסטרואידים',d:'מתכות נדירות ישר מהחלל',g:'rocket',c:1.2e18,i:1,col:'#7a5a1e'},
+ {id:'mars',s:6,n:'מושבה על מאדים',d:'העיר הראשונה על כוכב אחר',g:'home',c:5e18,i:1,col:'#c2461c'}
 ];
 /* balance: base payback starts at 5 minutes and grows ×1.5 for each business */
-BIZ.forEach((b,k)=>b.i=+(b.c/(300*Math.pow(1.5,k))).toPrecision(2));
+BIZ.forEach((b,k)=>b.i=+(b.c/(300*Math.pow(1.5,Math.min(k,19))*Math.pow(1.15,Math.max(0,k-19)))).toPrecision(2));
 /* photo credits (Wikimedia Commons) — filled by the image import */
 const CREDITS=[];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const STAGES=['רחוב','עיר','חברות','תאגידים','אימפריה'];
+const STAGES=['רחוב','עיר','חברות','תאגידים','אימפריה','גלובלי','עתיד'];
 const UPN=['ציוד חדש','צוות נוסף','קמפיין שיווק','סניף שני','מותג ארצי'];
 const UPM=[1,2,3.5,6,10,18];
 const UPC=[1.8,4.5,12,30,75];
@@ -571,9 +581,17 @@ const RE=[
  {id:'skyscraper',n:'גורד שחקים',l:'דובאי',g:'tower',p:1.5e10,col:'#8a6d12'},
  {id:'quarter',n:'שכונה שלמה',l:'חריש',g:'home',p:4e10,col:'#3f6e4e'},
  {id:'port',n:'מסוף נמל פרטי',l:'סינגפור',g:'boat',p:1e11,col:'#24476b'},
- {id:'smartcity',n:'עיר חכמה',l:'הנגב',g:'tower',p:3e11,col:'#11806a'}
+ {id:'smartcity',n:'עיר חכמה',l:'הנגב',g:'tower',p:3e11,col:'#11806a'},
+ {id:'island',n:'אי פרטי',l:'איי בהאמה',g:'boat',p:8e11,col:'#1f8f8a'},
+ {id:'manhattan',n:'גורד שחקים במנהטן',l:'ניו יורק, ארה״ב',g:'tower',p:2e12,col:'#334a7a'},
+ {id:'riviera',n:'רובע שלם על הריביירה',l:'מונקו',g:'bld',p:5e12,col:'#8a6d12'},
+ {id:'airport',n:'שדה תעופה פרטי',l:'הערבה',g:'plane',p:1.2e13,col:'#2459c9'},
+ {id:'seacity',n:'עיר צפה על המים',l:'המפרץ הפרסי',g:'boat',p:3e13,col:'#24476b'},
+ {id:'artisland',n:'אי מלאכותי',l:'הים התיכון',g:'home',p:8e13,col:'#3f6e4e'},
+ {id:'station',n:'תחנת חלל מסחרית',l:'מסלול סביב כדור הארץ',g:'rocket',p:2.5e14,col:'#1b2440'},
+ {id:'moon',n:'בסיס על הירח',l:'הירח',g:'rocket',p:1e15,col:'#56606b'}
 ];
-RE.forEach(x=>{x.r=+(x.p*7.3e-4*Math.pow(x.p/3e4,-.3)).toPrecision(3)});
+RE.forEach(x=>{x.r=+(x.p*7.3e-4*Math.pow(Math.min(x.p,3e11)/3e4,-.3)*Math.pow(Math.max(1,x.p/3e11),-.15)).toPrecision(3)});
 const RID=Object.fromEntries(RE.map(r=>[r.id,r]));
 const OLD_RE=['warehouse','studio','apt4','penthouse','offices','mall','tower'];
 const REUP=[['ריהוט מלא','sofa'],['מטבח חדש','chef'],['מיזוג אוויר','snow'],['שיפוץ כללי','tool'],['חניה פרטית','park']];
